@@ -34,12 +34,23 @@
       font-size: 0.85rem;
       cursor: pointer;
     }
+    button:hover { background: #f1f5f9; }
+    button:focus-visible,
+    .node:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
     button.active { background: #0f172a; color: #fff; border-color: #0f172a; }
     .canvas { width: 100%; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 10px; background: #fcfcfd; }
-    svg { width: 100%; min-width: 800px; height: auto; display: block; }
+    svg { width: 100%; min-width: 720px; height: auto; display: block; }
     .node { cursor: pointer; transition: opacity 0.2s; }
     .edge { fill: none; stroke-width: 2.5; transition: opacity 0.2s, stroke-width 0.2s; }
     .dim { opacity: 0.2; }
+    .edge.highlight { stroke-width: 3.5; }
+    @media (max-width: 640px) {
+      body { padding: 12px 8px; }
+      .wrap { padding: 16px 12px; }
+    }
     .detail {
       margin-top: 18px;
       padding: 16px;
@@ -56,15 +67,15 @@
     <h1>Knowles’ Andragogy vs. Illeris’ 3 Dimensions of Learning</h1>
     <p class="sub">Filter by dimension or hover over any box to inspect how adult learning assumptions map to Illeris’ model.</p>
 
-    <div class="btns" id="filters">
-      <button class="active" data-f="all">Show All</button>
-      <button data-f="cognitive">Content (Cognitive)</button>
-      <button data-f="incentive">Incentive (Emotional)</button>
-      <button data-f="interaction">Interaction (Social)</button>
+    <div class="btns" id="filters" role="group" aria-label="Filter by learning dimension">
+      <button type="button" class="active" data-f="all" aria-pressed="true">Show All</button>
+      <button type="button" data-f="cognitive" aria-pressed="false">Content (Cognitive)</button>
+      <button type="button" data-f="incentive" aria-pressed="false">Incentive (Emotional)</button>
+      <button type="button" data-f="interaction" aria-pressed="false">Interaction (Social)</button>
     </div>
 
     <div class="canvas">
-      <svg viewBox="0 0 980 540" xmlns="http://w3.org">
+      <svg viewBox="0 0 980 540" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Knowles' Andragogy vs. Illeris' 3 Dimensions of Learning diagram">
         <text x="200" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">KNOWLES’ 6 ASSUMPTIONS (ANDRAGOGY)</text>
         <text x="745" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">ILLERIS’ 3 DIMENSIONS OF LEARNING</text>
 
@@ -76,64 +87,64 @@
         <line x1="840" y1="160" x2="740" y2="405" stroke="#94a3b8" stroke-width="2" />
 
         <!-- Edges -->
-        <path class="edge" data-d="incentive" d="M 370 90 C 480 90, 670 115, 765 150" stroke="#d97706" />
+        <path class="edge" data-d="incentive" d="M 370 90 C 520 55, 720 65, 815 130" stroke="#d97706" />
         <path class="edge" data-d="interaction" d="M 370 168 C 470 168, 550 400, 660 400" stroke="#7c3aed" />
         <path class="edge" data-d="cognitive" d="M 370 246 C 460 246, 490 160, 565 160" stroke="#0d9488" />
         <path class="edge" data-d="interaction" d="M 370 324 C 470 324, 550 412, 660 412" stroke="#7c3aed" />
         <path class="edge" data-d="cognitive" d="M 370 402 C 480 402, 500 180, 565 180" stroke="#0d9488" />
-        <path class="edge" data-d="incentive" d="M 370 480 C 530 480, 745 260, 830 198" stroke="#d97706" />
+        <path class="edge" data-d="incentive" d="M 370 480 C 530 480, 745 260, 830 194" stroke="#d97706" />
 
         <!-- Knowles 1-6 -->
-        <g class="node" data-d="incentive" data-t="1. The Need to Know (认知目的) → Incentive (情感动力)" data-p="Adults must know why they need to learn something before committing mental energy, activating Illeris’ emotional incentive dimension.">
+        <g class="node" role="button" tabindex="0" aria-label="1. The Need to Know: Incentive dimension" data-d="incentive" data-t="1. The Need to Know (学习需求) → Incentive (情感动力)" data-p="Adults must know why they need to learn something before committing mental energy, activating Illeris’ emotional incentive dimension.">
           <rect x="30" y="62" width="340" height="54" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
           <text x="45" y="85" font-size="13" font-weight="700" fill="#1e3a8a">1. The Need to Know (学习需求)</text>
           <text x="45" y="104" font-size="11" fill="#334155">Understanding why a topic matters before investing effort</text>
         </g>
 
-        <g class="node" data-d="interaction" data-t="2. Self-Concept (自我概念) → Interaction (社会互动)" data-p="Adults move toward self-directed autonomy, shaping how they negotiate roles with instructors and peers in Illeris’ social interaction dimension.">
+        <g class="node" role="button" tabindex="0" aria-label="2. Self-Concept: Interaction dimension" data-d="interaction" data-t="2. Self-Concept (自我概念) → Interaction (社会互动)" data-p="Adults move toward self-directed autonomy, shaping how they negotiate roles with instructors and peers in Illeris’ social interaction dimension.">
           <rect x="30" y="140" width="340" height="54" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
           <text x="45" y="163" font-size="13" font-weight="700" fill="#1e3a8a">2. Self-Concept (自我概念)</text>
           <text x="45" y="182" font-size="11" fill="#334155">Shifting from dependency to self-directed responsibility</text>
         </g>
 
-        <g class="node" data-d="cognitive" data-t="3. Role of Experience (经验作用) → Content (认知内容)" data-p="Past work and life experiences serve as the cognitive anchor for building new knowledge and skills in Illeris’ content dimension.">
+        <g class="node" role="button" tabindex="0" aria-label="3. Role of Experience: Content dimension" data-d="cognitive" data-t="3. Role of Experience (经验的作用) → Content (认知内容)" data-p="Past work and life experiences serve as the cognitive anchor for building new knowledge and skills in Illeris’ content dimension.">
           <rect x="30" y="218" width="340" height="54" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
           <text x="45" y="241" font-size="13" font-weight="700" fill="#1e3a8a">3. Role of Experience (经验的作用)</text>
           <text x="45" y="260" font-size="11" fill="#334155">Using rich life/work history as a primary learning resource</text>
         </g>
 
-        <g class="node" data-d="interaction" data-t="4. Readiness to Learn (学习准备度) → Interaction (社会互动)" data-p="Readiness is sparked by changing social roles and career transitions, connecting individual timing to societal demands.">
+        <g class="node" role="button" tabindex="0" aria-label="4. Readiness to Learn: Interaction dimension" data-d="interaction" data-t="4. Readiness to Learn (学习的准备度) → Interaction (社会互动)" data-p="Readiness is sparked by changing social roles and career transitions, connecting individual timing to societal demands.">
           <rect x="30" y="296" width="340" height="54" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
           <text x="45" y="319" font-size="13" font-weight="700" fill="#1e3a8a">4. Readiness to Learn (学习的准备度)</text>
           <text x="45" y="338" font-size="11" fill="#334155">Triggered by evolving social roles and real-life tasks</text>
         </g>
 
-        <g class="node" data-d="cognitive" data-t="5. Orientation to Learning (学习导向) → Content (认知内容)" data-p="Adults prefer immediate, problem-centered application rather than abstract memorization, structuring how cognitive content is learned.">
+        <g class="node" role="button" tabindex="0" aria-label="5. Orientation to Learning: Content dimension" data-d="cognitive" data-t="5. Orientation to Learning (学习导向) → Content (认知内容)" data-p="Adults prefer immediate, problem-centered application rather than abstract memorization, structuring how cognitive content is learned.">
           <rect x="30" y="374" width="340" height="54" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
           <text x="45" y="397" font-size="13" font-weight="700" fill="#1e3a8a">5. Orientation to Learning (学习导向)</text>
           <text x="45" y="416" font-size="11" fill="#334155">Problem-centered, practical application over theory</text>
         </g>
 
-        <g class="node" data-d="incentive" data-t="6. Internal Motivation (内在动机) → Incentive (情感动力)" data-p="Self-esteem, confidence, and personal growth generate the internal mental energy central to Illeris’ incentive dimension.">
+        <g class="node" role="button" tabindex="0" aria-label="6. Internal Motivation: Incentive dimension" data-d="incentive" data-t="6. Internal Motivation (内在动机) → Incentive (情感动力)" data-p="Self-esteem, confidence, and personal growth generate the internal mental energy central to Illeris’ incentive dimension.">
           <rect x="30" y="452" width="340" height="54" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
           <text x="45" y="475" font-size="13" font-weight="700" fill="#1e3a8a">6. Internal Motivation (内在动机)</text>
           <text x="45" y="494" font-size="11" fill="#334155">Driven by self-esteem, satisfaction, and personal growth</text>
         </g>
 
         <!-- Illeris 3 Dimensions -->
-        <g class="node" data-d="cognitive" data-t="Content / Cognitive Dimension (内容维度 - 认知层面)" data-p="Covers knowledge, skills, and understanding. Connects to Knowles’ Role of Experience and Orientation to Learning.">
+        <g class="node" role="button" tabindex="0" aria-label="Content, Cognitive dimension" data-d="cognitive" data-t="Content / Cognitive Dimension (内容维度 - 认知层面)" data-p="Covers knowledge, skills, and understanding. Connects to Knowles’ Role of Experience and Orientation to Learning.">
           <rect x="565" y="130" width="155" height="64" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
           <text x="642" y="157" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">Content</text>
           <text x="642" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">Cognitive (认知维度)</text>
         </g>
 
-        <g class="node" data-d="incentive" data-t="Incentive / Emotional Dimension (动力维度 - 情感层面)" data-p="Covers mental energy, feelings, motivation, and resistance. Connects to Knowles’ Need to Know and Internal Motivation.">
+        <g class="node" role="button" tabindex="0" aria-label="Incentive, Emotional dimension" data-d="incentive" data-t="Incentive / Emotional Dimension (动力维度 - 情感层面)" data-p="Covers mental energy, feelings, motivation, and resistance. Connects to Knowles’ Need to Know and Internal Motivation.">
           <rect x="765" y="130" width="155" height="64" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
           <text x="842" y="157" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400e">Incentive</text>
           <text x="842" y="176" text-anchor="middle" font-size="11" font-weight="600" fill="#b45309">Emotional (情感维度)</text>
         </g>
 
-        <g class="node" data-d="interaction" data-t="Interaction / Social Dimension (互动维度 - 社会层面)" data-p="Covers action, communication, and cooperation in society. Connects to Knowles’ Self-Concept and Readiness to Learn.">
+        <g class="node" role="button" tabindex="0" aria-label="Interaction, Social dimension" data-d="interaction" data-t="Interaction / Social Dimension (互动维度 - 社会层面)" data-p="Covers action, communication, and cooperation in society. Connects to Knowles’ Self-Concept and Readiness to Learn.">
           <rect x="660" y="375" width="160" height="64" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
           <text x="740" y="402" text-anchor="middle" font-size="13.5" font-weight="700" fill="#5b21b6">Interaction</text>
           <text x="740" y="421" text-anchor="middle" font-size="11" font-weight="600" fill="#6d28d9">Social (社会维度)</text>
@@ -141,7 +152,7 @@
       </svg>
     </div>
 
-    <div class="detail">
+    <div class="detail" aria-live="polite">
       <h3 id="d-title">Holistic Alignment Overview</h3>
       <p id="d-text">Knowles’ 6 assumptions describe adult learner traits, whereas Illeris’ 3 dimensions explain the cognitive, emotional, and social mechanisms behind how learning happens.</p>
     </div>
@@ -150,3 +161,94 @@
   <script>
     const btns = document.querySelectorAll("#filters button");
     const nodes = document.querySelectorAll(".node");
+    const edges = document.querySelectorAll(".edge");
+    const dTitle = document.getElementById("d-title");
+    const dText = document.getElementById("d-text");
+
+    const dimensionCopy = {
+      all: {
+        title: "Holistic Alignment Overview",
+        text: "Knowles’ 6 assumptions describe adult learner traits, whereas Illeris’ 3 dimensions explain the cognitive, emotional, and social mechanisms behind how learning happens."
+      },
+      cognitive: {
+        title: "Content / Cognitive Dimension (内容维度 - 认知层面)",
+        text: "Focuses on knowledge, skills, and understanding. Maps to Knowles’ Role of Experience (3) and Orientation to Learning (5)."
+      },
+      incentive: {
+        title: "Incentive / Emotional Dimension (动力维度 - 情感层面)",
+        text: "Focuses on mental energy, motivation, and feelings. Maps to Knowles’ Need to Know (1) and Internal Motivation (6)."
+      },
+      interaction: {
+        title: "Interaction / Social Dimension (互动维度 - 社会层面)",
+        text: "Focuses on action, communication, and social context. Maps to Knowles’ Self-Concept (2) and Readiness to Learn (4)."
+      }
+    };
+
+    let activeFilter = "all";
+    let pinnedNode = null;
+
+    function applyFilter(dim, highlightOnly = false) {
+      nodes.forEach((n) => n.classList.toggle("dim", dim !== "all" && n.dataset.d !== dim));
+      edges.forEach((e) => {
+        const match = dim !== "all" && e.dataset.d === dim;
+        e.classList.toggle("dim", dim !== "all" && !match);
+        e.classList.toggle("highlight", match);
+      });
+      if (!highlightOnly) {
+        const copy = dimensionCopy[dim] || dimensionCopy.all;
+        dTitle.textContent = copy.title;
+        dText.textContent = copy.text;
+      }
+    }
+
+    function selectNode(node, pin = false) {
+      if (pin) {
+        pinnedNode = pinnedNode === node ? null : node;
+      }
+      const target = pinnedNode || node;
+      if (target) {
+        applyFilter(target.dataset.d, true);
+        dTitle.textContent = target.dataset.t;
+        dText.textContent = target.dataset.p;
+      } else {
+        applyFilter(activeFilter);
+      }
+    }
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.f;
+        pinnedNode = null;
+        btns.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-pressed", String(isActive));
+        });
+        applyFilter(activeFilter);
+      });
+    });
+
+    nodes.forEach((node) => {
+      node.addEventListener("mouseenter", () => {
+        if (!pinnedNode) selectNode(node, false);
+      });
+      node.addEventListener("mouseleave", () => {
+        if (!pinnedNode) applyFilter(activeFilter);
+      });
+      node.addEventListener("click", () => selectNode(node, true));
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          selectNode(node, true);
+        } else if (e.key === " ") {
+          e.preventDefault();
+        }
+      });
+      node.addEventListener("keyup", (e) => {
+        if (e.key === " ") {
+          selectNode(node, true);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
