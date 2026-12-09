@@ -448,6 +448,146 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Quick Check Quiz */
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .score-pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--gagne-bg);
+      color: var(--gagne);
+      border: 1px solid var(--gagne-border);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      background: var(--surface-alt);
+      margin: 0;
+    }
+
+    .quiz-item legend {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+      padding-inline: 0.25rem;
+      margin-block-end: 0.6rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: #94a3b8;
+    }
+
+    .quiz-opt input[type="radio"] {
+      margin-block-start: 0.22rem;
+      accent-color: var(--gagne);
+      flex: none;
+    }
+
+    .quiz-opt.is-correct {
+      border-color: #0f766e;
+      background: #f0fdfa;
+    }
+
+    .quiz-opt.is-wrong {
+      border-color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    .quiz-feedback {
+      margin-block-start: 0.65rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      background: #ffffff;
+      border-left: 4px solid var(--border);
+      color: var(--muted);
+    }
+
+    .quiz-feedback.ok {
+      border-left-color: #0f766e;
+      color: #115e59;
+    }
+
+    .quiz-feedback.err {
+      border-left-color: #b91c1c;
+      color: #991b1b;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-block-start: 1.1rem;
+    }
+
+    .btn-primary {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1e3a5f;
+    }
+
+    .btn-secondary {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #f1f5f9;
+    }
   </style>
 </head>
 <body>
@@ -619,6 +759,64 @@
           </ul>
         </div>
       </div>
+    </section>
+
+    <!-- Quick Check Exercise -->
+    <section class="card" aria-labelledby="quiz-heading">
+      <div class="quiz-header">
+        <div>
+          <h2 id="quiz-heading">Quick Check: Test Your Understanding</h2>
+          <p>Match each scenario or facilitation move to the right instructional design model.</p>
+        </div>
+        <span class="score-pill" id="quiz-score" aria-live="polite">Score: 0 / 4</span>
+      </div>
+
+      <form id="id-quiz" class="quiz-list">
+        <fieldset class="quiz-item" data-q="q1">
+          <legend>1. You are designing a 90-minute software compliance lesson where learners must follow exact steps, receive immediate feedback, and pass an end-of-session quiz. Which model is the best fit?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q1" value="merrill"> Merrill’s First Principles</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="gagne"> Gagné’s Nine Events of Instruction</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="kolb"> Kolb’s Experiential Learning Cycle</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item" data-q="q2">
+          <legend>2. After a conflict-resolution role-play, you facilitate a group debrief on feelings and reactions before introducing conflict styles. Which Kolb stage is the debrief?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q2" value="ce"> Experiencing (Concrete Experience)</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="ro"> Reflecting (Reflective Observation)</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="ac"> Thinking (Abstract Conceptualisation)</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item" data-q="q3">
+          <legend>3. You open a workshop by showing a completed workplace case (“Worked Example”) and later coach learners with gradually fading support (“Let me”). Which model are you following?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q3" value="merrill"> Merrill’s First Principles</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="gagne"> Gagné’s Nine Events of Instruction</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="kolb"> Kolb’s Experiential Learning Cycle</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item" data-q="q4">
+          <legend>4. At the end of a session, learners create a Personal Action Plan to apply new skills in their day-to-day role. Which Gagné event does this directly fulfill?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q4" value="e5"> Event 5: Provide Learning Guidance</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="e7"> Event 7: Provide Feedback</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="e9"> Event 9: Enhance Retention and Transfer of Learning</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button type="submit" class="btn-primary">Check Answers</button>
+          <button type="button" class="btn-secondary" id="quiz-reset">Reset</button>
+        </div>
+      </form>
     </section>
 
     <footer>
@@ -814,6 +1012,74 @@
         e.preventDefault();
         activateTab(tabs[nextIdx], true);
       }
+    });
+
+    // 4. Quick Check Quiz
+    const quizForm = document.getElementById("id-quiz");
+    const quizScore = document.getElementById("quiz-score");
+    const quizReset = document.getElementById("quiz-reset");
+
+    const quizKey = {
+      q1: {
+        answer: "gagne",
+        explain: "Correct: Gagné’s Nine Events is ideal for clearly sequenced, step-by-step lessons with explicit guidance, feedback, and assessment."
+      },
+      q2: {
+        answer: "ro",
+        explain: "Correct: Discussing feelings and reactions after a role-play is Reflecting (Reflective Observation), which bridges the experience to theory."
+      },
+      q3: {
+        answer: "merrill",
+        explain: "Correct: Merrill’s First Principles anchors learning in a real-world Problem (Worked Example) and moves through Demonstration (“Show me”) to Application (“Let me”) with diminishing coaching."
+      },
+      q4: {
+        answer: "e9",
+        explain: "Correct: Personal Action Plans support Event 9 (Enhance Retention and Transfer of Learning) by planning workplace application."
+      }
+    };
+
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let score = 0;
+      const total = Object.keys(quizKey).length;
+
+      Object.entries(quizKey).forEach(([qName, meta]) => {
+        const fieldset = quizForm.querySelector(`[data-q="${qName}"]`);
+        const options = fieldset.querySelectorAll(".quiz-opt");
+        const feedback = fieldset.querySelector(".quiz-feedback");
+        const checked = fieldset.querySelector(`input[name="${qName}"]:checked`);
+
+        options.forEach((opt) => opt.classList.remove("is-correct", "is-wrong"));
+
+        if (!checked) {
+          feedback.hidden = false;
+          feedback.className = "quiz-feedback err";
+          feedback.textContent = "Select an option to check your answer.";
+          return;
+        }
+
+        const isCorrect = checked.value === meta.answer;
+        if (isCorrect) score += 1;
+
+        checked.closest(".quiz-opt").classList.add(isCorrect ? "is-correct" : "is-wrong");
+        feedback.hidden = false;
+        feedback.className = `quiz-feedback ${isCorrect ? "ok" : "err"}`;
+        feedback.textContent = isCorrect
+          ? meta.explain
+          : `Not quite — ${meta.explain.replace(/^Correct:\s*/, "")}`;
+      });
+
+      quizScore.textContent = `Score: ${score} / ${total}`;
+    });
+
+    quizReset.addEventListener("click", () => {
+      quizForm.reset();
+      quizScore.textContent = "Score: 0 / 4";
+      quizForm.querySelectorAll(".quiz-opt").forEach((opt) => opt.classList.remove("is-correct", "is-wrong"));
+      quizForm.querySelectorAll(".quiz-feedback").forEach((fb) => {
+        fb.hidden = true;
+        fb.textContent = "";
+      });
     });
   </script>
 </body>
