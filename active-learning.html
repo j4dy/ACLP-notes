@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silberman’s Active Learning Qualities (A.C.T.I.V.E.S. [+]) — ACLP 3.0</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #162a45;
+      --muted: #4b5d75;
+      --border: #d7e0ea;
+      --act: #0f766e;
+      --act-bg: #f0fdfa;
+      --act-border: #99f6e4;
+      --var: #b45309;
+      --var-bg: #fffbeb;
+      --var-border: #fde68a;
+      --par: #2563eb;
+      --par-bg: #eff6ff;
+      --par-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(22, 42, 69, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      padding-block: 2rem;
+      padding-inline: clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .page-shell {
+      max-inline-size: 1140px;
+      margin-inline: auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--act);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1rem;
+    }
+
+    p { margin: 0; color: var(--muted); }
+
+    :is(button, input, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--par);
+      outline-offset: 2px;
+    }
+
+    /* 3 Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-block-start: 1.15rem;
+    }
+
+    .pillar-box {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .pillar-box.activity { border-left: 4px solid var(--act); background: var(--act-bg); }
+    .pillar-box.variety { border-left: 4px solid var(--var); background: var(--var-bg); }
+    .pillar-box.participation { border-left: 4px solid var(--par); background: var(--par-bg); }
+
+    .pillar-box strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-block-end: 0.2rem;
+    }
+
+    .pillar-box span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Infographic Figure */
+    figure {
+      margin: 1.25rem 0 0;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      margin-block-start: 0.6rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block: 1rem;
+    }
+
+    .pill-btn {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn:hover { background: #f1f5f9; }
+    .pill-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pill-btn[data-pillar="activity"][aria-pressed="true"] { background: var(--act); border-color: var(--act); }
+    .pill-btn[data-pillar="variety"][aria-pressed="true"] { background: var(--var); border-color: var(--var); }
+    .pill-btn[data-pillar="participation"][aria-pressed="true"] { background: var(--par); border-color: var(--par); }
+
+    /* 8 Qualities Interactive Cards */
+    .qualities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .q-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: var(--surface-alt);
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
+      transition: opacity 0.2s ease, border-color 0.15s ease;
+    }
+
+    .q-card.is-dimmed { opacity: 0.25; }
+    .q-card.is-checked {
+      border-color: var(--act);
+      background: #ffffff;
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .q-letter {
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: 2rem;
+      block-size: 2rem;
+      padding-inline: 0.4rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #ffffff;
+      background: var(--ink);
+    }
+
+    .q-card[data-pillar="activity"] .q-letter { background: var(--act); }
+    .q-card[data-pillar="variety"] .q-letter { background: var(--var); }
+    .q-card[data-pillar="participation"] .q-letter { background: var(--par); }
+
+    .pillar-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-activity { background: var(--act-bg); color: var(--act); border: 1px solid var(--act-border); }
+    .tag-variety { background: var(--var-bg); color: var(--var); border: 1px solid var(--var-border); }
+    .tag-participation { background: var(--par-bg); color: var(--par); border: 1px solid var(--par-border); }
+
+    .q-card p { font-size: 0.86rem; }
+    .q-tip { font-size: 0.82rem; color: var(--ink); background: #ffffff; padding: 0.5rem 0.65rem; border-radius: 7px; border: 1px solid var(--border); }
+
+    .audit-check {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      margin-block-start: 0.15rem;
+    }
+
+    .audit-check input {
+      accent-color: var(--act);
+      inline-size: 1rem;
+      block-size: 1rem;
+    }
+
+    .audit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .score-pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--act-bg);
+      color: var(--act);
+      border: 1px solid var(--act-border);
+    }
+
+    /* Quiz */
+    .quiz-list { display: grid; gap: 1rem; margin-block-start: 1rem; }
+
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      background: var(--surface-alt);
+      margin: 0;
+    }
+
+    .quiz-item legend {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      padding-inline: 0.25rem;
+      margin-block-end: 0.6rem;
+    }
+
+    .quiz-options { display: grid; gap: 0.45rem; }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .quiz-opt:hover { border-color: #94a3b8; }
+    .quiz-opt input[type="radio"] { margin-block-start: 0.22rem; accent-color: var(--act); flex: none; }
+    .quiz-opt.is-correct { border-color: var(--act); background: var(--act-bg); }
+    .quiz-opt.is-wrong { border-color: #b91c1c; background: #fef2f2; }
+
+    .quiz-feedback {
+      margin-block-start: 0.65rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      background: #ffffff;
+      border-left: 4px solid var(--border);
+      color: var(--muted);
+    }
+
+    .quiz-feedback.ok { border-left-color: var(--act); color: #115e59; }
+    .quiz-feedback.err { border-left-color: #b91c1c; color: #991b1b; }
+
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 1.1rem; }
+
+    .btn-primary {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-block-end: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Section 1: Silberman's 3 Pillars & Visual Infographic -->
+    <section class="card" aria-labelledby="page-title">
+      <p class="eyebrow">ACLP 3.0 · Module 1 · Section 4.2.5</p>
+      <h1 id="page-title">Silberman’s Active Learning Qualities (A.C.T.I.V.E.S. [+])</h1>
+      <p>
+        As noted by <strong>Silberman (2006)</strong>, effective adult training rests on three pillars—<strong>Activity</strong>, <strong>Variety</strong>, and <strong>Participation</strong>—operationalised through eight active learning qualities.
+      </p>
+
+      <div class="pillars-grid">
+        <div class="pillar-box activity">
+          <strong>1. Activity</strong>
+          <span>Learners actively process, practise, and solve real-world problems rather than passively listening.</span>
+        </div>
+        <div class="pillar-box variety">
+          <strong>2. Variety</strong>
+          <span>Mixes cognitive, affective, and behavioural learning across multiple methods to sustain engagement.</span>
+        </div>
+        <div class="pillar-box participation">
+          <strong>3. Participation</strong>
+          <span>Harnesses group collaboration, peer interaction, and learners’ prior workplace expertise.</span>
+        </div>
+      </div>
+
+      <figure>
+        <img src="assets/silberman-active-learning.jpg" alt="Active Learning Qualities — The A.C.T.I.V.E.S. [+] Framework for Engaged Training showing all 8 qualities">
+        <figcaption>Visual summary: <strong>A.C.T.I.V.E.S. [+]</strong> mnemonic mapping Silberman’s 8 Active Learning Qualities.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 2: Interactive 8 Qualities & Lesson Self-Audit -->
+    <section class="card" aria-labelledby="qualities-heading">
+      <div class="audit-bar">
+        <div>
+          <h2 id="qualities-heading">The 8 Qualities — Interactive Lesson Checklist</h2>
+          <p>Filter by Silberman’s 3 pillars and tick off the qualities your current lesson plan already covers.</p>
+        </div>
+        <span class="score-pill" id="audit-score" aria-live="polite">Lesson Coverage: 0 / 8</span>
+      </div>
+
+      <div class="filter-bar" id="pillar-filters" role="group" aria-label="Filter qualities by Silberman pillar">
+        <button type="button" class="pill-btn" data-pillar="all" aria-pressed="true">All 8 Qualities</button>
+        <button type="button" class="pill-btn" data-pillar="activity" aria-pressed="false">Activity</button>
+        <button type="button" class="pill-btn" data-pillar="variety" aria-pressed="false">Variety</button>
+        <button type="button" class="pill-btn" data-pillar="participation" aria-pressed="false">Participation</button>
+      </div>
+
+      <div class="qualities-grid" id="qualities-grid">
+        <article class="q-card" data-pillar="activity">
+          <div class="q-head">
+            <span class="q-letter">A</span>
+            <span class="pillar-tag tag-activity">Activity</span>
+          </div>
+          <h3>1. Moderate Level of Content</h3>
+          <p><strong>Appropriate &amp; Moderate Content:</strong> Focus on “must-know” rather than “good-to-know” so there is time for activity-based learning.</p>
+          <div class="q-tip"><strong>Facilitator Tip:</strong> Trim nice-to-have slides into a handout and protect practice time.</div>
+          <label class="audit-check"><input type="checkbox" class="audit-box"> Covered in my lesson</label>
+        </article>
+
+        <article class="q-card" data-pillar="variety">
+          <div class="q-head">
+            <span class="q-letter">C</span>
+            <span class="pillar-tag tag-variety">Variety</span>
+          </div>
+          <h3>2. Balance Affective, Behavioural &amp; Cognitive</h3>
+          <p><strong>ABC Balance:</strong> Address emotional responses (affective), skill-building (behavioural), and knowledge acquisition (cognitive).</p>
+          <div class="q-tip"><strong>Facilitator Tip:</strong> Pair a short concept brief with a hands-on drill and a reflection check-in.</div>
+          <label class="audit-check"><input type="checkbox" class="audit-box"> Covered in my lesson</label>
+        </article>
+
+        <article class="q-card" data-pillar="variety">
+          <div class="q-head">
+            <span class="q-letter">T</span>
+            <span class="pillar-tag tag-variety">Variety</span>
+          </div>
+          <h3>3. Variety of Learning Approaches</h3>
+          <p><strong>Techniques &amp; Varied Approaches:</strong> Combine demos, hands-on practice, group discussions, case studies, and role-plays.</p>
+          <div class="q-tip"><strong>Facilitator Tip:</strong> Switch interaction formats every 15–20 minutes to accommodate diverse styles.</div>
+          <label class="audit-check"><input type="checkbox" class="audit-box"> Covered in my lesson</label>
+        </article>
+
+        <article class="q-card" data-pillar="participation">
+          <div class="q-head">
+            <span class="q-letter">I</span>
+            <span class="pillar-tag tag-participation">Participation</span>
+          </div>
+          <h3>4. Opportunities for Group Participation</h3>
+          <p><strong>Interaction &amp; Group Participation:</strong> Promote group work in varied combinations (pairs, triads, small teams) to encourage social learning.</p>
+          <div class="q-tip"><strong>Facilitator Tip:</strong> Rotate pairs and triads across activities so quieter learners engage too.</div>
+          <label class="audit-check"><input type="checkbox" class="audit-box"> Covered in my lesson</label>
+        </article>
+
+        <article class="q-card" data-pillar="participation">
+          <div class="q-head">
+            <span class="q-letter">V</span>
+            <span class="pillar-tag tag-participation">Participation</span>
+          </div>
+          <h3>5. Utilisation of Participants’ Expertise</h3>
+          <p><strong>Value Participants’ Expertise:</strong> Leverage learners’ prior experience to enrich discussions and let them test and apply ideas.</p>
+          <div class="q-tip"><strong>Facilitator Tip:</strong> Ask experienced learners to share real cases before introducing new templates.</div>
+          <label class="audit-check"><input type="checkbox" class="audit-box"> Covered in my lesson</label>
+        </article>
+
+        <article class="q-card" data-pillar="activity">
+          <div class="q-head">
+            <span class="q-letter">E</span>
+            <span class="pillar-tag tag-activity">Activity</span>
+          </div>
+          <h3>6. Recycling Earlier Learned Concepts &amp; Skills</h3>
+          <p><strong>Embed &amp; Recycle:</strong> Ensure frequent repetition during the session—reinforce key skills through regular practice and reflection.</p>
+          <div class="q-tip"><strong>Facilitator Tip:</strong> Build a later role-play that reuses frameworks taught in the morning block.</div>
+          <label class="audit-check"><input type="checkbox" class="audit-box"> Covered in my lesson</label>
+        </article>
+
+        <article class="q-card" data-pillar="activity">
+          <div class="q-head">
+            <span class="q-letter">S</span>
+            <span class="pillar-tag tag-activity">Activity</span>
+          </div>
+          <h3>7. Real-Life Problem Solving</h3>
+          <p><strong>Solving Real-Life Problems:</strong> Have learners work on authentic workplace challenges so learning feels practical and relevant.</p>
+          <div class="q-tip"><strong>Facilitator Tip:</strong> Replace generic textbook scenarios with actual issues from learners’ roles.</div>
+          <label class="audit-check"><input type="checkbox" class="audit-box"> Covered in my lesson</label>
+        </article>
+
+        <article class="q-card" data-pillar="participation">
+          <div class="q-head">
+            <span class="q-letter">[+]</span>
+            <span class="pillar-tag tag-participation">Participation</span>
+          </div>
+          <h3>8. Allowance for Future Planning</h3>
+          <p><strong>Expansion &amp; Future Planning:</strong> Factor in discussion time so participants plan how they will apply their learning back at work.</p>
+          <div class="q-tip"><strong>Facilitator Tip:</strong> End with a 5-minute action plan: “What is one thing you’ll try this week?”</div>
+          <label class="audit-check"><input type="checkbox" class="audit-box"> Covered in my lesson</label>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: Quick Check Quiz -->
+    <section class="card" aria-labelledby="quiz-heading">
+      <div class="audit-bar">
+        <div>
+          <h2 id="quiz-heading">Quick Check: Silberman’s Active Learning Qualities</h2>
+          <p>Test your understanding of the 3 pillars and 8 qualities.</p>
+        </div>
+        <span class="score-pill" id="quiz-score" aria-live="polite">Score: 0 / 4</span>
+      </div>
+
+      <form id="silberman-quiz" class="quiz-list">
+        <fieldset class="quiz-item" data-q="q1">
+          <legend>1. According to Silberman (2006), what are the three pillars of effective active training?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q1" value="a"> Attention, Guidance, Assessment</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="b"> Activity, Variety, Participation</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="c"> Experiencing, Reflecting, Acting</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item" data-q="q2">
+          <legend>2. Why does Silberman recommend keeping content to a “moderate level” (“must-know” vs. “good-to-know”)?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q2" value="a"> To end the workshop early</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="b"> To free up time for activity-based learning</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="c"> To avoid answering learner questions</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item" data-q="q3">
+          <legend>3. Having learners revisit morning concepts in an afternoon simulation demonstrates which active learning quality?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q3" value="a"> Recycling of Earlier Learned Concepts and Skills</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="b"> Moderate Level of Content</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="c"> Allowance for Future Planning</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item" data-q="q4">
+          <legend>4. What does “ABC Balance” refer to in Silberman’s 8 qualities?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q4" value="a"> Audience, Behaviour, Condition</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="b"> Affective, Behavioural, and Cognitive Learning</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="c"> Activate, Build, Conclude</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button type="submit" class="btn-primary">Check Answers</button>
+          <button type="button" class="btn-secondary" id="quiz-reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      ACLP 3.0 Study Notes · Source: <em>ACLP 3.0 Learner’s Guide M1 v1.2</em> (pp. 45–46, Silberman 2006)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Pillar Filter
+    const pillarBtns = document.querySelectorAll("#pillar-filters button");
+    const qCards = document.querySelectorAll(".q-card");
+
+    pillarBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.pillar;
+        pillarBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        qCards.forEach((card) => {
+          card.classList.toggle("is-dimmed", p !== "all" && card.dataset.pillar !== p);
+        });
+      });
+    });
+
+    // 2. Lesson Self-Audit Counter
+    const auditBoxes = document.querySelectorAll(".audit-box");
+    const auditScore = document.getElementById("audit-score");
+
+    auditBoxes.forEach((box) => {
+      box.addEventListener("change", () => {
+        box.closest(".q-card").classList.toggle("is-checked", box.checked);
+        const count = document.querySelectorAll(".audit-box:checked").length;
+        auditScore.textContent = `Lesson Coverage: ${count} / ${auditBoxes.length}`;
+      });
+    });
+
+    // 3. Quiz
+    const quizForm = document.getElementById("silberman-quiz");
+    const quizScore = document.getElementById("quiz-score");
+    const quizReset = document.getElementById("quiz-reset");
+
+    const quizKey = {
+      q1: {
+        answer: "b",
+        explain: "Correct: Silberman (2006) identifies Activity, Variety, and Participation as the three pillars of effective training."
+      },
+      q2: {
+        answer: "b",
+        explain: "Correct: Keeping content to “must-know” rather than “good-to-know” frees up time for activity-based learning."
+      },
+      q3: {
+        answer: "a",
+        explain: "Correct: Frequent repetition and practice of earlier concepts ensures retention (Recycling Earlier Learned Concepts & Skills)."
+      },
+      q4: {
+        answer: "b",
+        explain: "Correct: Training should balance Affective (emotional responses), Behavioural (skill-building), and Cognitive (knowledge) learning."
+      }
+    };
+
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let score = 0;
+      const total = Object.keys(quizKey).length;
+
+      Object.entries(quizKey).forEach(([qName, meta]) => {
+        const fieldset = quizForm.querySelector(`[data-q="${qName}"]`);
+        const options = fieldset.querySelectorAll(".quiz-opt");
+        const feedback = fieldset.querySelector(".quiz-feedback");
+        const checked = fieldset.querySelector(`input[name="${qName}"]:checked`);
+
+        options.forEach((opt) => opt.classList.remove("is-correct", "is-wrong"));
+
+        if (!checked) {
+          feedback.hidden = false;
+          feedback.className = "quiz-feedback err";
+          feedback.textContent = "Select an option to check your answer.";
+          return;
+        }
+
+        const isCorrect = checked.value === meta.answer;
+        if (isCorrect) score += 1;
+
+        checked.closest(".quiz-opt").classList.add(isCorrect ? "is-correct" : "is-wrong");
+        feedback.hidden = false;
+        feedback.className = `quiz-feedback ${isCorrect ? "ok" : "err"}`;
+        feedback.textContent = isCorrect
+          ? meta.explain
+          : `Not quite — ${meta.explain.replace(/^Correct:\s*/, "")}`;
+      });
+
+      quizScore.textContent = `Score: ${score} / ${total}`;
+    });
+
+    quizReset.addEventListener("click", () => {
+      quizForm.reset();
+      quizScore.textContent = "Score: 0 / 4";
+      quizForm.querySelectorAll(".quiz-opt").forEach((opt) => opt.classList.remove("is-correct", "is-wrong"));
+      quizForm.querySelectorAll(".quiz-feedback").forEach((fb) => {
+        fb.hidden = true;
+        fb.textContent = "";
+      });
+    });
+  </script>
+</body>
+</html>
