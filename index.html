@@ -1,266 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Knowles' Andragogy vs. Illeris' 3 Dimensions of Learning</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACLP 3.0 Study Notes — Index</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --knowles: #2563eb;
-      --knowles-light: #eff6ff;
-      --cognitive: #0d9488;
-      --cognitive-light: #f0fdfa;
-      --incentive: #d97706;
-      --incentive-light: #fffbeb;
-      --interaction: #7c3aed;
-      --interaction-light: #f5f3ff;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #162a45;
+      --muted: #4b5d75;
+      --border: #d7e0ea;
+      --accent: #0f766e;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(22, 42, 69, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 2rem 1rem;
-      line-height: 1.5;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      padding-block: 2rem;
+      padding-inline: clamp(1rem, 3vw, 2.5rem);
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      background: var(--card);
+    .page-shell {
+      max-inline-size: 1120px;
+      margin-inline: auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      box-shadow: var(--shadow);
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 1.5rem;
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
     }
 
     h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.2;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
+    p { margin: 0; color: var(--muted); }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-block-start: 1.25rem;
     }
 
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+    .note-link {
+      display: grid;
       gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    button {
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    button:hover {
-      background: #f1f5f9;
-    }
-
-    button.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    .diagram-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fcfcfd;
-    }
-
-    svg {
-      width: 100%;
-      min-width: 820px;
-      height: auto;
-      display: block;
-    }
-
-    .node-group {
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    .link-path {
-      fill: none;
-      stroke-width: 2.5;
-      transition: opacity 0.2s ease, stroke-width 0.2s ease;
-    }
-
-    .dimmed {
-      opacity: 0.22;
-    }
-
-    .info-panel {
-      margin-top: 1.5rem;
+      align-content: start;
       padding: 1.25rem;
-      border-radius: 12px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
       background: #f8fafc;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .info-panel h3 {
-      font-size: 1.05rem;
-      color: var(--text);
+    .note-link:hover {
+      border-color: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(22, 42, 69, 0.08);
     }
 
-    .info-panel p {
-      font-size: 0.92rem;
-      color: var(--muted);
+    .note-link:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
     }
 
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.25rem;
-      margin-top: 1.25rem;
-      font-size: 0.82rem;
-      color: var(--muted);
+    .note-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
+    .note-link h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--ink);
     }
 
-    .dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
+    .note-link p {
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Knowles’ Andragogy &amp; Illeris’ 3 Dimensions of Learning</h1>
-      <p class="subtitle">Click a filter button or hover over any node to explore how adult learning assumptions map to cognitive, emotional, and social dimensions.</p>
-    </header>
+  <main class="page-shell">
+    <section class="card">
+      <p class="eyebrow">ACLP 3.0 · Module 1</p>
+      <h1>Interactive Study Notes</h1>
+      <p>Quick-reference visual diagrams, model comparisons, and practice exercises for ACLP 3.0.</p>
 
-    <div class="controls" id="filter-controls">
-      <button class="active" data-filter="all">Show All Connections</button>
-      <button data-filter="cognitive">Content (Cognitive)</button>
-      <button data-filter="incentive">Incentive (Emotional)</button>
-      <button data-filter="interaction">Interaction (Social)</button>
-    </div>
+      <div class="notes-grid">
+        <a class="note-link" href="andragogy.html">
+          <span class="note-tag">Adult Learning Theory</span>
+          <h2>Knowles’ Andragogy vs. Illeris’ 3 Dimensions</h2>
+          <p>Interactive diagram mapping Knowles’ 6 assumptions to Illeris’ Content, Incentive, and Interaction dimensions.</p>
+        </a>
 
-    <div class="diagram-wrapper">
-      <svg viewBox="0 0 1000 560" xmlns="http://w3.org">
-        <!-- Column Headers -->
-        <text x="210" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">
-          KNOWLES’ 6 ASSUMPTIONS (ANDRAGOGY)
-        </text>
-        <text x="760" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
-          ILLERIS’ 3 DIMENSIONS OF LEARNING
-        </text>
+        <a class="note-link" href="instructional-design-model.html">
+          <span class="note-tag">Design &amp; Facilitation</span>
+          <h2>Merrill vs. Gagné vs. Kolb vs. L.E.A.D.</h2>
+          <p>Side-by-side comparison, cross-model phase alignment explorer, scenario matcher, and a 5-question check.</p>
+        </a>
 
-        <!-- Illeris Triangle Background & Society Box -->
-        <rect x="540" y="55" width="430" height="475" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="6 4" />
-        <text x="755" y="512" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">
-          SOCIETY &amp; EXTERNAL ENVIRONMENT (社会与外在环境)
-        </text>
-
-        <!-- Triangle Edges connecting Illeris' 3 Dimensions -->
-        <line x1="655" y1="165" x2="865" y2="165" stroke="#94a3b8" stroke-width="2.5" />
-        <line x1="655" y1="165" x2="760" y2="415" stroke="#94a3b8" stroke-width="2.5" />
-        <line x1="865" y1="165" x2="760" y2="415" stroke="#94a3b8" stroke-width="2.5" />
-        <text x="760" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">
-          ← Internal Acquisition Process →
-        </text>
-        <text x="760" y="295" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">
-          ↕ Interaction Process
-        </text>
-
-        <!-- Connecting Paths (Knowles -> Illeris) -->
-        <!-- 1. Need to Know -> Incentive -->
-        <path class="link-path" data-dim="incentive" data-knowles="k1"
-              d="M 380 95 C 490 95, 680 120, 795 155" stroke="#d97706" />
-        <!-- 2. Self-Concept -> Interaction -->
-        <path class="link-path" data-dim="interaction" data-knowles="k2"
-              d="M 380 175 C 480 175, 560 415, 675 415" stroke="#7c3aed" />
-        <!-- 3. Role of Experience -> Content -->
-        <path class="link-path" data-dim="cognitive" data-knowles="k3"
-              d="M 380 255 C 470 255, 500 165, 575 165" stroke="#0d9488" />
-        <!-- 4. Readiness to Learn -> Interaction -->
-        <path class="link-path" data-dim="interaction" data-knowles="k4"
-              d="M 380 335 C 480 335, 560 425, 675 425" stroke="#7c3aed" />
-        <!-- 5. Orientation to Learning -> Content -->
-        <path class="link-path" data-dim="cognitive" data-knowles="k5"
-              d="M 380 415 C 490 415, 510 185, 575 185" stroke="#0d9488" />
-        <!-- 6. Internal Motivation -> Incentive -->
-        <path class="link-path" data-dim="incentive" data-knowles="k6"
-              d="M 380 495 C 540 495, 760 270, 845 205" stroke="#d97706" />
-
-        <!-- Knowles Nodes (Left Column) -->
-        <g class="node-group" data-dim="incentive" data-knowles="k1"
-           data-title="1. The Need to Know (认知目的) → Incentive (情感动力)"
-           data-desc="Adults must understand why learning matters before investing mental energy, directly triggering Illeris' emotional incentive dimension.">
-          <rect x="40" y="65" width="340" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
-          <text x="56" y="90" font-size="13.5" font-weight="700" fill="#1e3a8a">1. The Need to Know (学习需求)</text>
-          <text x="56" y="110" font-size="11.5" fill="#334155">Understanding why a topic matters before committing</text>
-        </g>
-
-        <g class="node-group" data-dim="interaction" data-knowles="k2"
-           data-title="2. Self-Concept (自我概念) → Interaction (社会互动)"
-           data-desc="As adults become autonomous and self-directed, how they negotiate control with instructors and peers shapes Illeris' social interaction dimension.">
-          <rect x="40" y="145" width="340" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
-          <text x="56" y="170" font-size="13.5" font-weight="700" fill="#1e3a8a">2. Self-Concept (自我概念)</text>
-          <text x="56" y="190" font-size="11.5" fill="#334155">Moving from dependency toward self-directed autonomy</text>
-        </g>
-
-        <g class="node-group" data-dim="cognitive" data-knowles="k3"
-           data-title="3. Role of Experience (经验作用) → Content (认知内容)"
-           data-desc="Prior life and work experiences act as the cognitive foundation for constructing new knowledge and skills in Illeris' content dimension.">
-          <rect x="40" y="225" width="340" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
-          <text x="56" y="250" font-size="13.5" font-weight="700" fill="#1e3a8a">3. Role of Experience (经验的作用)</text>
-          <text x="56" y="270" font-size="11.5" fill="#334155">Drawing on past life/work experience as a learning resource</text>
-        </g>
-
-        <g class="node-group" data-dim="interaction" data-knowles="k4"
-           data-title="4. Readiness to Learn (学习准备度) → Interaction (社会互动)"
-           data-desc="Readiness is triggered by shifting social roles and workplace demands, linking individual timing directly to societal interaction.">
-          <rect x="40" y="305" width="340" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
-          <text x="56" y="330" font-size="13.5" font-weight="700" fill="#1e3a8a">4. Readiness to Learn (学习的准备度)</text>
-          <text x="56" y="350" font-size="11.5" fill="#334155">Triggered by evolving social roles and real-life tasks</text>
-        </g>
-
-        <g class="node-group" data-dim="cognitive" data-knowles="k5"
-           data-title="5. Orientation to Learning (学习导向) → Content (认知内容)"
-           data-desc="Adults prefer immediate, problem-centered application over abstract memorization, shaping how cognitive content is organized.">
-          <rect x="40" y="385" width="340" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
-          <text x="56" y="410" font-size="13.5" font-weight="700" fill="#1e3a8a">5. Orientation to Learning (学习导向)</text>
+        <a class="note-link" href="classroom-design-exercise.html">
+          <span class="note-tag">Practice Exercise</span>
+          <h2>Classroom Design Exercise (To-Do Matrix)</h2>
+          <p>ABCD learning outcomes and an interactive Eisenhower priority matrix exercise with instant feedback.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
