@@ -3,6 +3,7 @@
   const NOTES_PAGES = [
     { href: "index.html", label: "All Notes" },
     { href: "andragogy.html", label: "Andragogy vs. Illeris" },
+    { href: "blooms-taxonomy.html", label: "Bloom’s 3 Domains" },
     { href: "instructional-design-model.html", label: "ID Models & L.E.A.D." },
     { href: "classroom-design-exercise.html", label: "Classroom Exercise" }
   ];

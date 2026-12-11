@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bloom’s Taxonomy: 3 Domains &amp; Interactive Pyramids — ACLP 3.0</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #162a45;
+      --muted: #4b5d75;
+      --border: #d7e0ea;
+      --cog: #2563eb;
+      --cog-bg: #eff6ff;
+      --cog-border: #bfdbfe;
+      --aff: #be123c;
+      --aff-bg: #fff1f2;
+      --aff-border: #fecdd3;
+      --psy: #0f766e;
+      --psy-bg: #f0fdfa;
+      --psy-border: #99f6e4;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(22, 42, 69, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      padding-block: 2rem;
+      padding-inline: clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .page-shell {
+      max-inline-size: 1140px;
+      margin-inline: auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cog);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.02rem;
+    }
+
+    p { margin: 0; color: var(--muted); }
+
+    :is(button, select, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--cog);
+      outline-offset: 2px;
+    }
+
+    /* Domain Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-start: 1.25rem;
+    }
+
+    .pill-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-btn:hover { background: #f1f5f9; }
+    .pill-btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .pill-btn[data-domain="cognitive"][aria-pressed="true"] { background: var(--cog); border-color: var(--cog); }
+    .pill-btn[data-domain="affective"][aria-pressed="true"] { background: var(--aff); border-color: var(--aff); }
+    .pill-btn[data-domain="psychomotor"][aria-pressed="true"] { background: var(--psy); border-color: var(--psy); }
+
+    /* Pyramids Grid */
+    .pyramids-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-block-start: 1.25rem;
+    }
+
+    .pyramid-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      background: var(--surface-alt);
+      display: grid;
+      gap: 0.65rem;
+      align-content: start;
+    }
+
+    .pyramid-card[hidden] { display: none; }
+    .pyramid-card[data-domain="cognitive"] { border-top: 4px solid var(--cog); }
+    .pyramid-card[data-domain="affective"] { border-top: 4px solid var(--aff); }
+    .pyramid-card[data-domain="psychomotor"] { border-top: 4px solid var(--psy); }
+
+    .pyramid-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .pyramid-head h2 {
+      font-size: 1.08rem;
+      margin: 0;
+    }
+
+    .theorist {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .pyramid-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tier {
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .tier:hover polygon,
+    .tier[aria-pressed="true"] polygon {
+      stroke: #0f172a;
+      stroke-width: 2.6;
+      filter: brightness(0.96);
+    }
+
+    .tier text {
+      pointer-events: none;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    /* Level & Verb Inspector */
+    .inspector {
+      margin-block-start: 1.25rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .inspector-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .domain-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .tag-cognitive { background: var(--cog-bg); color: var(--cog); border-color: var(--cog-border); }
+    .tag-affective { background: var(--aff-bg); color: var(--aff); border-color: var(--aff-border); }
+    .tag-psychomotor { background: var(--psy-bg); color: var(--psy); border-color: var(--psy-border); }
+
+    .verb-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-block-start: 0.25rem;
+    }
+
+    .verb-chip {
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .verb-chip:hover { background: #e2e8f0; }
+    .verb-chip[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .sample-lo {
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      background: #ffffff;
+      border-left: 4px solid var(--cog);
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* ACLP Guidelines + LO Builder */
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-block: 1rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field select {
+      padding: 0.5rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .guidelines-list {
+      margin: 0.75rem 0 0;
+      padding-inline-start: 1.2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    /* Quick Check Quiz */
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .score-pill {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--cog-bg);
+      color: var(--cog);
+      border: 1px solid var(--cog-border);
+    }
+
+    .quiz-list { display: grid; gap: 1rem; }
+
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      background: var(--surface-alt);
+      margin: 0;
+    }
+
+    .quiz-item legend {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      padding-inline: 0.25rem;
+      margin-block-end: 0.6rem;
+    }
+
+    .quiz-options { display: grid; gap: 0.45rem; }
+
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .quiz-opt:hover { border-color: #94a3b8; }
+
+    .quiz-opt input[type="radio"] {
+      margin-block-start: 0.22rem;
+      accent-color: var(--cog);
+      flex: none;
+    }
+
+    .quiz-opt.is-correct { border-color: var(--psy); background: var(--psy-bg); }
+    .quiz-opt.is-wrong { border-color: #b91c1c; background: #fef2f2; }
+
+    .quiz-feedback {
+      margin-block-start: 0.65rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      background: #ffffff;
+      border-left: 4px solid var(--border);
+      color: var(--muted);
+    }
+
+    .quiz-feedback.ok { border-left-color: var(--psy); color: #115e59; }
+    .quiz-feedback.err { border-left-color: #b91c1c; color: #991b1b; }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-block-start: 1.1rem;
+    }
+
+    .btn-primary {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-block-end: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <!-- Section 1: Interactive 3-Domain Pyramids -->
+    <section class="card" aria-labelledby="page-title">
+      <p class="eyebrow">ACLP 3.0 · Module 1 · Writing Effective Learning Outcomes</p>
+      <h1 id="page-title">Bloom’s Taxonomy: Cognitive, Affective &amp; Psychomotor Pyramids</h1>
+      <p>
+        Bloom’s Taxonomy divides learning into three domains: <strong>Cognitive</strong> (thinking), <strong>Affective</strong> (feeling/attitude), and <strong>Psychomotor</strong> (doing/skills).
+        Click any tier on the pyramids below to inspect its explanation, action verbs, and sample learning outcome.
+      </p>
+
+      <div class="filter-bar" id="domain-filters" role="group" aria-label="Filter taxonomy domains">
+        <button type="button" class="pill-btn" data-domain="all" aria-pressed="true">All 3 Pyramids</button>
+        <button type="button" class="pill-btn" data-domain="cognitive" aria-pressed="false">Cognitive (6 Levels)</button>
+        <button type="button" class="pill-btn" data-domain="affective" aria-pressed="false">Affective (5 Levels)</button>
+        <button type="button" class="pill-btn" data-domain="psychomotor" aria-pressed="false">Psychomotor — Dave (5 Levels)</button>
+      </div>
+
+      <div class="pyramids-grid">
+        <!-- Cognitive Pyramid (6 levels) -->
+        <article class="pyramid-card" data-domain="cognitive">
+          <div class="pyramid-head">
+            <h2>Cognitive (Thinking)</h2>
+            <span class="theorist">Bloom (1956) / Anderson &amp; Krathwohl (2001)</span>
+          </div>
+          <svg class="pyramid-svg" viewBox="0 0 320 276" role="group" aria-label="Cognitive domain 6-level pyramid">
+            <g class="tier" role="button" tabindex="0" data-key="cog-6" aria-label="Cognitive level 6: Create" aria-pressed="false">
+              <polygon points="160,8 190,50 130,50" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="38" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">6. Create</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="cog-5" aria-label="Cognitive level 5: Evaluate" aria-pressed="false">
+              <polygon points="130,52 190,52 216,94 104,94" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="77" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">5. Evaluate</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="cog-4" aria-label="Cognitive level 4: Analyse" aria-pressed="false">
+              <polygon points="104,96 216,96 242,138 78,138" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="121" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">4. Analyse</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="cog-3" aria-label="Cognitive level 3: Apply" aria-pressed="false">
+              <polygon points="78,140 242,140 268,182 52,182" fill="#60a5fa" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="165" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">3. Apply</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="cog-2" aria-label="Cognitive level 2: Understand" aria-pressed="false">
+              <polygon points="52,184 268,184 294,226 26,226" fill="#93c5fd" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="209" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">2. Understand</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="cog-1" aria-label="Cognitive level 1: Remember" aria-pressed="true">
+              <polygon points="26,228 294,228 314,270 6,270" fill="#dbeafe" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="253" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="700">1. Remember</text>
+            </g>
+          </svg>
+        </article>
+
+        <!-- Affective Pyramid (5 levels) -->
+        <article class="pyramid-card" data-domain="affective">
+          <div class="pyramid-head">
+            <h2>Affective (Feeling / Attitude)</h2>
+            <span class="theorist">Krathwohl et al. (1964)</span>
+          </div>
+          <svg class="pyramid-svg" viewBox="0 0 320 276" role="group" aria-label="Affective domain 5-level pyramid">
+            <g class="tier" role="button" tabindex="0" data-key="aff-5" aria-label="Affective level 5: Characterise" aria-pressed="false">
+              <polygon points="160,8 202,60 118,60" fill="#9f1239" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="45" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">5. Characterise</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="aff-4" aria-label="Affective level 4: Organise" aria-pressed="false">
+              <polygon points="118,62 202,62 232,112 88,112" fill="#be123c" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="91" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">4. Organise</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="aff-3" aria-label="Affective level 3: Value" aria-pressed="false">
+              <polygon points="88,114 232,114 260,164 60,164" fill="#e11d48" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="143" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">3. Value</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="aff-2" aria-label="Affective level 2: Respond" aria-pressed="false">
+              <polygon points="60,166 260,166 288,216 32,216" fill="#fda4af" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="195" text-anchor="middle" fill="#4c0519" font-size="12" font-weight="700">2. Respond</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="aff-1" aria-label="Affective level 1: Receive" aria-pressed="false">
+              <polygon points="32,218 288,218 314,270 6,270" fill="#ffe4e6" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="248" text-anchor="middle" fill="#881337" font-size="12" font-weight="700">1. Receive</text>
+            </g>
+          </svg>
+        </article>
+
+        <!-- Psychomotor Pyramid (Dave, 1975 — 5 levels) -->
+        <article class="pyramid-card" data-domain="psychomotor">
+          <div class="pyramid-head">
+            <h2>Psychomotor (Doing / Skills)</h2>
+            <span class="theorist">Dave (1975)</span>
+          </div>
+          <svg class="pyramid-svg" viewBox="0 0 320 276" role="group" aria-label="Psychomotor domain 5-level pyramid by Dave">
+            <g class="tier" role="button" tabindex="0" data-key="psy-5" aria-label="Psychomotor level 5: Naturalisation" aria-pressed="false">
+              <polygon points="160,8 202,60 118,60" fill="#115e59" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="45" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">5. Naturalisation</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="psy-4" aria-label="Psychomotor level 4: Articulation" aria-pressed="false">
+              <polygon points="118,62 202,62 232,112 88,112" fill="#0f766e" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="91" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">4. Articulation</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="psy-3" aria-label="Psychomotor level 3: Precision" aria-pressed="false">
+              <polygon points="88,114 232,114 260,164 60,164" fill="#14b8a6" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="143" text-anchor="middle" fill="#042f2e" font-size="12" font-weight="700">3. Precision</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="psy-2" aria-label="Psychomotor level 2: Manipulation" aria-pressed="false">
+              <polygon points="60,166 260,166 288,216 32,216" fill="#5eead4" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="195" text-anchor="middle" fill="#042f2e" font-size="12" font-weight="700">2. Manipulation</text>
+            </g>
+            <g class="tier" role="button" tabindex="0" data-key="psy-1" aria-label="Psychomotor level 1: Imitation" aria-pressed="false">
+              <polygon points="32,218 288,218 314,270 6,270" fill="#ccfbf1" stroke="#ffffff" stroke-width="1.5" />
+              <text x="160" y="248" text-anchor="middle" fill="#115e59" font-size="12" font-weight="700">1. Imitation</text>
+            </g>
+          </svg>
+        </article>
+      </div>
+
+      <!-- Inspector -->
+      <div class="inspector" aria-live="polite">
+        <div class="inspector-meta">
+          <span class="domain-tag tag-cognitive" id="ins-domain">Cognitive Domain · Bloom / Anderson &amp; Krathwohl</span>
+        </div>
+        <h3 id="ins-title">Level 1: Remember</h3>
+        <p id="ins-desc">Retention and recall of facts, dates, places, and basic concept knowledge.</p>
+        <div>
+          <strong style="font-size: 0.84rem;">Action Verbs (click any verb to preview a learning outcome):</strong>
+          <div class="verb-chips" id="ins-verbs"></div>
+        </div>
+        <div class="sample-lo" id="ins-sample"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: LO Builder & ACLP Guidelines -->
+    <section class="card" aria-labelledby="builder-heading">
+      <h2 id="builder-heading">Learning Outcome Verb Picker &amp; ACLP Guidelines</h2>
+      <p>Choose a domain, target level, and action verb to draft a clean, measurable learning outcome.</p>
+
+      <div class="builder-grid">
+        <div class="field">
+          <label for="b-domain">1. Domain</label>
+          <select id="b-domain">
+            <option value="cognitive">Cognitive (Thinking)</option>
+            <option value="affective">Affective (Feeling / Attitude)</option>
+            <option value="psychomotor">Psychomotor — Dave (Doing / Skills)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="b-level">2. Complexity Level</label>
+          <select id="b-level"></select>
+        </div>
+        <div class="field">
+          <label for="b-verb">3. Action Verb</label>
+          <select id="b-verb"></select>
+        </div>
+      </div>
+
+      <div class="sample-lo" id="builder-output" aria-live="polite"></div>
+
+      <ol class="guidelines-list">
+        <li><strong>Avoid overlapping domains:</strong> Generally, do not mix Cognitive, Affective, and Psychomotor verbs in a single learning outcome.</li>
+        <li><strong>Match verb to level:</strong> Select a verb from the exact domain and complexity level required for competence.</li>
+        <li><strong>Align activities:</strong> Choose instructional methods and assessments that let adult learners actually demonstrate that verb.</li>
+      </ol>
+    </section>
+
+    <!-- Section 3: Quick Check Quiz -->
+    <section class="card" aria-labelledby="quiz-heading">
+      <div class="quiz-header">
+        <div>
+          <h2 id="quiz-heading">Quick Check: 3 Domains of Bloom’s Taxonomy</h2>
+          <p>Test your mastery of Cognitive, Affective (Krathwohl), and Psychomotor (Dave) levels.</p>
+        </div>
+        <span class="score-pill" id="quiz-score" aria-live="polite">Score: 0 / 4</span>
+      </div>
+
+      <form id="bloom-quiz" class="quiz-list">
+        <fieldset class="quiz-item" data-q="q1">
+          <legend>1. Which theorist proposed the 5-level Psychomotor domain (Imitation → Manipulation → Precision → Articulation → Naturalisation)?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q1" value="bloom"> Bloom et al. (1956)</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="krathwohl"> Krathwohl et al. (1964)</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="dave"> Dave (1975)</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item" data-q="q2">
+          <legend>2. A learner can perform a CPR chest-compression sequence accurately on their own without any supervision. Which Dave Psychomotor level is this?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q2" value="imitation"> 1. Imitation</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="precision"> 3. Precision</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="naturalisation"> 5. Naturalisation</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item" data-q="q3">
+          <legend>3. “By the end of the session, learners will be able to justify the importance of data privacy to clients.” Which domain and level does “justify” represent?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q3" value="aff-value"> Affective Domain — Level 3: Value</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="cog-remember"> Cognitive Domain — Level 1: Remember</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="psy-imitation"> Psychomotor Domain — Level 1: Imitation</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <fieldset class="quiz-item" data-q="q4">
+          <legend>4. Which Cognitive level involves breaking information into parts to recognise patterns, hidden meanings, and relationships?</legend>
+          <div class="quiz-options">
+            <label class="quiz-opt"><input type="radio" name="q4" value="understand"> 2. Understand</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="analyse"> 4. Analyse</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="create"> 6. Create</label>
+          </div>
+          <div class="quiz-feedback" hidden></div>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button type="submit" class="btn-primary">Check Answers</button>
+          <button type="button" class="btn-secondary" id="quiz-reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      ACLP 3.0 Study Notes · Source: <em>ACLP 3.0 Learner’s Guide M1 v1.2</em> (pp. 28–31)
+    </footer>
+  </main>
+
+  <script>
+    const levelsData = {
+      "cog-1": {
+        domain: "cognitive",
+        domainLabel: "Cognitive Domain · Bloom (1956) / Anderson & Krathwohl (2001)",
+        title: "Level 1: Remember",
+        desc: "Retention and recall of facts, dates, places, and basic concept knowledge.",
+        verbs: ["define", "list", "recall", "identify", "name", "arrange", "label", "memorise", "repeat"],
+        context: "the 4 stages of L.E.A.D. from memory"
+      },
+      "cog-2": {
+        domain: "cognitive",
+        domainLabel: "Cognitive Domain · Bloom (1956) / Anderson & Krathwohl (2001)",
+        title: "Level 2: Understand",
+        desc: "Grasp meaning, interpret facts, compare/contrast, and translate knowledge into another context.",
+        verbs: ["explain", "describe", "classify", "discuss", "interpret", "summarise", "indicate", "translate"],
+        context: "the difference between Merrill’s and Kolb’s models in your own words"
+      },
+      "cog-3": {
+        domain: "cognitive",
+        domainLabel: "Cognitive Domain · Bloom (1956) / Anderson & Krathwohl (2001)",
+        title: "Level 3: Apply",
+        desc: "Use methods, concepts, or theories in new situations to solve problems.",
+        verbs: ["apply", "demonstrate", "use", "solve", "employ", "illustrate", "operate", "practise"],
+        context: "the AUR complaint-handling framework to a new customer case"
+      },
+      "cog-4": {
+        domain: "cognitive",
+        domainLabel: "Cognitive Domain · Bloom (1956) / Anderson & Krathwohl (2001)",
+        title: "Level 4: Analyse",
+        desc: "See patterns, organise parts, recognise hidden meanings, and identify components.",
+        verbs: ["analyse", "compare", "contrast", "categorise", "differentiate", "examine", "distinguish", "test"],
+        context: "root causes of learner disengagement in a workshop transcript"
+      },
+      "cog-5": {
+        domain: "cognitive",
+        domainLabel: "Cognitive Domain · Bloom (1956) / Anderson & Krathwohl (2001)",
+        title: "Level 5: Evaluate",
+        desc: "Assess the value of theories or solutions and make choices based on reasoned arguments and evidence.",
+        verbs: ["evaluate", "assess", "judge", "defend", "appraise", "argue", "select", "support"],
+        context: "which instructional design model best fits a blended workplace programme"
+      },
+      "cog-6": {
+        domain: "cognitive",
+        domainLabel: "Cognitive Domain · Bloom (1956) / Anderson & Krathwohl (2001)",
+        title: "Level 6: Create",
+        desc: "Combine ideas from several areas to design, formulate, or construct something new.",
+        verbs: ["design", "create", "formulate", "construct", "develop", "compose", "plan", "propose"],
+        context: "a 90-minute blended lesson plan aligned to ACLP 3.0 assessment criteria"
+      },
+      "aff-1": {
+        domain: "affective",
+        domainLabel: "Affective Domain · Krathwohl et al. (1964)",
+        title: "Level 1: Receive",
+        desc: "Initial stage where the learner is open and willing to listen to what is being taught.",
+        verbs: ["listen", "acknowledge", "attend", "focus", "ask", "follow", "take part"],
+        context: "actively to diverse viewpoints during peer feedback"
+      },
+      "aff-2": {
+        domain: "affective",
+        domainLabel: "Affective Domain · Krathwohl et al. (1964)",
+        title: "Level 2: Respond",
+        desc: "The learner actively participates in learning activities and discussions.",
+        verbs: ["contribute", "clarify", "question", "present", "perform", "write", "interpret"],
+        context: "constructively in small-group reflection debriefs"
+      },
+      "aff-3": {
+        domain: "affective",
+        domainLabel: "Affective Domain · Krathwohl et al. (1964)",
+        title: "Level 3: Value",
+        desc: "The learner internalises worth and incorporates the learning into their own sphere of values.",
+        verbs: ["justify", "argue", "debate", "persuade", "challenge", "confront", "criticise"],
+        context: "the importance of inclusive ground rules for adult learners"
+      },
+      "aff-4": {
+        domain: "affective",
+        domainLabel: "Affective Domain · Krathwohl et al. (1964)",
+        title: "Level 4: Organise",
+        desc: "The learner integrates new values into a coherent personal value system, resolving conflicts.",
+        verbs: ["reconcile", "formulate", "defend", "modify", "relate", "compare", "arrange"],
+        context: "personal coaching beliefs with organisational performance standards"
+      },
+      "aff-5": {
+        domain: "affective",
+        domainLabel: "Affective Domain · Krathwohl et al. (1964)",
+        title: "Level 5: Characterise",
+        desc: "Learning becomes a consistent belief and part of the learner’s daily philosophy.",
+        verbs: ["display", "act", "influence", "practise", "solve"],
+        context: "empathetic, learner-centred facilitation consistently across all sessions"
+      },
+      "psy-1": {
+        domain: "psychomotor",
+        domainLabel: "Psychomotor Domain · Dave (1975)",
+        title: "Level 1: Imitation",
+        desc: "Initial stage where the learner observes and copies the actions of the trainer.",
+        verbs: ["copy", "follow", "replicate", "repeat", "adhere"],
+        context: "the facilitator’s demonstration of safety equipment setup"
+      },
+      "psy-2": {
+        domain: "psychomotor",
+        domainLabel: "Psychomotor Domain · Dave (1975)",
+        title: "Level 2: Manipulation",
+        desc: "The learner performs actions from memory or written/verbal instructions.",
+        verbs: ["perform", "execute", "build", "implement", "re-create"],
+        context: "the 5-step calibration checklist from memory"
+      },
+      "psy-3": {
+        domain: "psychomotor",
+        domainLabel: "Psychomotor Domain · Dave (1975)",
+        title: "Level 3: Precision",
+        desc: "The learner executes the skill accurately and independently without supervision.",
+        verbs: ["demonstrate", "complete", "calibrate", "control", "perfect", "show"],
+        context: "the emergency shutdown procedure accurately without supervision"
+      },
+      "psy-4": {
+        domain: "psychomotor",
+        domainLabel: "Psychomotor Domain · Dave (1975)",
+        title: "Level 4: Articulation",
+        desc: "The learner coordinates and adapts multiple skills to fit new or complex situations.",
+        verbs: ["coordinate", "adapt", "integrate", "construct", "modify", "master"],
+        context: "vocal projection, pacing, and visual aids smoothly during a live role-play"
+      },
+      "psy-5": {
+        domain: "psychomotor",
+        domainLabel: "Psychomotor Domain · Dave (1975)",
+        title: "Level 5: Naturalisation",
+        desc: "Mastery becomes second nature; the learner performs complex tasks effortlessly without aid.",
+        verbs: ["design", "manage", "specify", "invent", "project-manage"],
+        context: "a multi-station live simulation effortlessly without prompting"
+      }
+    };
+
+    // 1. Domain Filter
+    const domainBtns = document.querySelectorAll("#domain-filters button");
+    const pyramidCards = document.querySelectorAll(".pyramid-card");
+
+    domainBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = btn.dataset.domain;
+        domainBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        pyramidCards.forEach((card) => {
+          card.hidden = d !== "all" && card.dataset.domain !== d;
+        });
+      });
+    });
+
+    // 2. Interactive Pyramid Tiers & Inspector
+    const tiers = document.querySelectorAll(".tier");
+    const insDomain = document.getElementById("ins-domain");
+    const insTitle = document.getElementById("ins-title");
+    const insDesc = document.getElementById("ins-desc");
+    const insVerbs = document.getElementById("ins-verbs");
+    const insSample = document.getElementById("ins-sample");
+
+    function cap(word) {
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+
+    function renderSampleLO(verb, context) {
+      insSample.innerHTML = `<strong>Sample Learning Outcome:</strong> “By the end of the session, learners will be able to <strong>${verb}</strong> ${context}.”`;
+    }
+
+    function selectTier(key) {
+      const item = levelsData[key];
+      if (!item) return;
+
+      tiers.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.key === key)));
+      insDomain.textContent = item.domainLabel;
+      insDomain.className = `domain-tag tag-${item.domain}`;
+      insTitle.textContent = item.title;
+      insDesc.textContent = item.desc;
+
+      insVerbs.innerHTML = "";
+      item.verbs.forEach((verb, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "verb-chip";
+        btn.textContent = cap(verb);
+        btn.setAttribute("aria-pressed", String(idx === 0));
+        btn.addEventListener("click", () => {
+          insVerbs.querySelectorAll(".verb-chip").forEach((c) => c.setAttribute("aria-pressed", String(c === btn)));
+          renderSampleLO(verb, item.context);
+        });
+        insVerbs.appendChild(btn);
+      });
+
+      renderSampleLO(item.verbs[0], item.context);
+    }
+
+    tiers.forEach((tier) => {
+      tier.addEventListener("click", () => selectTier(tier.dataset.key));
+      tier.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") selectTier(tier.dataset.key);
+        else if (e.key === " ") e.preventDefault();
+      });
+      tier.addEventListener("keyup", (e) => {
+        if (e.key === " ") selectTier(tier.dataset.key);
+      });
+    });
+
+    selectTier("cog-1");
+
+    // 3. LO Builder
+    const bDomain = document.getElementById("b-domain");
+    const bLevel = document.getElementById("b-level");
+    const bVerb = document.getElementById("b-verb");
+    const builderOutput = document.getElementById("builder-output");
+
+    function populateLevels() {
+      const dom = bDomain.value;
+      const entries = Object.entries(levelsData).filter(([, v]) => v.domain === dom);
+      bLevel.innerHTML = entries.map(([k, v]) => `<option value="${k}">${v.title}</option>`).join("");
+      populateVerbs();
+    }
+
+    function populateVerbs() {
+      const item = levelsData[bLevel.value];
+      if (!item) return;
+      bVerb.innerHTML = item.verbs.map((v) => `<option value="${v}">${cap(v)}</option>`).join("");
+      updateBuilderOutput();
+    }
+
+    function updateBuilderOutput() {
+      const item = levelsData[bLevel.value];
+      const verb = bVerb.value;
+      if (!item || !verb) return;
+      builderOutput.innerHTML = `<strong>Draft Learning Outcome (${item.title}):</strong> “Given a workplace scenario, learners will be able to <strong>${verb}</strong> ${item.context} accurately.”`;
+    }
+
+    bDomain.addEventListener("change", populateLevels);
+    bLevel.addEventListener("change", populateVerbs);
+    bVerb.addEventListener("change", updateBuilderOutput);
+    populateLevels();
+
+    // 4. Quiz
+    const quizForm = document.getElementById("bloom-quiz");
+    const quizScore = document.getElementById("quiz-score");
+    const quizReset = document.getElementById("quiz-reset");
+
+    const quizKey = {
+      q1: {
+        answer: "dave",
+        explain: "Correct: Dave (1975) proposed the 5-level Psychomotor domain (Imitation, Manipulation, Precision, Articulation, Naturalisation)."
+      },
+      q2: {
+        answer: "precision",
+        explain: "Correct: Level 3 (Precision) is when a learner can repeat the skill accurately on their own without supervision."
+      },
+      q3: {
+        answer: "aff-value",
+        explain: "Correct: “Justify” is an Affective Domain verb at Level 3 (Value), where learners incorporate and defend the value of a practice."
+      },
+      q4: {
+        answer: "analyse",
+        explain: "Correct: Level 4 (Analyse) focuses on breaking down parts, seeing patterns, and identifying relationships."
+      }
+    };
+
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let score = 0;
+      const total = Object.keys(quizKey).length;
+
+      Object.entries(quizKey).forEach(([qName, meta]) => {
+        const fieldset = quizForm.querySelector(`[data-q="${qName}"]`);
+        const options = fieldset.querySelectorAll(".quiz-opt");
+        const feedback = fieldset.querySelector(".quiz-feedback");
+        const checked = fieldset.querySelector(`input[name="${qName}"]:checked`);
+
+        options.forEach((opt) => opt.classList.remove("is-correct", "is-wrong"));
+
+        if (!checked) {
+          feedback.hidden = false;
+          feedback.className = "quiz-feedback err";
+          feedback.textContent = "Select an option to check your answer.";
+          return;
+        }
+
+        const isCorrect = checked.value === meta.answer;
+        if (isCorrect) score += 1;
+
+        checked.closest(".quiz-opt").classList.add(isCorrect ? "is-correct" : "is-wrong");
+        feedback.hidden = false;
+        feedback.className = `quiz-feedback ${isCorrect ? "ok" : "err"}`;
+        feedback.textContent = isCorrect
+          ? meta.explain
+          : `Not quite — ${meta.explain.replace(/^Correct:\s*/, "")}`;
+      });
+
+      quizScore.textContent = `Score: ${score} / ${total}`;
+    });
+
+    quizReset.addEventListener("click", () => {
+      quizForm.reset();
+      quizScore.textContent = "Score: 0 / 4";
+      quizForm.querySelectorAll(".quiz-opt").forEach((opt) => opt.classList.remove("is-correct", "is-wrong"));
+      quizForm.querySelectorAll(".quiz-feedback").forEach((fb) => {
+        fb.hidden = true;
+        fb.textContent = "";
+      });
+    });
+  </script>
+</body>
+</html>
