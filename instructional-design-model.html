@@ -354,6 +354,44 @@
     .full-model-card[data-model="gagne"] { border-top: 4px solid var(--gagne); }
     .full-model-card[data-model="kolb"] { border-top: 4px solid var(--kolb); }
 
+    /* Visual Diagrams (Cycles & Flow Map) */
+    .diagrams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-block-start: 1rem;
+    }
+
+    .diagram-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      background: var(--surface-alt);
+      display: grid;
+      gap: 0.55rem;
+      align-content: start;
+      transition: opacity 0.2s ease;
+    }
+
+    .diagram-card.is-dimmed { opacity: 0.25; }
+    .diagram-card[data-model="merrill"] { border-top: 4px solid var(--merrill); }
+    .diagram-card[data-model="gagne"] { border-top: 4px solid var(--gagne); }
+    .diagram-card[data-model="kolb"] { border-top: 4px solid var(--kolb); }
+
+    .diagram-card h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
     .step-list {
       margin: 0;
       padding: 0;
@@ -736,6 +774,139 @@
       </div>
     </section>
 
+    <!-- Section 1b: Visual Diagrams (Cycles & Flow Map) -->
+    <section class="card" aria-labelledby="diagrams-heading">
+      <h2 id="diagrams-heading">Visual Models: Cycles &amp; Mindmap Flow</h2>
+      <p>Each model’s structural shape—Merrill’s problem-centred cycle, Gagné’s 9-event progression, and Kolb’s 2-axis experiential loop—tagged with <strong>L.E.A.D.</strong> stages.</p>
+
+      <div class="diagrams-grid">
+        <!-- Merrill Cycle SVG -->
+        <article class="diagram-card" data-model="merrill">
+          <h3>Merrill’s Problem-Centred Cycle</h3>
+          <svg class="diagram-svg" viewBox="0 0 340 280" role="img" aria-label="Merrill's First Principles cycle diagram: central Problem surrounded by Activation, Demonstration, Application, and Integration">
+            <defs>
+              <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+              </marker>
+            </defs>
+            <!-- Clockwise cycle arcs -->
+            <path d="M 215 58 A 95 85 0 0 1 268 112" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-m)" />
+            <path d="M 268 168 A 95 85 0 0 1 215 222" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-m)" />
+            <path d="M 125 222 A 95 85 0 0 1 72 168" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-m)" />
+            <path d="M 72 112 A 95 85 0 0 1 125 58" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-m)" />
+
+            <!-- Center Problem -->
+            <circle cx="170" cy="140" r="44" fill="#fffbeb" stroke="#b45309" stroke-width="2.2" />
+            <text x="170" y="135" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">PROBLEM</text>
+            <text x="170" y="150" text-anchor="middle" font-size="9.5" fill="#b45309">Real-World Task (L)</text>
+
+            <!-- Top: Activation -->
+            <rect x="110" y="18" width="120" height="40" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+            <text x="170" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">1. Activation (L)</text>
+            <text x="170" y="50" text-anchor="middle" font-size="9" fill="#0f766e">Recall &amp; Schemas</text>
+
+            <!-- Right: Demonstration -->
+            <rect x="218" y="118" width="114" height="44" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+            <text x="275" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">2. Demonstration</text>
+            <text x="275" y="152" text-anchor="middle" font-size="9" fill="#0f766e">“Show me” (E)</text>
+
+            <!-- Bottom: Application -->
+            <rect x="110" y="220" width="120" height="40" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+            <text x="170" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#115e59">3. Application (A)</text>
+            <text x="170" y="252" text-anchor="middle" font-size="9" fill="#0f766e">“Let me” + Coaching</text>
+
+            <!-- Left: Integration -->
+            <rect x="8" y="118" width="114" height="44" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8" />
+            <text x="65" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">4. Integration</text>
+            <text x="65" y="152" text-anchor="middle" font-size="9" fill="#0f766e">Daily Work (D)</text>
+          </svg>
+        </article>
+
+        <!-- Gagné 9-Event Mindmap/Flow SVG -->
+        <article class="diagram-card" data-model="gagne">
+          <h3>Gagné’s 9-Event Sequence Map</h3>
+          <svg class="diagram-svg" viewBox="0 0 340 280" role="img" aria-label="Gagné's Nine Events mindmap grouped into L.E.A.D. stages">
+            <defs>
+              <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+              </marker>
+            </defs>
+            <!-- Spine connectors -->
+            <line x1="170" y1="62" x2="170" y2="76" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-g)" />
+            <line x1="170" y1="126" x2="170" y2="140" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-g)" />
+            <line x1="170" y1="190" x2="170" y2="204" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-g)" />
+
+            <!-- L Group: 1-3 -->
+            <rect x="14" y="14" width="312" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="26" y="33" font-size="10.5" font-weight="800" fill="#b45309">L · Spark</text>
+            <text x="90" y="33" font-size="10" font-weight="700" fill="#1e3a8a">1. Attention → 2. Objectives → 3. Recall</text>
+            <text x="90" y="50" font-size="9" fill="#475569">Hook, align goals &amp; activate prior knowledge</text>
+
+            <!-- E Group: 4-5 -->
+            <rect x="14" y="78" width="312" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="26" y="97" font-size="10.5" font-weight="800" fill="#b45309">E · Explain</text>
+            <text x="90" y="97" font-size="10" font-weight="700" fill="#1e3a8a">4. Present Stimulus → 5. Learning Guidance</text>
+            <text x="90" y="114" font-size="9" fill="#475569">Engage beyond lecture + checklists &amp; demos</text>
+
+            <!-- A Group: 6-7 -->
+            <rect x="14" y="142" width="312" height="48" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="26" y="161" font-size="10.5" font-weight="800" fill="#b45309">A · Activate</text>
+            <text x="90" y="161" font-size="10" font-weight="700" fill="#1e3a8a">6. Elicit Performance → 7. Feedback</text>
+            <text x="90" y="178" font-size="9" fill="#475569">Practice in tasks/simulations + trainer/peer feedback</text>
+
+            <!-- D Group: 8-9 -->
+            <rect x="14" y="206" width="312" height="54" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="26" y="226" font-size="10.5" font-weight="800" fill="#b45309">D · Debrief</text>
+            <text x="90" y="226" font-size="10" font-weight="700" fill="#1e3a8a">8. Assess Performance → 9. Transfer</text>
+            <text x="90" y="243" font-size="9" fill="#475569">Verify mastery (quiz/task) + Personal Action Plan</text>
+          </svg>
+        </article>
+
+        <!-- Kolb 2-Axis Experiential Cycle SVG -->
+        <article class="diagram-card" data-model="kolb">
+          <h3>Kolb’s 2-Axis Experiential Cycle</h3>
+          <svg class="diagram-svg" viewBox="0 0 340 280" role="img" aria-label="Kolb's Experiential Learning Cycle with Grasping and Transforming axes">
+            <defs>
+              <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+              </marker>
+            </defs>
+            <!-- Cross Axes -->
+            <line x1="170" y1="54" x2="170" y2="226" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="65" y1="140" x2="275" y2="140" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="170" y="134" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">↕ GRASPING</text>
+            <text x="170" y="152" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">↔ TRANSFORMING</text>
+
+            <!-- Clockwise cycle arcs -->
+            <path d="M 225 56 A 92 84 0 0 1 272 112" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-k)" />
+            <path d="M 272 168 A 92 84 0 0 1 225 224" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-k)" />
+            <path d="M 115 224 A 92 84 0 0 1 68 168" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-k)" />
+            <path d="M 68 112 A 92 84 0 0 1 115 56" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr-k)" />
+
+            <!-- Top: Concrete Experience -->
+            <rect x="95" y="14" width="150" height="42" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="170" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">1. Experiencing (L / A)</text>
+            <text x="170" y="46" text-anchor="middle" font-size="8.8" fill="#6d28d9">Concrete Experience</text>
+
+            <!-- Right: Reflective Observation -->
+            <rect x="218" y="118" width="114" height="44" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="275" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">2. Reflecting</text>
+            <text x="275" y="151" text-anchor="middle" font-size="8.8" fill="#6d28d9">Observation (D)</text>
+
+            <!-- Bottom: Abstract Conceptualisation -->
+            <rect x="95" y="222" width="150" height="42" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="170" y="240" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">3. Thinking (E)</text>
+            <text x="170" y="254" text-anchor="middle" font-size="8.8" fill="#6d28d9">Abstract Conceptualisation</text>
+
+            <!-- Left: Active Experimentation -->
+            <rect x="8" y="118" width="114" height="44" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="65" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">4. Acting (A)</text>
+            <text x="65" y="151" text-anchor="middle" font-size="8.8" fill="#6d28d9">Active Experimentation</text>
+          </svg>
+        </article>
+      </div>
+    </section>
+
     <!-- Section 2: Complete Step-by-Step List of Each Model -->
     <section class="card" aria-labelledby="full-list-heading">
       <h2 id="full-list-heading">Complete Step-by-Step Breakdown of Each Model</h2>
@@ -1081,6 +1252,7 @@
     const modelFilterBtns = document.querySelectorAll("#model-filters button");
     const leadBands = document.querySelectorAll(".lead-band");
     const modelCols = document.querySelectorAll(".model-col");
+    const diagramCards = document.querySelectorAll(".diagram-card");
     const fullModelCards = document.querySelectorAll(".full-model-card");
 
     leadFilterBtns.forEach((btn) => {
@@ -1098,6 +1270,7 @@
         const model = btn.dataset.model;
         modelFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
         modelCols.forEach((col) => col.classList.toggle("is-dimmed", model !== "all" && col.dataset.model !== model));
+        diagramCards.forEach((card) => card.classList.toggle("is-dimmed", model !== "all" && card.dataset.model !== model));
         fullModelCards.forEach((card) => card.classList.toggle("is-dimmed", model !== "all" && card.dataset.model !== model));
       });
     });
