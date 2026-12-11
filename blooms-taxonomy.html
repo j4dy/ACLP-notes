@@ -149,6 +149,50 @@
       margin: 0;
     }
 
+    .ksa-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      inline-size: fit-content;
+      border: 1px solid transparent;
+    }
+
+    .ksa-k { background: var(--cog-bg); color: var(--cog); border-color: var(--cog-border); }
+    .ksa-a { background: var(--aff-bg); color: var(--aff); border-color: var(--aff-border); }
+    .ksa-s { background: var(--psy-bg); color: var(--psy); border-color: var(--psy-border); }
+
+    .ksa-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-block-start: 1rem;
+    }
+
+    .ksa-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      background: var(--surface-alt);
+      display: grid;
+      gap: 0.35rem;
+      align-content: start;
+    }
+
+    .ksa-card.k { border-left: 4px solid var(--cog); }
+    .ksa-card.s { border-left: 4px solid var(--psy); }
+    .ksa-card.a { border-left: 4px solid var(--aff); }
+
+    .ksa-card h3 {
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    .ksa-card p {
+      font-size: 0.86rem;
+    }
+
     .theorist {
       font-size: 0.78rem;
       font-weight: 600;
@@ -419,6 +463,7 @@
       <div class="pyramids-grid">
         <!-- Cognitive Pyramid (6 levels) -->
         <article class="pyramid-card" data-domain="cognitive">
+          <span class="ksa-badge ksa-k">K · Knowledge (Conceptual &amp; Procedural)</span>
           <div class="pyramid-head">
             <h2>Cognitive (Thinking)</h2>
             <span class="theorist">Bloom (1956) / Anderson &amp; Krathwohl (2001)</span>
@@ -453,6 +498,7 @@
 
         <!-- Affective Pyramid (5 levels) -->
         <article class="pyramid-card" data-domain="affective">
+          <span class="ksa-badge ksa-a">A · Attitudes (Dispositional Knowledge)</span>
           <div class="pyramid-head">
             <h2>Affective (Feeling / Attitude)</h2>
             <span class="theorist">Krathwohl et al. (1964)</span>
@@ -483,6 +529,7 @@
 
         <!-- Psychomotor Pyramid (Dave, 1975 — 5 levels) -->
         <article class="pyramid-card" data-domain="psychomotor">
+          <span class="ksa-badge ksa-s">S · Skills (Performing Tasks)</span>
           <div class="pyramid-head">
             <h2>Psychomotor (Doing / Skills)</h2>
             <span class="theorist">Dave (1975)</span>
@@ -524,6 +571,37 @@
           <div class="verb-chips" id="ins-verbs"></div>
         </div>
         <div class="sample-lo" id="ins-sample"></div>
+      </div>
+    </section>
+
+    <!-- Section 1b: KSA Comparison -->
+    <section class="card" aria-labelledby="ksa-heading">
+      <h2 id="ksa-heading">How Bloom’s 3 Domains Map to KSA (Knowledge, Skills, Attitudes)</h2>
+      <p>
+        In ACLP 3.0 (Section 4.2.1), competencies are grouped by <strong>KSA</strong> into four knowledge/skill types—which map directly to Bloom’s three domains:
+      </p>
+
+      <div class="ksa-grid">
+        <article class="ksa-card k">
+          <span class="ksa-badge ksa-k">K · Knowledge</span>
+          <h3>Cognitive Domain (Thinking)</h3>
+          <p><strong>ACLP Competency Types:</strong> <em>Conceptual Knowledge</em> (facts, concepts, theories) &amp; <em>Procedural Knowledge</em> (steps/processes to perform a task).</p>
+          <p><strong>Delivery Fit:</strong> Face-to-face, synchronous online, or asynchronous self-paced learning.</p>
+        </article>
+
+        <article class="ksa-card s">
+          <span class="ksa-badge ksa-s">S · Skills</span>
+          <h3>Psychomotor Domain — Dave (Doing)</h3>
+          <p><strong>ACLP Competency Type:</strong> <em>Skills</em> (ability to perform a specific physical or operational action/task).</p>
+          <p><strong>Delivery Fit:</strong> Face-to-face classroom (immediate feedback &amp; hands-on practice) or Workplace learning (authentic application).</p>
+        </article>
+
+        <article class="ksa-card a">
+          <span class="ksa-badge ksa-a">A · Attitudes</span>
+          <h3>Affective Domain — Krathwohl (Feeling)</h3>
+          <p><strong>ACLP Competency Type:</strong> <em>Dispositional Knowledge</em> (possessing the necessary values, beliefs, and attitudes).</p>
+          <p><strong>Delivery Fit:</strong> Reinforced across face-to-face discussions, online collaboration, and workplace mentoring.</p>
+        </article>
       </div>
     </section>
 
