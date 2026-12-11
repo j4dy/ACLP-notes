@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D.I.I.I.E. Instructional Approaches &amp; Methods — ACLP 3.0</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #162a45;
+      --muted: #4b5d75;
+      --border: #d7e0ea;
+      --direct: #0f766e;
+      --direct-bg: #f0fdfa;
+      --indirect: #2563eb;
+      --indirect-bg: #eff6ff;
+      --interactive: #b45309;
+      --interactive-bg: #fffbeb;
+      --independent: #7c3aed;
+      --independent-bg: #f5f3ff;
+      --experiential: #059669;
+      --experiential-bg: #ecfdf5;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(22, 42, 69, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      padding-block: 2rem;
+      padding-inline: clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .page-shell {
+      max-inline-size: 1140px;
+      margin-inline: auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--direct);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    p { margin: 0; color: var(--muted); }
+
+    /* Infographic Figure */
+    figure {
+      margin: 1.25rem 0 0;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      margin-block-start: 0.6rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* DIIIE Cards */
+    .diiie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.95rem;
+      margin-block-start: 1.15rem;
+    }
+
+    .approach-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: var(--surface-alt);
+      display: grid;
+      gap: 0.55rem;
+      align-content: start;
+    }
+
+    .approach-card[data-type="direct"] { border-top: 4px solid var(--direct); }
+    .approach-card[data-type="indirect"] { border-top: 4px solid var(--indirect); }
+    .approach-card[data-type="interactive"] { border-top: 4px solid var(--interactive); }
+    .approach-card[data-type="independent"] { border-top: 4px solid var(--independent); }
+    .approach-card[data-type="experiential"] { border-top: 4px solid var(--experiential); }
+
+    .approach-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .letter-badge {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 2.1rem;
+      block-size: 2.1rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .approach-card[data-type="direct"] .letter-badge { background: var(--direct); }
+    .approach-card[data-type="indirect"] .letter-badge { background: var(--indirect); }
+    .approach-card[data-type="interactive"] .letter-badge { background: var(--interactive); }
+    .approach-card[data-type="independent"] .letter-badge { background: var(--independent); }
+    .approach-card[data-type="experiential"] .letter-badge { background: var(--experiential); }
+
+    .approach-card p {
+      font-size: 0.88rem;
+    }
+
+    .approach-meta {
+      font-size: 0.82rem;
+      color: var(--ink);
+      background: #ffffff;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .approach-meta strong {
+      color: var(--ink);
+    }
+
+    /* Wordwall Embed */
+    .embed-frame-wrap {
+      margin-block-start: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface-alt);
+      aspect-ratio: 16 / 10;
+      min-block-size: 420px;
+      inline-size: 100%;
+    }
+
+    .embed-frame-wrap iframe {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      border: 0;
+    }
+
+    .embed-footer {
+      margin-block-start: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+      color: var(--indirect);
+      text-decoration: none;
+    }
+
+    .ext-link:hover {
+      text-decoration: underline;
+    }
+
+    .ext-link:focus-visible {
+      outline: 3px solid var(--indirect);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="card">
+      <p class="eyebrow">ACLP 3.0 · Section 4.2.3 · Instructional Approaches &amp; Methods</p>
+      <h1>D.I.I.I.E. — 5 Instructional Approaches</h1>
+      <p>Saskatchewan Education (1991) identified five categories of instructional strategies. Combining them across classroom and workplace training keeps adult learners engaged and supports transfer of learning.</p>
+
+      <figure>
+        <img
+          src="assets/diiie-approaches.jpg"
+          alt="D.I.I.I.E. acronym infographic showing Direct Instruction, Indirect Instruction, Interactive Instruction, Independent Study, and Experiential Learning"
+          width="1344"
+          height="756"
+        >
+        <figcaption><strong>D.I.I.I.E. Acronym</strong> — Direct, Indirect, Interactive, Independent, and Experiential approaches (ACLP 3.0 LG, pp. 33–35).</figcaption>
+      </figure>
+    </section>
+
+    <section class="card">
+      <h2>Quick Breakdown of the 5 Approaches</h2>
+      <p>Use this reference to match each approach to your learning outcomes and digital tools.</p>
+
+      <div class="diiie-grid">
+        <article class="approach-card" data-type="direct">
+          <div class="approach-head">
+            <span class="letter-badge" aria-hidden="true">D</span>
+            <h3>Direct Instruction</h3>
+          </div>
+          <p>Trainer-led delivery of foundational information or step-by-step skills.</p>
+          <div class="approach-meta">
+            <strong>Methods &amp; Tech:</strong> Brief lecture + Kahoot! quiz; live step-by-step demonstration. Balance with active tasks.
+          </div>
+        </article>
+
+        <article class="approach-card" data-type="indirect">
+          <div class="approach-head">
+            <span class="letter-badge" aria-hidden="true">I</span>
+            <h3>Indirect Instruction</h3>
+          </div>
+          <p>Learner-centred inquiry where participants explore problems, scenarios, or case studies to draw conclusions.</p>
+          <div class="approach-meta">
+            <strong>Methods &amp; Tech:</strong> Case study analysis on Padlet; flipchart brainstorming for problem-solving.
+          </div>
+        </article>
+
+        <article class="approach-card" data-type="interactive">
+          <div class="approach-head">
+            <span class="letter-badge" aria-hidden="true">I</span>
+            <h3>Interactive Instruction</h3>
+          </div>
+          <p>Social learning where participants share experiences and build insights together.</p>
+          <div class="approach-meta">
+            <strong>Methods &amp; Tech:</strong> Structured debrief after role-play; peer discussion on handling real workplace incidents.
+          </div>
+        </article>
+
+        <article class="approach-card" data-type="independent">
+          <div class="approach-head">
+            <span class="letter-badge" aria-hidden="true">I</span>
+            <h3>Independent Study</h3>
+          </div>
+          <p>Self-directed tasks that build learner ownership, self-reliance, and responsibility.</p>
+          <div class="approach-meta">
+            <strong>Methods &amp; Tech:</strong> Pre-class online research shared via Padlet; self-paced knowledge check quizzes.
+          </div>
+        </article>
+
+        <article class="approach-card" data-type="experiential">
+          <div class="approach-head">
+            <span class="letter-badge" aria-hidden="true">E</span>
+            <h3>Experiential Learning</h3>
+          </div>
+          <p>Learning by doing through immersive, multi-sensory tasks mirroring real-world work.</p>
+          <div class="approach-meta">
+            <strong>Methods &amp; Tech:</strong> Real-time simulations + Mentimeter reflection polls; Blooket multi-scenario exercises.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Practice Exercise: Instructional Approaches &amp; Methods</h2>
+      <p>Test your recall by matching instructional methods and examples to the five D.I.I.I.E. approaches.</p>
+
+      <div class="embed-frame-wrap">
+        <iframe
+          src="https://wordwall.net/embed/108744995"
+          title="Wordwall Exercise: Instructional Approaches and Methods"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="embed-footer">
+        <span>If the embedded activity does not load in your browser, open it in a new tab:</span>
+        <a class="ext-link" href="https://wordwall.net/resource/108744995/instructional-approaches-and-methods" target="_blank" rel="noopener noreferrer">
+          Open on Wordwall ↗
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
