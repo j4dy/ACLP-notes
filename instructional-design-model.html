@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Merrill vs. Gagné vs. Kolb vs. L.E.A.D. — ACLP Models</title>
+  <title>L.E.A.D. Framework &amp; Instructional Design Models — ACLP 3.0</title>
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
   <style>
@@ -14,6 +14,9 @@
       --ink: #162a45;
       --muted: #4b5d75;
       --border: #d7e0ea;
+      --lead: #b45309;
+      --lead-bg: #fffbeb;
+      --lead-border: #fde68a;
       --merrill: #0f766e;
       --merrill-bg: #f0fdfa;
       --merrill-border: #99f6e4;
@@ -23,16 +26,11 @@
       --kolb: #7c3aed;
       --kolb-bg: #f5f3ff;
       --kolb-border: #ddd6fe;
-      --lead: #b45309;
-      --lead-bg: #fffbeb;
-      --lead-border: #fde68a;
       --radius: 12px;
       --shadow: 0 2px 10px rgba(22, 42, 69, 0.06);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -45,7 +43,7 @@
     }
 
     .page-shell {
-      max-inline-size: 1120px;
+      max-inline-size: 1140px;
       margin-inline: auto;
       display: grid;
       gap: 1.5rem;
@@ -65,85 +63,31 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--merrill);
+      color: var(--lead);
     }
 
     h1 {
       margin: 0 0 0.5rem;
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
       line-height: 1.2;
     }
 
     h2 {
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.45rem;
       font-size: 1.25rem;
       line-height: 1.3;
     }
 
     h3 {
       margin: 0 0 0.35rem;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
     }
 
-    p {
-      margin: 0;
-      color: var(--muted);
-    }
+    p { margin: 0; color: var(--muted); }
 
-    .lead {
-      font-size: 0.98rem;
-      max-inline-size: 72ch;
-    }
-
-    /* Filter Pills */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-block-start: 1.25rem;
-    }
-
-    .pill-btn {
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .pill-btn:hover {
-      background: #f1f5f9;
-    }
-
-    .pill-btn[aria-pressed="true"] {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .pill-btn[data-model="merrill"][aria-pressed="true"] {
-      background: var(--merrill);
-      border-color: var(--merrill);
-    }
-
-    .pill-btn[data-model="gagne"][aria-pressed="true"] {
-      background: var(--gagne);
-      border-color: var(--gagne);
-    }
-
-    .pill-btn[data-model="kolb"][aria-pressed="true"] {
-      background: var(--kolb);
-      border-color: var(--kolb);
-    }
-
-    .pill-btn[data-model="lead"][aria-pressed="true"] {
-      background: var(--lead);
-      border-color: var(--lead);
+    .lead-copy {
+      font-size: 0.97rem;
+      max-inline-size: 76ch;
     }
 
     :is(button, [tabindex="0"]):focus-visible {
@@ -151,326 +95,299 @@
       outline-offset: 2px;
     }
 
-    /* 4-Column Model Cards */
-    .models-grid {
+    /* Controls */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      margin-block-start: 1.25rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-inline-end: 0.25rem;
+    }
+
+    .pill-btn {
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-btn:hover { background: #f1f5f9; }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .pill-btn[data-lead][aria-pressed="true"]:not([data-lead="all"]) {
+      background: var(--lead);
+      border-color: var(--lead);
+    }
+
+    .pill-btn[data-model="merrill"][aria-pressed="true"] { background: var(--merrill); border-color: var(--merrill); }
+    .pill-btn[data-model="gagne"][aria-pressed="true"] { background: var(--gagne); border-color: var(--gagne); }
+    .pill-btn[data-model="kolb"][aria-pressed="true"] { background: var(--kolb); border-color: var(--kolb); }
+
+    /* L.E.A.D. Stage Bands */
+    .lead-bands {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
       margin-block-start: 1.25rem;
     }
 
-    .model-card {
+    .lead-band {
       border: 1.5px solid var(--border);
+      border-left: 5px solid var(--lead);
       border-radius: var(--radius);
-      padding: 1.25rem;
       background: var(--surface-alt);
+      padding: 1rem 1.15rem;
       display: grid;
-      gap: 0.75rem;
-      align-content: start;
-      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      gap: 0.85rem;
     }
 
-    .model-card[data-model="merrill"] {
-      border-top: 4px solid var(--merrill);
-      background: var(--merrill-bg);
+    .lead-band[hidden] {
+      display: none;
     }
 
-    .model-card[data-model="gagne"] {
-      border-top: 4px solid var(--gagne);
-      background: var(--gagne-bg);
-    }
-
-    .model-card[data-model="kolb"] {
-      border-top: 4px solid var(--kolb);
-      background: var(--kolb-bg);
-    }
-
-    .model-card[data-model="lead"] {
-      border-top: 4px solid var(--lead);
-      background: var(--lead-bg);
-    }
-
-    .model-card.is-dimmed {
-      opacity: 0.28;
-    }
-
-    .model-card.is-focused {
-      box-shadow: 0 6px 18px rgba(22, 42, 69, 0.1);
-      transform: translateY(-2px);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid currentColor;
-      inline-size: fit-content;
-    }
-
-    .model-card[data-model="merrill"] .badge { color: var(--merrill); }
-    .model-card[data-model="gagne"] .badge { color: var(--gagne); }
-    .model-card[data-model="kolb"] .badge { color: var(--kolb); }
-    .model-card[data-model="lead"] .badge { color: var(--lead); }
-
-    .meta-list {
-      display: grid;
-      gap: 0.55rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      font-size: 0.9rem;
-    }
-
-    .meta-list li strong {
-      color: var(--ink);
-    }
-
-    .meta-list li {
-      color: var(--muted);
-    }
-
-    /* Interactive Phase Alignment Explorer */
-    .section-head {
+    .lead-band-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.5rem 1rem;
-      margin-block-end: 1rem;
+      gap: 0.4rem 1rem;
     }
 
-    .alignment-rows {
-      display: grid;
-      gap: 0.65rem;
-    }
-
-    .phase-row {
-      display: grid;
-      grid-template-columns: 155px repeat(4, minmax(0, 1fr));
-      gap: 0.6rem;
-      align-items: stretch;
-      padding: 0.65rem;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      cursor: pointer;
-      text-align: left;
-      font: inherit;
-      width: 100%;
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .phase-row:hover {
-      border-color: #94a3b8;
-      background: #ffffff;
-    }
-
-    .phase-row[aria-pressed="true"] {
-      border-color: var(--ink);
-      background: #ffffff;
-      box-shadow: 0 3px 12px rgba(22, 42, 69, 0.08);
-    }
-
-    .fn-label {
-      font-weight: 700;
-      font-size: 0.88rem;
-      color: var(--ink);
+    .lead-stage-title {
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 0.15rem;
-      padding-inline-end: 0.4rem;
+      align-items: center;
+      gap: 0.55rem;
     }
 
-    .fn-label span {
-      font-weight: 500;
-      font-size: 0.78rem;
+    .lead-letter {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 1.85rem;
+      block-size: 1.85rem;
+      border-radius: 8px;
+      background: var(--lead);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex: none;
+    }
+
+    .lead-substeps {
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    .stage-chip {
-      padding: 0.55rem 0.7rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      line-height: 1.35;
-      border: 1px solid transparent;
+    .band-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .model-col {
+      border-radius: 10px;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: grid;
+      gap: 0.5rem;
+      align-content: start;
       transition: opacity 0.2s ease;
     }
 
-    .stage-chip strong {
-      display: block;
+    .model-col.is-dimmed {
+      opacity: 0.24;
+    }
+
+    .model-col-head {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .model-col[data-model="merrill"] { border-top: 3px solid var(--merrill); }
+    .model-col[data-model="merrill"] .model-col-head { color: var(--merrill); }
+
+    .model-col[data-model="gagne"] { border-top: 3px solid var(--gagne); }
+    .model-col[data-model="gagne"] .model-col-head { color: var(--gagne); }
+
+    .model-col[data-model="kolb"] { border-top: 3px solid var(--kolb); }
+    .model-col[data-model="kolb"] .model-col-head { color: var(--kolb); }
+
+    .step-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font: inherit;
       font-size: 0.85rem;
-      margin-block-end: 0.15rem;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .stage-chip.merrill {
-      background: var(--merrill-bg);
-      border-color: var(--merrill-border);
-      color: #115e59;
+    .step-btn:hover {
+      background: #ffffff;
+      border-color: #94a3b8;
     }
 
-    .stage-chip.gagne {
-      background: var(--gagne-bg);
-      border-color: var(--gagne-border);
-      color: #1e3a8a;
+    .step-btn[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(22, 42, 69, 0.1);
     }
 
-    .stage-chip.kolb {
-      background: var(--kolb-bg);
-      border-color: var(--kolb-border);
-      color: #5b21b6;
+    .step-btn strong {
+      display: block;
+      font-size: 0.86rem;
     }
 
-    .stage-chip.lead {
-      background: var(--lead-bg);
-      border-color: var(--lead-border);
-      color: #92400e;
+    .step-btn span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-block-start: 0.12rem;
     }
 
-    .stage-chip.is-dimmed {
-      opacity: 0.28;
-    }
-
+    /* Step Inspector */
     .inspector {
-      margin-block-start: 1rem;
-      padding: 1.1rem 1.25rem;
+      margin-block-start: 1.15rem;
+      padding: 1rem 1.2rem;
       border-radius: 10px;
       background: #f1f5f9;
       border: 1px solid var(--border);
       display: grid;
-      gap: 0.75rem;
-    }
-
-    .inspector-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .inspector-box {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem;
-      font-size: 0.88rem;
-    }
-
-    .inspector-box h4 {
-      margin: 0 0 0.3rem;
-      font-size: 0.88rem;
-    }
-
-    .inspector-box.merrill h4 { color: var(--merrill); }
-    .inspector-box.gagne h4 { color: var(--gagne); }
-    .inspector-box.kolb h4 { color: var(--kolb); }
-    .inspector-box.lead h4 { color: var(--lead); }
-
-    .inspector-box p {
-      font-size: 0.85rem;
-      margin-block-end: 0.35rem;
-    }
-
-    .inspector-box .method {
-      font-size: 0.82rem;
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    /* Scenario Matcher Tabs */
-    .tablist {
-      display: flex;
-      overflow-x: auto;
-      gap: 0.25rem;
-      border-block-end: 1px solid var(--border);
-      margin-block-end: 1rem;
-    }
-
-    .tab-btn {
-      position: relative;
-      flex: none;
-      padding: 0.65rem 1rem;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .tab-btn:hover {
-      color: var(--ink);
-    }
-
-    .tab-btn[aria-selected="true"] {
-      color: var(--ink);
-    }
-
-    .tab-btn[aria-selected="true"]::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0;
-      border-block-end: 3px solid var(--merrill);
-    }
-
-    .tabpanel-inner {
-      padding: 1rem 1.15rem;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      display: grid;
-      gap: 0.6rem;
-    }
-
-    .tabpanel-inner ul {
-      margin: 0;
-      padding-inline-start: 1.2rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-      display: grid;
       gap: 0.35rem;
     }
 
-    .rec-tag {
-      display: inline-block;
-      font-size: 0.78rem;
+    .inspector-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 0.2rem 0.6rem;
+      padding: 0.18rem 0.55rem;
       border-radius: 999px;
-      inline-size: fit-content;
+      border: 1px solid transparent;
     }
 
-    .rec-merrill { background: var(--merrill-bg); color: var(--merrill); border: 1px solid var(--merrill-border); }
-    .rec-gagne { background: var(--gagne-bg); color: var(--gagne); border: 1px solid var(--gagne-border); }
-    .rec-kolb { background: var(--kolb-bg); color: var(--kolb); border: 1px solid var(--kolb-border); }
-    .rec-lead { background: var(--lead-bg); color: var(--lead); border: 1px solid var(--lead-border); }
-    .rec-hybrid { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .tag-lead { background: var(--lead-bg); color: var(--lead); border-color: var(--lead-border); }
+    .tag-merrill { background: var(--merrill-bg); color: var(--merrill); border-color: var(--merrill-border); }
+    .tag-gagne { background: var(--gagne-bg); color: var(--gagne); border-color: var(--gagne-border); }
+    .tag-kolb { background: var(--kolb-bg); color: var(--kolb); border-color: var(--kolb-border); }
 
-    footer {
-      text-align: center;
-      font-size: 0.82rem;
+    .inspector p {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .inspector .method-line {
+      font-size: 0.86rem;
       color: var(--muted);
-      padding-block-end: 1rem;
     }
 
-    footer a {
-      color: var(--gagne);
-      text-decoration: none;
-      font-weight: 600;
+    /* Complete Step-by-Step Reference */
+    .full-models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-block-start: 1rem;
     }
 
-    footer a:hover {
-      text-decoration: underline;
+    .full-model-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      background: var(--surface-alt);
+      display: grid;
+      gap: 0.75rem;
+      align-content: start;
+      transition: opacity 0.2s ease;
     }
 
-    @media (max-width: 960px) {
-      .phase-row {
-        grid-template-columns: 1fr;
-      }
+    .full-model-card.is-dimmed { opacity: 0.25; }
+    .full-model-card[data-model="merrill"] { border-top: 4px solid var(--merrill); }
+    .full-model-card[data-model="gagne"] { border-top: 4px solid var(--gagne); }
+    .full-model-card[data-model="kolb"] { border-top: 4px solid var(--kolb); }
+
+    .step-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .step-list li {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.86rem;
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .step-list-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .step-list-top strong {
+      color: var(--ink);
+      font-size: 0.87rem;
+    }
+
+    .lead-chip {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: var(--lead-bg);
+      color: var(--lead);
+      border: 1px solid var(--lead-border);
+      white-space: nowrap;
+    }
+
+    .step-list li span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
     }
 
     /* Quick Check Quiz */
@@ -493,10 +410,7 @@
       border: 1px solid var(--gagne-border);
     }
 
-    .quiz-list {
-      display: grid;
-      gap: 1rem;
-    }
+    .quiz-list { display: grid; gap: 1rem; }
 
     .quiz-item {
       border: 1px solid var(--border);
@@ -508,16 +422,13 @@
 
     .quiz-item legend {
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--ink);
       padding-inline: 0.25rem;
       margin-block-end: 0.6rem;
     }
 
-    .quiz-options {
-      display: grid;
-      gap: 0.45rem;
-    }
+    .quiz-options { display: grid; gap: 0.45rem; }
 
     .quiz-opt {
       display: flex;
@@ -530,12 +441,9 @@
       cursor: pointer;
       font-size: 0.9rem;
       color: var(--ink);
-      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .quiz-opt:hover {
-      border-color: #94a3b8;
-    }
+    .quiz-opt:hover { border-color: #94a3b8; }
 
     .quiz-opt input[type="radio"] {
       margin-block-start: 0.22rem;
@@ -543,15 +451,8 @@
       flex: none;
     }
 
-    .quiz-opt.is-correct {
-      border-color: #0f766e;
-      background: #f0fdfa;
-    }
-
-    .quiz-opt.is-wrong {
-      border-color: #b91c1c;
-      background: #fef2f2;
-    }
+    .quiz-opt.is-correct { border-color: var(--merrill); background: var(--merrill-bg); }
+    .quiz-opt.is-wrong { border-color: #b91c1c; background: #fef2f2; }
 
     .quiz-feedback {
       margin-block-start: 0.65rem;
@@ -564,15 +465,8 @@
       color: var(--muted);
     }
 
-    .quiz-feedback.ok {
-      border-left-color: #0f766e;
-      color: #115e59;
-    }
-
-    .quiz-feedback.err {
-      border-left-color: #b91c1c;
-      color: #991b1b;
-    }
+    .quiz-feedback.ok { border-left-color: var(--merrill); color: #115e59; }
+    .quiz-feedback.err { border-left-color: #b91c1c; color: #991b1b; }
 
     .quiz-actions {
       display: flex;
@@ -593,10 +487,6 @@
       cursor: pointer;
     }
 
-    .btn-primary:hover {
-      background: #1e3a5f;
-    }
-
     .btn-secondary {
       padding: 0.55rem 1.1rem;
       border-radius: 8px;
@@ -609,273 +499,396 @@
       cursor: pointer;
     }
 
-    .btn-secondary:hover {
-      background: #f1f5f9;
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-block-end: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .band-cols {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
   <main class="page-shell">
-    <!-- Header & Model Filter -->
+    <!-- Section 1: L.E.A.D. as the Overarching Framework -->
     <section class="card" aria-labelledby="page-title">
-      <p class="eyebrow">ACLP 3.0 · Module 1 · Instructional Design &amp; Facilitation</p>
-      <h1 id="page-title">Merrill vs. Gagné vs. Kolb vs. L.E.A.D.</h1>
-      <p class="lead">
-        Compare the 3 instructional design models (<strong>Merrill’s First Principles</strong>, <strong>Gagné’s Nine Events</strong>, <strong>Kolb’s Experiential Learning Cycle</strong>) alongside the <strong>4 Stages of L.E.A.D.</strong> activity facilitation framework.
+      <p class="eyebrow">ACLP 3.0 · Module 1 · Facilitation &amp; Instructional Design</p>
+      <h1 id="page-title">Fitting Instructional Design Models into the 4 Stages of L.E.A.D.</h1>
+      <p class="lead-copy">
+        <strong>L.E.A.D.</strong> (<em>Light the Spark → Explain &amp; Demonstrate → Activate Participation → Debrief &amp; Discuss</em>) is the overarching <strong>IAL / ACLP 3.0 activity facilitation framework</strong>.
+        Below, every step of <strong>Merrill’s First Principles</strong> (5 components), <strong>Gagné’s Nine Events</strong> (9 steps), and <strong>Kolb’s Experiential Learning Cycle</strong> (4 stages) is mapped into L.E.A.D.
       </p>
 
-      <div class="filter-bar" id="model-filters" role="group" aria-label="Highlight a specific model or framework">
-        <button type="button" class="pill-btn" data-model="all" aria-pressed="true">Show All (4)</button>
-        <button type="button" class="pill-btn" data-model="merrill" aria-pressed="false">Merrill’s First Principles</button>
-        <button type="button" class="pill-btn" data-model="gagne" aria-pressed="false">Gagné’s Nine Events</button>
-        <button type="button" class="pill-btn" data-model="kolb" aria-pressed="false">Kolb’s Experiential Cycle</button>
-        <button type="button" class="pill-btn" data-model="lead" aria-pressed="false">4 Stages of L.E.A.D.</button>
+      <div class="controls-row">
+        <div class="filter-group" id="lead-filters" role="group" aria-label="Filter by L.E.A.D. stage">
+          <span class="filter-label">L.E.A.D. Stage:</span>
+          <button type="button" class="pill-btn" data-lead="all" aria-pressed="true">All 4 Stages</button>
+          <button type="button" class="pill-btn" data-lead="L" aria-pressed="false">L · Light the Spark</button>
+          <button type="button" class="pill-btn" data-lead="E" aria-pressed="false">E · Explain &amp; Demonstrate</button>
+          <button type="button" class="pill-btn" data-lead="A" aria-pressed="false">A · Activate Participation</button>
+          <button type="button" class="pill-btn" data-lead="D" aria-pressed="false">D · Debrief &amp; Discuss</button>
+        </div>
+
+        <div class="filter-group" id="model-filters" role="group" aria-label="Highlight an instructional design model">
+          <span class="filter-label">Model:</span>
+          <button type="button" class="pill-btn" data-model="all" aria-pressed="true">All 3 Models</button>
+          <button type="button" class="pill-btn" data-model="merrill" aria-pressed="false">Merrill</button>
+          <button type="button" class="pill-btn" data-model="gagne" aria-pressed="false">Gagné</button>
+          <button type="button" class="pill-btn" data-model="kolb" aria-pressed="false">Kolb</button>
+        </div>
       </div>
 
-      <div class="models-grid" id="models-grid">
-        <article class="model-card" data-model="merrill">
-          <span class="badge">Task &amp; Problem-Centred</span>
-          <h2>Merrill’s First Principles</h2>
-          <ul class="meta-list">
-            <li><strong>Main Focus:</strong> Problem-centred learning supported by <em>Activation, Demonstration, Application,</em> and <em>Integration</em> (Merrill, 2002).</li>
-            <li><strong>Structure:</strong> 4-phase cycle anchored around a realistic whole-world <strong>Problem</strong>.</li>
-            <li><strong>Strengths:</strong> Strong alignment between demonstrations and application; builds on prior knowledge without overwhelming learners.</li>
-            <li><strong>Drawbacks:</strong> Time-consuming to design integrated problem-focused curricula; less explicit focus on social/emotional aspects.</li>
-            <li><strong>Best For:</strong> Authentic workplace tasks, case-based problem solving, and transferable skill building.</li>
-          </ul>
+      <!-- 4 L.E.A.D. Stage Bands -->
+      <div class="lead-bands" id="lead-bands">
+        <!-- Stage L -->
+        <article class="lead-band" data-lead-band="L">
+          <div class="lead-band-head">
+            <div class="lead-stage-title">
+              <span class="lead-letter" aria-hidden="true">L</span>
+              <h2>Light the Spark</h2>
+            </div>
+            <p class="lead-substeps"><strong>L.E.A.D. Actions:</strong> a. Explain the Goal · b. Show the Benefits · c. Boost Confidence</p>
+          </div>
+          <div class="band-cols">
+            <div class="model-col" data-model="merrill">
+              <div class="model-col-head">Merrill’s First Principles</div>
+              <button type="button" class="step-btn" data-step="m-problem" aria-pressed="true">
+                <strong>Problem (Problem-Centred)</strong>
+                <span>Anchor with a real-world task / worked example</span>
+              </button>
+              <button type="button" class="step-btn" data-step="m-1" aria-pressed="false">
+                <strong>Phase 1: Activation</strong>
+                <span>Trigger existing knowledge &amp; schemas</span>
+              </button>
+            </div>
+            <div class="model-col" data-model="gagne">
+              <div class="model-col-head">Gagné’s Nine Events</div>
+              <button type="button" class="step-btn" data-step="g-1" aria-pressed="false">
+                <strong>1. Gain Attention</strong>
+                <span>Engage with a workplace problem or question</span>
+              </button>
+              <button type="button" class="step-btn" data-step="g-2" aria-pressed="false">
+                <strong>2. Inform Learners of Objectives</strong>
+                <span>Clarify session outcomes &amp; job relevance</span>
+              </button>
+              <button type="button" class="step-btn" data-step="g-3" aria-pressed="false">
+                <strong>3. Stimulate Recall of Prior Knowledge</strong>
+                <span>Connect new content to past experience</span>
+              </button>
+            </div>
+            <div class="model-col" data-model="kolb">
+              <div class="model-col-head">Kolb’s Experiential Cycle</div>
+              <button type="button" class="step-btn" data-step="k-ce-hook" aria-pressed="false">
+                <strong>1. Experiencing (Concrete Experience)</strong>
+                <span>Spark interest via an immediate scenario or demo</span>
+              </button>
+            </div>
+          </div>
         </article>
 
-        <article class="model-card" data-model="gagne">
-          <span class="badge">Structured Sequence</span>
-          <h2>Gagné’s Nine Events</h2>
-          <ul class="meta-list">
-            <li><strong>Main Focus:</strong> A step-by-step sequence of instructional events supporting attention, guidance, practice, feedback, and retention (Gagne et al., 1992).</li>
-            <li><strong>Structure:</strong> Linear 9-step progression from <em>Gain Attention</em> to <em>Enhance Retention &amp; Transfer</em>.</li>
-            <li><strong>Strengths:</strong> Clear, systematic lesson-planning checklist; ensures objectives, guidance, practice, and assessment are never skipped.</li>
-            <li><strong>Drawbacks:</strong> Can feel trainer-driven or mechanical if not paired with active learning variety.</li>
-            <li><strong>Best For:</strong> Step-by-step procedural training, software/compliance lessons, and clearly sequenced workshops.</li>
-          </ul>
+        <!-- Stage E -->
+        <article class="lead-band" data-lead-band="E">
+          <div class="lead-band-head">
+            <div class="lead-stage-title">
+              <span class="lead-letter" aria-hidden="true">E</span>
+              <h2>Explain and Demonstrate</h2>
+            </div>
+            <p class="lead-substeps"><strong>L.E.A.D. Actions:</strong> a. Give Clear Instructions · b. Use Visuals · c. Demonstrate the Task</p>
+          </div>
+          <div class="band-cols">
+            <div class="model-col" data-model="merrill">
+              <div class="model-col-head">Merrill’s First Principles</div>
+              <button type="button" class="step-btn" data-step="m-2" aria-pressed="false">
+                <strong>Phase 2: Demonstration (“Show me”)</strong>
+                <span>Model procedures with multiple representations</span>
+              </button>
+            </div>
+            <div class="model-col" data-model="gagne">
+              <div class="model-col-head">Gagné’s Nine Events</div>
+              <button type="button" class="step-btn" data-step="g-4" aria-pressed="false">
+                <strong>4. Present the Stimulus</strong>
+                <span>Deliver content via videos, cases, or role-play</span>
+              </button>
+              <button type="button" class="step-btn" data-step="g-5" aria-pressed="false">
+                <strong>5. Provide Learning Guidance</strong>
+                <span>Guide step-by-step with checklists &amp; mnemonics</span>
+              </button>
+            </div>
+            <div class="model-col" data-model="kolb">
+              <div class="model-col-head">Kolb’s Experiential Cycle</div>
+              <button type="button" class="step-btn" data-step="k-ac" aria-pressed="false">
+                <strong>3. Thinking (Abstract Conceptualisation)</strong>
+                <span>Connect concepts, frameworks &amp; flowcharts</span>
+              </button>
+            </div>
+          </div>
         </article>
 
-        <article class="model-card" data-model="kolb">
-          <span class="badge">Experience &amp; Reflection</span>
-          <h2>Kolb’s Experiential Cycle</h2>
-          <ul class="meta-list">
-            <li><strong>Main Focus:</strong> Transforming concrete experience into knowledge via <em>Experiencing, Reflecting, Thinking,</em> and <em>Acting</em> (Kolb, 2015).</li>
-            <li><strong>Structure:</strong> Continuous 4-stage loop across <em>Grasping</em> and <em>Transforming</em> dimensions.</li>
-            <li><strong>Strengths:</strong> Deeply learner-centred; turns hands-on practice and reflection into actionable concepts.</li>
-            <li><strong>Drawbacks:</strong> Less prescriptive about step-by-step scaffolding, worked examples, or formal mastery testing.</li>
-            <li><strong>Best For:</strong> Soft skills, leadership, conflict resolution, coaching, and sessions building on learner experience.</li>
-          </ul>
+        <!-- Stage A -->
+        <article class="lead-band" data-lead-band="A">
+          <div class="lead-band-head">
+            <div class="lead-stage-title">
+              <span class="lead-letter" aria-hidden="true">A</span>
+              <h2>Activate Participation</h2>
+            </div>
+            <p class="lead-substeps"><strong>L.E.A.D. Actions:</strong> a. Group Them Creatively · b. Keep Everyone Busy · c. Set Roles</p>
+          </div>
+          <div class="band-cols">
+            <div class="model-col" data-model="merrill">
+              <div class="model-col-head">Merrill’s First Principles</div>
+              <button type="button" class="step-btn" data-step="m-3" aria-pressed="false">
+                <strong>Phase 3: Application (“Let me”)</strong>
+                <span>Solve real problems with diminishing coaching</span>
+              </button>
+            </div>
+            <div class="model-col" data-model="gagne">
+              <div class="model-col-head">Gagné’s Nine Events</div>
+              <button type="button" class="step-btn" data-step="g-6" aria-pressed="false">
+                <strong>6. Elicit Performance</strong>
+                <span>Hands-on practice via group tasks or simulations</span>
+              </button>
+              <button type="button" class="step-btn" data-step="g-7" aria-pressed="false">
+                <strong>7. Provide Feedback</strong>
+                <span>Specific trainer &amp; peer feedback during practice</span>
+              </button>
+            </div>
+            <div class="model-col" data-model="kolb">
+              <div class="model-col-head">Kolb’s Experiential Cycle</div>
+              <button type="button" class="step-btn" data-step="k-ce-do" aria-pressed="false">
+                <strong>1. Experiencing (Hands-on Role-Play)</strong>
+                <span>Engage directly using senses and actions</span>
+              </button>
+              <button type="button" class="step-btn" data-step="k-ae" aria-pressed="false">
+                <strong>4. Acting (Active Experimentation)</strong>
+                <span>Test strategies in simulated scenarios &amp; peer coaching</span>
+              </button>
+            </div>
+          </div>
         </article>
 
-        <article class="model-card" data-model="lead">
-          <span class="badge">Activity Facilitation</span>
-          <h2>4 Stages of L.E.A.D.</h2>
-          <ul class="meta-list">
-            <li><strong>Origin / Author:</strong> Presented as an <strong>IAL / ACLP 3.0</strong> facilitation framework (no external author cited in LG, pp. 59–60).</li>
-            <li><strong>Main Focus:</strong> Practical 4-stage delivery structure: <em>Light the Spark, Explain &amp; Demonstrate, Activate Participation, Debrief &amp; Discuss</em>.</li>
-            <li><strong>Strengths:</strong> Actionable micro-steps (set roles, keep everyone busy, recap quickly) for smooth activity pacing.</li>
-            <li><strong>Drawbacks:</strong> Focuses on delivering an activity rather than full curriculum or assessment design.</li>
-            <li><strong>Best For:</strong> Running structured classroom/workshop learning activities (and ACLP M1 assessment delivery).</li>
-          </ul>
+        <!-- Stage D -->
+        <article class="lead-band" data-lead-band="D">
+          <div class="lead-band-head">
+            <div class="lead-stage-title">
+              <span class="lead-letter" aria-hidden="true">D</span>
+              <h2>Debrief and Discuss</h2>
+            </div>
+            <p class="lead-substeps"><strong>L.E.A.D. Actions:</strong> a. Ask Key Questions · b. Recap Quickly</p>
+          </div>
+          <div class="band-cols">
+            <div class="model-col" data-model="merrill">
+              <div class="model-col-head">Merrill’s First Principles</div>
+              <button type="button" class="step-btn" data-step="m-4" aria-pressed="false">
+                <strong>Phase 4: Integration</strong>
+                <span>Reflect, publicly defend &amp; create personal projects</span>
+              </button>
+            </div>
+            <div class="model-col" data-model="gagne">
+              <div class="model-col-head">Gagné’s Nine Events</div>
+              <button type="button" class="step-btn" data-step="g-8" aria-pressed="false">
+                <strong>8. Assess Performance</strong>
+                <span>Evaluate mastery via practical task or quiz</span>
+              </button>
+              <button type="button" class="step-btn" data-step="g-9" aria-pressed="false">
+                <strong>9. Enhance Retention &amp; Transfer</strong>
+                <span>Recap takeaways &amp; build a Personal Action Plan</span>
+              </button>
+            </div>
+            <div class="model-col" data-model="kolb">
+              <div class="model-col-head">Kolb’s Experiential Cycle</div>
+              <button type="button" class="step-btn" data-step="k-ro" aria-pressed="false">
+                <strong>2. Reflecting (Reflective Observation)</strong>
+                <span>Debrief reactions, analyse actions &amp; lessons learned</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Live Step Inspector -->
+      <div class="inspector" aria-live="polite" id="step-inspector">
+        <div class="inspector-meta">
+          <span class="tag tag-lead" id="ins-lead">L.E.A.D. · L — Light the Spark</span>
+          <span class="tag tag-merrill" id="ins-model">Merrill’s First Principles</span>
+        </div>
+        <h3 id="ins-title">Problem (Problem-Centred)</h3>
+        <p id="ins-desc">Learning is promoted when students solve real-world tasks rather than just learning isolated topics.</p>
+        <p class="method-line" id="ins-method">Sample Method: Worked Examples — show a completed task at the start to illustrate what learners will achieve.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Complete Step-by-Step List of Each Model -->
+    <section class="card" aria-labelledby="full-list-heading">
+      <h2 id="full-list-heading">Complete Step-by-Step Breakdown of Each Model</h2>
+      <p>Every step of all three models listed in its original sequence, tagged with where it fits in <strong>L.E.A.D.</strong></p>
+
+      <div class="full-models-grid" id="full-models-grid">
+        <!-- Merrill -->
+        <article class="full-model-card" data-model="merrill">
+          <div>
+            <h3>Merrill’s First Principles (Merrill, 2002)</h3>
+            <p style="font-size: 0.85rem;">Problem-centred 4-phase instructional cycle (5 components total).</p>
+          </div>
+          <ol class="step-list">
+            <li>
+              <div class="step-list-top"><strong>0. Problem (Problem-Centred)</strong><span class="lead-chip">L</span></div>
+              <span>Anchor the lesson in an authentic, real-world task or worked example.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>1. Activation</strong><span class="lead-chip">L</span></div>
+              <span>Trigger existing knowledge as a foundation (Advance Organisers, Knowledge Mapping, Brainstorming).</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>2. Demonstration (“Show me”)</strong><span class="lead-chip">E</span></div>
+              <span>Model what is to be learned using multiple representations, worked examples, and comparisons.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>3. Application (“Let me”)</strong><span class="lead-chip">A</span></div>
+              <span>Learners solve actual problems with scaffolding/coaching that gradually withdraws; Peer Coaching.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>4. Integration</strong><span class="lead-chip">D</span></div>
+              <span>Integrate new knowledge into daily life (Public Exhibition, Personal Projects, Reflective Journals).</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- Gagné -->
+        <article class="full-model-card" data-model="gagne">
+          <div>
+            <h3>Gagné’s Nine Events (Gagne, Briggs, &amp; Wager, 1992)</h3>
+            <p style="font-size: 0.85rem;">Systematic 9-step sequence for effective learning sessions.</p>
+          </div>
+          <ol class="step-list">
+            <li>
+              <div class="step-list-top"><strong>1. Gain Attention</strong><span class="lead-chip">L</span></div>
+              <span>Engage learners with a real-world workplace problem or thought-provoking question.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>2. Inform Learners of Objectives</strong><span class="lead-chip">L</span></div>
+              <span>State what learners will achieve and how it relates to their work roles.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>3. Stimulate Recall of Prior Knowledge</strong><span class="lead-chip">L</span></div>
+              <span>Connect new content to existing skills via quick quizzes or past experiences.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>4. Present the Stimulus</strong><span class="lead-chip">E</span></div>
+              <span>Deliver new content via short videos, case studies, or role-plays beyond plain lecture.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>5. Provide Learning Guidance</strong><span class="lead-chip">E</span></div>
+              <span>Guide step-by-step using checklists, flowcharts, mnemonics (e.g. SMART), and think-aloud demos.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>6. Elicit Performance</strong><span class="lead-chip">A</span></div>
+              <span>Allow learners to apply what they learned through group tasks, simulations, or case exercises.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>7. Provide Feedback</strong><span class="lead-chip">A / D</span></div>
+              <span>Give constructive trainer or peer feedback on what went well and what to improve.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>8. Assess Performance</strong><span class="lead-chip">D</span></div>
+              <span>Evaluate mastery against objectives using practical assignments or interactive quizzes (Kahoot!/Mentimeter).</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>9. Enhance Retention &amp; Transfer</strong><span class="lead-chip">D</span></div>
+              <span>Recap key concepts, invite reflection, and build a Personal Action Plan for the workplace.</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- Kolb -->
+        <article class="full-model-card" data-model="kolb">
+          <div>
+            <h3>Kolb’s Experiential Cycle (Kolb, 2015)</h3>
+            <p style="font-size: 0.85rem;">Grasping (Experiencing ↔ Thinking) &amp; Transforming (Reflecting ↔ Acting).</p>
+          </div>
+          <ol class="step-list">
+            <li>
+              <div class="step-list-top"><strong>1. Experiencing (Concrete Experience)</strong><span class="lead-chip">L / A</span></div>
+              <span>Engage directly in hands-on role-play or witness a live demonstration using senses and actions.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>2. Reflecting (Reflective Observation)</strong><span class="lead-chip">D</span></div>
+              <span>Step back to analyse feelings, reactions, and outcomes via group discussion or written reflection.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>3. Thinking (Abstract Conceptualisation)</strong><span class="lead-chip">E</span></div>
+              <span>Connect reflections to theories, compare models, and build flowcharts or strategies.</span>
+            </li>
+            <li>
+              <div class="step-list-top"><strong>4. Acting (Active Experimentation)</strong><span class="lead-chip">A</span></div>
+              <span>Apply new strategies in simulated scenarios or peer coaching to test their effectiveness.</span>
+            </li>
+          </ol>
         </article>
       </div>
     </section>
 
-    <!-- Cross-Model Phase Alignment Explorer -->
-    <section class="card" aria-labelledby="alignment-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="alignment-heading">Cross-Model Phase Alignment Explorer</h2>
-          <p>Click any learning function below to compare how each model executes that stage and which methods to use.</p>
-        </div>
-      </div>
-
-      <div class="alignment-rows" id="alignment-rows" role="group" aria-label="Learning function alignment rows">
-        <button type="button" class="phase-row" data-phase="hook" aria-pressed="true">
-          <div class="fn-label">1. Anchor &amp; Hook<span>Set context &amp; purpose</span></div>
-          <div class="stage-chip merrill" data-model="merrill"><strong>Problem</strong>Real-world task or worked example</div>
-          <div class="stage-chip gagne" data-model="gagne"><strong>Events 1–2</strong>Gain Attention &amp; Inform Objectives</div>
-          <div class="stage-chip kolb" data-model="kolb"><strong>Experiencing</strong>Concrete Experience (hands-on / role-play)</div>
-          <div class="stage-chip lead" data-model="lead"><strong>L – Light the Spark</strong>Explain Goal &amp; Show Benefits</div>
-        </button>
-
-        <button type="button" class="phase-row" data-phase="activate" aria-pressed="false">
-          <div class="fn-label">2. Activate &amp; Reflect<span>Bridge prior experience</span></div>
-          <div class="stage-chip merrill" data-model="merrill"><strong>Phase 1: Activation</strong>Trigger existing knowledge &amp; schemas</div>
-          <div class="stage-chip gagne" data-model="gagne"><strong>Event 3</strong>Stimulate Recall of Prior Knowledge</div>
-          <div class="stage-chip kolb" data-model="kolb"><strong>Reflecting</strong>Reflective Observation on what happened</div>
-          <div class="stage-chip lead" data-model="lead"><strong>L – Boost Confidence</strong>Remind learners of useful prior experience</div>
-        </button>
-
-        <button type="button" class="phase-row" data-phase="input" aria-pressed="false">
-          <div class="fn-label">3. Model &amp; Conceptualise<span>“Show me” / form theory</span></div>
-          <div class="stage-chip merrill" data-model="merrill"><strong>Phase 2: Demonstration</strong>Modelling, multiple examples &amp; comparisons</div>
-          <div class="stage-chip gagne" data-model="gagne"><strong>Events 4–5</strong>Present Stimulus &amp; Provide Learning Guidance</div>
-          <div class="stage-chip kolb" data-model="kolb"><strong>Thinking</strong>Abstract Conceptualisation (models &amp; theory)</div>
-          <div class="stage-chip lead" data-model="lead"><strong>E – Explain &amp; Demonstrate</strong>Clear instructions, visuals &amp; demo</div>
-        </button>
-
-        <button type="button" class="phase-row" data-phase="practice" aria-pressed="false">
-          <div class="fn-label">4. Practice &amp; Feedback<span>“Let me” / test in action</span></div>
-          <div class="stage-chip merrill" data-model="merrill"><strong>Phase 3: Application</strong>Solve problems with diminishing coaching</div>
-          <div class="stage-chip gagne" data-model="gagne"><strong>Events 6–8</strong>Elicit Performance, Feedback &amp; Assess</div>
-          <div class="stage-chip kolb" data-model="kolb"><strong>Acting</strong>Active Experimentation in simulations</div>
-          <div class="stage-chip lead" data-model="lead"><strong>A – Activate Participation</strong>Group creatively, keep busy &amp; set roles</div>
-        </button>
-
-        <button type="button" class="phase-row" data-phase="transfer" aria-pressed="false">
-          <div class="fn-label">5. Transfer &amp; Integrate<span>Apply to daily work</span></div>
-          <div class="stage-chip merrill" data-model="merrill"><strong>Phase 4: Integration</strong>Reflect, publicly defend &amp; personal projects</div>
-          <div class="stage-chip gagne" data-model="gagne"><strong>Event 9</strong>Enhance Retention &amp; Transfer of Learning</div>
-          <div class="stage-chip kolb" data-model="kolb"><strong>New Cycle</strong>Experimentation feeds next Concrete Experience</div>
-          <div class="stage-chip lead" data-model="lead"><strong>D – Debrief &amp; Discuss</strong>Ask key reflection questions &amp; recap</div>
-        </button>
-      </div>
-
-      <div class="inspector" aria-live="polite" id="phase-inspector">
-        <h3 id="ins-title">1. Anchor &amp; Hook — Setting Context and Purpose</h3>
-        <div class="inspector-grid" id="ins-grid"></div>
-      </div>
-    </section>
-
-    <!-- Scenario Matcher Tabs -->
-    <section class="card" aria-labelledby="scenario-heading">
-      <h2 id="scenario-heading">Which Model Should You Choose?</h2>
-      <p style="margin-block-end: 1rem;">Select a training scenario to see the recommended model and how to structure the session.</p>
-
-      <div class="tablist" role="tablist" aria-label="Training scenarios" id="scenario-tablist">
-        <button type="button" class="tab-btn" role="tab" id="tab-workplace" aria-selected="true">Workplace Problem</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-procedure" aria-selected="false" tabindex="-1">Step-by-Step Procedure</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-softskills" aria-selected="false" tabindex="-1">Soft Skills &amp; Reflection</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-activity" aria-selected="false" tabindex="-1">Facilitating an Activity</button>
-        <button type="button" class="tab-btn" role="tab" id="tab-hybrid" aria-selected="false" tabindex="-1">Hybrid Blueprint</button>
-      </div>
-
-      <div role="tabpanel" aria-labelledby="tab-workplace" tabindex="0">
-        <div class="tabpanel-inner">
-          <span class="rec-tag rec-merrill">Recommended: Merrill’s First Principles</span>
-          <h3>Authentic Workplace Task or Case-Based Problem</h3>
-          <p>Best when learners need to solve a realistic, multi-step challenge rather than memorize isolated facts.</p>
-          <ul>
-            <li><strong>Anchor:</strong> Start with a completed worked example or authentic workplace case study.</li>
-            <li><strong>Flow:</strong> Activate prior schemas (brainstorming/concept maps) → Demonstrate with modelling → Apply with diminishing coaching → Integrate via personal action projects.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div role="tabpanel" aria-labelledby="tab-procedure" hidden>
-        <div class="tabpanel-inner">
-          <span class="rec-tag rec-gagne">Recommended: Gagné’s Nine Events</span>
-          <h3>Clearly Sequenced Procedural or Compliance Training</h3>
-          <p>Best when accuracy, clear objectives, guided practice, and formal assessment are essential.</p>
-          <ul>
-            <li><strong>Anchor:</strong> Open with a workplace hook (Event 1), state clear outcomes (Event 2), and run a quick recall check (Event 3).</li>
-            <li><strong>Flow:</strong> Present short multimedia/demos (Event 4) with checklists or mnemonics (Event 5) → Practice (Event 6) → Targeted feedback &amp; quiz/practical check (Events 7–8) → Action plan (Event 9).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div role="tabpanel" aria-labelledby="tab-softskills" hidden>
-        <div class="tabpanel-inner">
-          <span class="rec-tag rec-kolb">Recommended: Kolb’s Experiential Learning Cycle</span>
-          <h3>Behavioural, Coaching, Leadership, or Conflict Management</h3>
-          <p>Best when learners already have rich operational experience and need to reflect and adapt their approach.</p>
-          <ul>
-            <li><strong>Anchor:</strong> Immerse learners in a role-play or observation (Concrete Experience).</li>
-            <li><strong>Flow:</strong> Debrief feelings &amp; reactions (Reflective Observation) → Connect to frameworks/styles (Abstract Conceptualisation) → Practise improved strategies in new scenarios with peer coaching (Active Experimentation).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div role="tabpanel" aria-labelledby="tab-activity" hidden>
-        <div class="tabpanel-inner">
-          <span class="rec-tag rec-lead">Recommended: 4 Stages of L.E.A.D.</span>
-          <h3>Running a Smooth, Engaging Classroom Activity</h3>
-          <p>Best when you already have a lesson plan and need a clear facilitation structure to deliver a learning activity smoothly.</p>
-          <ul>
-            <li><strong>L – Light the Spark:</strong> Explain the goal, show workplace benefits, and boost confidence using learners’ prior experience.</li>
-            <li><strong>E – Explain &amp; Demonstrate:</strong> Give clear instructions, use visuals/flowcharts, and model the task step-by-step.</li>
-            <li><strong>A – Activate Participation:</strong> Group creatively, keep everyone busy, and assign simple roles (facilitator, note-taker, time-keeper).</li>
-            <li><strong>D – Debrief &amp; Discuss:</strong> Ask key reflection questions and recap the main principles quickly.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div role="tabpanel" aria-labelledby="tab-hybrid" hidden>
-        <div class="tabpanel-inner">
-          <span class="rec-tag rec-hybrid">Combined Approach: Gagné + Merrill + Kolb + L.E.A.D.</span>
-          <h3>How Master Facilitators Combine All Four</h3>
-          <p>The instructional models and L.E.A.D. work at complementary levels:</p>
-          <ul>
-            <li><strong>Gagné</strong> acts as your <em>session-level checklist</em> so you never skip objectives, guidance, feedback, assessment, or transfer.</li>
-            <li><strong>Merrill</strong> ensures your core content is <em>problem-centred</em> (“Show me” → “Let me” → “Integrate”).</li>
-            <li><strong>Kolb</strong> powers the <em>reflective loop</em> inside practice and debriefing so learners turn experience into lasting habits.</li>
-            <li><strong>L.E.A.D.</strong> is your <em>activity-delivery script</em> in the classroom—from sparking interest to debriefing the group task.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Check Exercise -->
+    <!-- Section 3: Quick Check Exercise -->
     <section class="card" aria-labelledby="quiz-heading">
       <div class="quiz-header">
         <div>
-          <h2 id="quiz-heading">Quick Check: Test Your Understanding</h2>
-          <p>Match each scenario or facilitation move to the right instructional design model.</p>
+          <h2 id="quiz-heading">Quick Check: Fitting Model Steps into L.E.A.D.</h2>
+          <p>Test how Merrill, Gagné, and Kolb align with the 4 stages of L.E.A.D.</p>
         </div>
         <span class="score-pill" id="quiz-score" aria-live="polite">Score: 0 / 5</span>
       </div>
 
       <form id="id-quiz" class="quiz-list">
         <fieldset class="quiz-item" data-q="q1">
-          <legend>1. You are designing a 90-minute software compliance lesson where learners must follow exact steps, receive immediate feedback, and pass an end-of-session quiz. Which model is the best fit?</legend>
+          <legend>1. In Stage L (Light the Spark), you remind learners of their past workplace successes to boost confidence. Which Gagné event and Merrill phase match this move?</legend>
           <div class="quiz-options">
-            <label class="quiz-opt"><input type="radio" name="q1" value="merrill"> Merrill’s First Principles</label>
-            <label class="quiz-opt"><input type="radio" name="q1" value="gagne"> Gagné’s Nine Events of Instruction</label>
-            <label class="quiz-opt"><input type="radio" name="q1" value="kolb"> Kolb’s Experiential Learning Cycle</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="a"> Event 3 (Stimulate Recall of Prior Knowledge) &amp; Phase 1 (Activation)</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="b"> Event 5 (Provide Learning Guidance) &amp; Phase 2 (Demonstration)</label>
+            <label class="quiz-opt"><input type="radio" name="q1" value="c"> Event 8 (Assess Performance) &amp; Phase 4 (Integration)</label>
           </div>
           <div class="quiz-feedback" hidden></div>
         </fieldset>
 
         <fieldset class="quiz-item" data-q="q2">
-          <legend>2. After a conflict-resolution role-play, you facilitate a group debrief on feelings and reactions before introducing conflict styles. Which Kolb stage is the debrief?</legend>
+          <legend>2. During Stage E (Explain and Demonstrate), you show a flowchart and run a 5-minute model role-play. Which Merrill phase and Gagné events are you executing?</legend>
           <div class="quiz-options">
-            <label class="quiz-opt"><input type="radio" name="q2" value="ce"> Experiencing (Concrete Experience)</label>
-            <label class="quiz-opt"><input type="radio" name="q2" value="ro"> Reflecting (Reflective Observation)</label>
-            <label class="quiz-opt"><input type="radio" name="q2" value="ac"> Thinking (Abstract Conceptualisation)</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="a"> Phase 1 (Activation) &amp; Events 1–2</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="b"> Phase 2 (Demonstration: “Show me”) &amp; Events 4–5 (Present Stimulus &amp; Provide Guidance)</label>
+            <label class="quiz-opt"><input type="radio" name="q2" value="c"> Phase 3 (Application: “Let me”) &amp; Events 6–7</label>
           </div>
           <div class="quiz-feedback" hidden></div>
         </fieldset>
 
         <fieldset class="quiz-item" data-q="q3">
-          <legend>3. You open a workshop by showing a completed workplace case (“Worked Example”) and later coach learners with gradually fading support (“Let me”). Which model are you following?</legend>
+          <legend>3. In Stage A (Activate Participation), you pair learners for a simulated role-play with assigned roles and diminishing coaching. Which Kolb stage and Merrill phase fit here?</legend>
           <div class="quiz-options">
-            <label class="quiz-opt"><input type="radio" name="q3" value="merrill"> Merrill’s First Principles</label>
-            <label class="quiz-opt"><input type="radio" name="q3" value="gagne"> Gagné’s Nine Events of Instruction</label>
-            <label class="quiz-opt"><input type="radio" name="q3" value="kolb"> Kolb’s Experiential Learning Cycle</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="a"> Reflective Observation &amp; Phase 4 (Integration)</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="b"> Active Experimentation (Acting) &amp; Phase 3 (Application: “Let me”)</label>
+            <label class="quiz-opt"><input type="radio" name="q3" value="c"> Abstract Conceptualisation (Thinking) &amp; Phase 2 (Demonstration)</label>
           </div>
           <div class="quiz-feedback" hidden></div>
         </fieldset>
 
         <fieldset class="quiz-item" data-q="q4">
-          <legend>4. At the end of a session, learners create a Personal Action Plan to apply new skills in their day-to-day role. Which Gagné event does this directly fulfill?</legend>
+          <legend>4. In Stage D (Debrief and Discuss), you ask learners what felt challenging and what phrase they will use next time. Which Kolb stage does this represent?</legend>
           <div class="quiz-options">
-            <label class="quiz-opt"><input type="radio" name="q4" value="e5"> Event 5: Provide Learning Guidance</label>
-            <label class="quiz-opt"><input type="radio" name="q4" value="e7"> Event 7: Provide Feedback</label>
-            <label class="quiz-opt"><input type="radio" name="q4" value="e9"> Event 9: Enhance Retention and Transfer of Learning</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="a"> Experiencing (Concrete Experience)</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="b"> Reflecting (Reflective Observation)</label>
+            <label class="quiz-opt"><input type="radio" name="q4" value="c"> Acting (Active Experimentation)</label>
           </div>
           <div class="quiz-feedback" hidden></div>
         </fieldset>
 
         <fieldset class="quiz-item" data-q="q5">
-          <legend>5. During a group role-play activity, you assign a facilitator, note-taker, and time-keeper so every participant stays engaged. Which stage of L.E.A.D. is this?</legend>
+          <legend>5. At the end of Stage D (Debrief and Discuss), learners draft a Personal Action Plan for their day-to-day job. Which Gagné event and Merrill phase does this complete?</legend>
           <div class="quiz-options">
-            <label class="quiz-opt"><input type="radio" name="q5" value="l"> L – Light the Spark</label>
-            <label class="quiz-opt"><input type="radio" name="q5" value="e"> E – Explain and Demonstrate</label>
-            <label class="quiz-opt"><input type="radio" name="q5" value="a"> A – Activate Participation</label>
-            <label class="quiz-opt"><input type="radio" name="q5" value="d"> D – Debrief and Discuss</label>
+            <label class="quiz-opt"><input type="radio" name="q5" value="a"> Event 9 (Enhance Retention &amp; Transfer) &amp; Phase 4 (Integration)</label>
+            <label class="quiz-opt"><input type="radio" name="q5" value="b"> Event 4 (Present Stimulus) &amp; Phase 1 (Activation)</label>
+            <label class="quiz-opt"><input type="radio" name="q5" value="c"> Event 6 (Elicit Performance) &amp; Phase 3 (Application)</label>
           </div>
           <div class="quiz-feedback" hidden></div>
         </fieldset>
@@ -888,250 +901,240 @@
     </section>
 
     <footer>
-      ACLP 3.0 Study Notes · See also: <a href="andragogy.html">Knowles’ Andragogy vs. Illeris’ 3 Dimensions</a>
+      ACLP 3.0 Study Notes · Source: <em>ACLP 3.0 Learner’s Guide M1 v1.2</em> (pp. 36–45, 59–60)
     </footer>
   </main>
 
   <script>
-    // 1. Model Highlight Filter
-    const modelFilterBtns = document.querySelectorAll("#model-filters button");
-    const modelCards = document.querySelectorAll(".model-card");
-    const stageChips = document.querySelectorAll(".stage-chip");
-
-    modelFilterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const selected = btn.dataset.model;
-        modelFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-
-        modelCards.forEach((card) => {
-          const match = selected === "all" || card.dataset.model === selected;
-          card.classList.toggle("is-dimmed", !match);
-          card.classList.toggle("is-focused", selected !== "all" && match);
-        });
-
-        stageChips.forEach((chip) => {
-          const match = selected === "all" || chip.dataset.model === selected;
-          chip.classList.toggle("is-dimmed", !match);
-        });
-      });
-    });
-
-    // 2. Phase Alignment Inspector
-    const phaseData = {
-      hook: {
-        title: "1. Anchor & Hook — Setting Context and Purpose",
-        merrill: {
-          heading: "Merrill: Problem (Problem-Centred)",
-          desc: "Grounds the entire lesson in a realistic, relevant whole-world task rather than isolated topics.",
-          method: "Method: Worked Examples, Case Studies, or Simulations."
-        },
-        gagne: {
-          heading: "Gagné: Events 1–2 (Attention & Objectives)",
-          desc: "Engages learners with a real-world problem/question and clarifies what they will achieve.",
-          method: "Method: Workplace news hook, thought-provoking question, or expectations poll."
-        },
-        kolb: {
-          heading: "Kolb: Experiencing (Concrete Experience)",
-          desc: "Learners engage directly in hands-on activities using their senses and actions.",
-          method: "Method: Role-play or observing a live demonstration."
-        },
-        lead: {
-          heading: "L.E.A.D.: L — Light the Spark (a & b)",
-          desc: "Starts with a strong beginning to grab attention: explain the goal and show workplace benefits.",
-          method: "Method: State clear outcome (e.g. AUR technique) + explain impact on customer scores."
-        }
+    // Step Inspector Data (every step of Merrill, Gagné, and Kolb mapped to L.E.A.D.)
+    const stepDetails = {
+      "m-problem": {
+        lead: "L.E.A.D. · L — Light the Spark",
+        model: "Merrill’s First Principles",
+        modelKey: "merrill",
+        title: "0. Problem (Problem-Centred)",
+        desc: "Learning is promoted when learners solve real-world tasks rather than just learning isolated topics.",
+        method: "Methods: Worked Examples (show a completed task upfront), Case Studies, or Simulations."
       },
-      activate: {
-        title: "2. Activate & Reflect — Bridging Prior Experience",
-        merrill: {
-          heading: "Merrill: Phase 1 — Activation",
-          desc: "Triggers existing knowledge as a foundation so learners are not overwhelmed by new content.",
-          method: "Method: Knowledge/Concept Mapping, Advance Organisers, Brainstorming."
-        },
-        gagne: {
-          heading: "Gagné: Event 3 — Stimulate Recall",
-          desc: "Connects new content to what learners already know from prior experience or earlier modules.",
-          method: "Method: Quick recall quiz or linking to familiar software/work habits."
-        },
-        kolb: {
-          heading: "Kolb: Reflecting (Reflective Observation)",
-          desc: "Learners step back from the experience to analyse their reactions and identify lessons learned.",
-          method: "Method: Structured group debrief or individual written reflection."
-        },
-        lead: {
-          heading: "L.E.A.D.: L — Light the Spark (c. Boost Confidence)",
-          desc: "Reminds learners that they already have useful prior experience to build upon.",
-          method: "Method: Affirm past successes (e.g. “You have handled difficult customers before…”)."
-        }
+      "m-1": {
+        lead: "L.E.A.D. · L — Light the Spark (c. Boost Confidence)",
+        model: "Merrill’s First Principles",
+        modelKey: "merrill",
+        title: "Phase 1: Activation",
+        desc: "Existing knowledge is triggered as a foundation so learners are not overwhelmed by new material.",
+        method: "Methods: Advance Organisers, Knowledge/Concept Mapping, Brainstorming."
       },
-      input: {
-        title: "3. Model & Conceptualise — “Show Me” and Theory Building",
-        merrill: {
-          heading: "Merrill: Phase 2 — Demonstration",
-          desc: "Shows what is to be learned (“Show me”) using multiple representations and explicit comparisons.",
-          method: "Method: Modelling, Worked Examples, Visualisations, Guest Speakers."
-        },
-        gagne: {
-          heading: "Gagné: Events 4–5 (Stimulus & Guidance)",
-          desc: "Presents content beyond plain lecture and guides learners step-by-step with best practices and pitfalls.",
-          method: "Method: Short videos/case studies + checklists, flowcharts, mnemonics (e.g. SMART), think-aloud demos."
-        },
-        kolb: {
-          heading: "Kolb: Thinking (Abstract Conceptualisation)",
-          desc: "Connects reflections to key concepts and frameworks so learners form generalisable theories.",
-          method: "Method: Theory review (comparing models) or group flowchart/model development."
-        },
-        lead: {
-          heading: "L.E.A.D.: E — Explain and Demonstrate",
-          desc: "Makes instructions clear and shows learners how to perform the task step-by-step.",
-          method: "Method: Speak simply, display flowcharts/visuals, and run a short model role-play."
-        }
+      "m-2": {
+        lead: "L.E.A.D. · E — Explain & Demonstrate",
+        model: "Merrill’s First Principles",
+        modelKey: "merrill",
+        title: "Phase 2: Demonstration (“Show me”)",
+        desc: "Instruction demonstrates what is to be learned using multiple representations and explicit comparisons.",
+        method: "Methods: Modelling, Worked Examples, Visualisations, Guest Speakers."
       },
-      practice: {
-        title: "4. Practice & Feedback — “Let Me” and Active Testing",
-        merrill: {
-          heading: "Merrill: Phase 3 — Application",
-          desc: "Learners use new knowledge to solve actual problems (“Let me”) while coaching gradually fades.",
-          method: "Method: Individual practice with diminishing coaching, Peer Coaching."
-        },
-        gagne: {
-          heading: "Gagné: Events 6–8 (Performance, Feedback, Assess)",
-          desc: "Elicits practice, gives specific trainer/peer feedback, and evaluates mastery against objectives.",
-          method: "Method: Group tasks, simulations, peer-review worksheets, practical assignments, Kahoot!/Mentimeter."
-        },
-        kolb: {
-          heading: "Kolb: Acting (Active Experimentation)",
-          desc: "Learners test new strategies in simulated or real environments to evaluate effectiveness.",
-          method: "Method: Controlled simulated scenarios with feedback, Peer Coaching."
-        },
-        lead: {
-          heading: "L.E.A.D.: A — Activate Participation",
-          desc: "Gets everyone involved in hands-on activities so no participant is idle.",
-          method: "Method: Group creatively (pairs/triads), keep everyone busy, and assign roles (facilitator, note-taker, time-keeper)."
-        }
+      "m-3": {
+        lead: "L.E.A.D. · A — Activate Participation",
+        model: "Merrill’s First Principles",
+        modelKey: "merrill",
+        title: "Phase 3: Application (“Let me”)",
+        desc: "Learners use new knowledge to solve actual problems while coaching and scaffolding gradually fade.",
+        method: "Methods: Individual Practice with diminishing coaching, Peer Coaching."
       },
-      transfer: {
-        title: "5. Transfer & Integrate — Sustaining Impact at Work",
-        merrill: {
-          heading: "Merrill: Phase 4 — Integration",
-          desc: "Learners integrate new knowledge into daily life and publicly defend their solutions.",
-          method: "Method: Public Exhibition, Personal Projects, Reflective Journals."
-        },
-        gagne: {
-          heading: "Gagné: Event 9 — Enhance Retention & Transfer",
-          desc: "Recaps key takeaways and encourages applying skills in new workplace contexts.",
-          method: "Method: Follow-up colleague presentation, Personal Action Plan."
-        },
-        kolb: {
-          heading: "Kolb: Feeds into the Next Experiencing Cycle",
-          desc: "Real-world experimentation generates new concrete experiences, making learning continuous.",
-          method: "Method: Workplace application followed by ongoing self/peer reflection."
-        },
-        lead: {
-          heading: "L.E.A.D.: D — Debrief and Discuss",
-          desc: "Ends the activity with structured reflection and a quick recap of key lessons.",
-          method: "Method: Ask key reflection questions (challenges & next-time phrases) + summarise core principles."
-        }
+      "m-4": {
+        lead: "L.E.A.D. · D — Debrief & Discuss",
+        model: "Merrill’s First Principles",
+        modelKey: "merrill",
+        title: "Phase 4: Integration",
+        desc: "New knowledge is integrated into the learner’s daily work and life.",
+        method: "Methods: Public Exhibition (defend solutions), Personal Projects, Reflective Journals."
+      },
+      "g-1": {
+        lead: "L.E.A.D. · L — Light the Spark",
+        model: "Gagné’s Nine Events",
+        modelKey: "gagne",
+        title: "Event 1: Gain Attention",
+        desc: "Start by engaging learners with a compelling real-world workplace problem or question.",
+        method: "Methods: Recent news article hook or thought-provoking opening question."
+      },
+      "g-2": {
+        lead: "L.E.A.D. · L — Light the Spark (a. Explain the Goal)",
+        model: "Gagné’s Nine Events",
+        modelKey: "gagne",
+        title: "Event 2: Inform Learners of the Objectives",
+        desc: "Make clear what learners will achieve by the end of the session and how it relates to their roles.",
+        method: "Methods: Clear outcome statement or an online poll aligning expectations."
+      },
+      "g-3": {
+        lead: "L.E.A.D. · L — Light the Spark (c. Boost Confidence)",
+        model: "Gagné’s Nine Events",
+        modelKey: "gagne",
+        title: "Event 3: Stimulate Recall of Prior Knowledge",
+        desc: "Connect new content to what learners already know from earlier modules or work experience.",
+        method: "Methods: Quick fun quiz or recalling a familiar software/workplace workflow."
+      },
+      "g-4": {
+        lead: "L.E.A.D. · E — Explain & Demonstrate",
+        model: "Gagné’s Nine Events",
+        modelKey: "gagne",
+        title: "Event 4: Present the Stimulus",
+        desc: "Deliver new information in engaging ways beyond plain lecture; keep explanations short and varied.",
+        method: "Methods: Animated videos, concise slides, case studies, or model role-plays."
+      },
+      "g-5": {
+        lead: "L.E.A.D. · E — Explain & Demonstrate",
+        model: "Gagné’s Nine Events",
+        modelKey: "gagne",
+        title: "Event 5: Provide Learning Guidance",
+        desc: "Guide learners step-by-step through tasks, showing best practices and pitfalls to avoid.",
+        method: "Methods: Checklists, flowcharts, mnemonics (e.g., SMART), and think-aloud demonstrations."
+      },
+      "g-6": {
+        lead: "L.E.A.D. · A — Activate Participation",
+        model: "Gagné’s Nine Events",
+        modelKey: "gagne",
+        title: "Event 6: Elicit Performance",
+        desc: "Always allow learners to apply what they have learned through hands-on practice.",
+        method: "Methods: Group tasks, industry simulations, or case-study problem-solving."
+      },
+      "g-7": {
+        lead: "L.E.A.D. · A — Activate Participation (into D)",
+        model: "Gagné’s Nine Events",
+        modelKey: "gagne",
+        title: "Event 7: Provide Feedback",
+        desc: "Offer constructive, specific feedback from trainer or peers to enhance performance.",
+        method: "Methods: Specific post-role-play feedback or peer-review worksheets."
+      },
+      "g-8": {
+        lead: "L.E.A.D. · D — Debrief & Discuss",
+        model: "Gagné’s Nine Events",
+        modelKey: "gagne",
+        title: "Event 8: Assess Performance",
+        desc: "Evaluate learners to confirm they have met the session’s learning objectives.",
+        method: "Methods: Practical assignments or short interactive quizzes (Kahoot!, Mentimeter)."
+      },
+      "g-9": {
+        lead: "L.E.A.D. · D — Debrief & Discuss",
+        model: "Gagné’s Nine Events",
+        modelKey: "gagne",
+        title: "Event 9: Enhance Retention and Transfer of Learning",
+        desc: "Recap key concepts, invite reflection on takeaways, and plan workplace application.",
+        method: "Methods: Personal Action Plan or follow-up presentation for colleagues."
+      },
+      "k-ce-hook": {
+        lead: "L.E.A.D. · L — Light the Spark",
+        model: "Kolb’s Experiential Cycle",
+        modelKey: "kolb",
+        title: "Stage 1: Experiencing (Concrete Experience)",
+        desc: "Learners encounter a concrete situation or watch a realistic demonstration to spark engagement.",
+        method: "Methods: Witnessing a role-play/demo or recalling an immediate workplace experience."
+      },
+      "k-ac": {
+        lead: "L.E.A.D. · E — Explain & Demonstrate",
+        model: "Kolb’s Experiential Cycle",
+        modelKey: "kolb",
+        title: "Stage 3: Thinking (Abstract Conceptualisation)",
+        desc: "Connects observations to key concepts, models, and strategies to form generalisable theories.",
+        method: "Methods: Theory review (comparing styles/pros & cons) and flowchart/model development."
+      },
+      "k-ce-do": {
+        lead: "L.E.A.D. · A — Activate Participation",
+        model: "Kolb’s Experiential Cycle",
+        modelKey: "kolb",
+        title: "Stage 1: Experiencing (Hands-On Role-Play)",
+        desc: "Learners engage directly in hands-on activities using their senses and actions.",
+        method: "Methods: Taking on roles in a simulated workplace scenario or disagreement."
+      },
+      "k-ae": {
+        lead: "L.E.A.D. · A — Activate Participation",
+        model: "Kolb’s Experiential Cycle",
+        modelKey: "kolb",
+        title: "Stage 4: Acting (Active Experimentation)",
+        desc: "Learners apply new strategies in simulated or real environments to test their effectiveness.",
+        method: "Methods: Controlled simulated scenarios with peer/facilitator feedback and Peer Coaching."
+      },
+      "k-ro": {
+        lead: "L.E.A.D. · D — Debrief & Discuss",
+        model: "Kolb’s Experiential Cycle",
+        modelKey: "kolb",
+        title: "Stage 2: Reflecting (Reflective Observation)",
+        desc: "Learners think back on the experience, analysing their feelings, responses, and lessons learned.",
+        method: "Methods: Structured group debrief after role-play or individual written reflection."
       }
     };
 
-    const phaseRows = document.querySelectorAll(".phase-row");
+    // 1. Filters (L.E.A.D. Stage + Model Highlight)
+    const leadFilterBtns = document.querySelectorAll("#lead-filters button");
+    const modelFilterBtns = document.querySelectorAll("#model-filters button");
+    const leadBands = document.querySelectorAll(".lead-band");
+    const modelCols = document.querySelectorAll(".model-col");
+    const fullModelCards = document.querySelectorAll(".full-model-card");
+
+    leadFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stage = btn.dataset.lead;
+        leadFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        leadBands.forEach((band) => {
+          band.hidden = stage !== "all" && band.dataset.leadBand !== stage;
+        });
+      });
+    });
+
+    modelFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const model = btn.dataset.model;
+        modelFilterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        modelCols.forEach((col) => col.classList.toggle("is-dimmed", model !== "all" && col.dataset.model !== model));
+        fullModelCards.forEach((card) => card.classList.toggle("is-dimmed", model !== "all" && card.dataset.model !== model));
+      });
+    });
+
+    // 2. Step Button Inspector
+    const stepBtns = document.querySelectorAll(".step-btn");
+    const insLead = document.getElementById("ins-lead");
+    const insModel = document.getElementById("ins-model");
     const insTitle = document.getElementById("ins-title");
-    const insGrid = document.getElementById("ins-grid");
+    const insDesc = document.getElementById("ins-desc");
+    const insMethod = document.getElementById("ins-method");
 
-    function renderInspector(phaseKey) {
-      const data = phaseData[phaseKey];
-      if (!data) return;
-      insTitle.textContent = data.title;
-      insGrid.innerHTML = ["merrill", "gagne", "kolb", "lead"].map((key) => {
-        const item = data[key];
-        return `
-          <div class="inspector-box ${key}">
-            <h4>${item.heading}</h4>
-            <p>${item.desc}</p>
-            <div class="method">${item.method}</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    phaseRows.forEach((row) => {
-      row.addEventListener("click", () => {
-        phaseRows.forEach((r) => r.setAttribute("aria-pressed", String(r === row)));
-        renderInspector(row.dataset.phase);
+    stepBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const info = stepDetails[btn.dataset.step];
+        if (!info) return;
+        stepBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        insLead.textContent = info.lead;
+        insModel.textContent = info.model;
+        insModel.className = `tag tag-${info.modelKey}`;
+        insTitle.textContent = info.title;
+        insDesc.textContent = info.desc;
+        insMethod.textContent = info.method;
       });
     });
 
-    renderInspector("hook");
-
-    // 3. Accessible Scenario Tabs
-    const tablist = document.getElementById("scenario-tablist");
-    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
-
-    function activateTab(nextTab, moveFocus = false) {
-      tabs.forEach((tab, idx) => {
-        const selected = tab === nextTab;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        const panel = panels[idx];
-        panel.hidden = !selected;
-        if (selected) {
-          panel.setAttribute("tabindex", "0");
-        } else {
-          panel.removeAttribute("tabindex");
-        }
-      });
-      if (moveFocus) {
-        nextTab.focus();
-      }
-    }
-
-    tabs.forEach((tab) => {
-      tab.addEventListener("click", () => activateTab(tab));
-    });
-
-    tablist.addEventListener("keydown", (e) => {
-      const currentIdx = tabs.indexOf(document.activeElement);
-      if (currentIdx === -1) return;
-
-      let nextIdx = null;
-      if (e.key === "ArrowRight") nextIdx = (currentIdx + 1) % tabs.length;
-      else if (e.key === "ArrowLeft") nextIdx = (currentIdx - 1 + tabs.length) % tabs.length;
-      else if (e.key === "Home") nextIdx = 0;
-      else if (e.key === "End") nextIdx = tabs.length - 1;
-
-      if (nextIdx !== null) {
-        e.preventDefault();
-        activateTab(tabs[nextIdx], true);
-      }
-    });
-
-    // 4. Quick Check Quiz
+    // 3. Quiz
     const quizForm = document.getElementById("id-quiz");
     const quizScore = document.getElementById("quiz-score");
     const quizReset = document.getElementById("quiz-reset");
 
     const quizKey = {
       q1: {
-        answer: "gagne",
-        explain: "Correct: Gagné’s Nine Events is ideal for clearly sequenced, step-by-step lessons with explicit guidance, feedback, and assessment."
+        answer: "a",
+        explain: "Correct: Boosting confidence in Stage L maps to Gagné’s Event 3 (Stimulate Recall of Prior Knowledge) and Merrill’s Phase 1 (Activation)."
       },
       q2: {
-        answer: "ro",
-        explain: "Correct: Discussing feelings and reactions after a role-play is Reflecting (Reflective Observation), which bridges the experience to theory."
+        answer: "b",
+        explain: "Correct: Showing visuals and modelling in Stage E maps to Merrill’s Phase 2 (Demonstration: “Show me”) and Gagné’s Events 4–5."
       },
       q3: {
-        answer: "merrill",
-        explain: "Correct: Merrill’s First Principles anchors learning in a real-world Problem (Worked Example) and moves through Demonstration (“Show me”) to Application (“Let me”) with diminishing coaching."
+        answer: "b",
+        explain: "Correct: Hands-on role-play with diminishing coaching in Stage A aligns with Kolb’s Active Experimentation (Acting) and Merrill’s Phase 3 (Application: “Let me”)."
       },
       q4: {
-        answer: "e9",
-        explain: "Correct: Personal Action Plans support Event 9 (Enhance Retention and Transfer of Learning) by planning workplace application."
+        answer: "b",
+        explain: "Correct: Debriefing feelings, challenges, and takeaways in Stage D is Kolb’s Reflecting (Reflective Observation)."
       },
       q5: {
         answer: "a",
-        explain: "Correct: Grouping creatively, keeping everyone busy, and assigning roles (facilitator, note-taker, time-keeper) are the core actions of A – Activate Participation."
+        explain: "Correct: Building a Personal Action Plan in Stage D completes Gagné’s Event 9 (Enhance Retention & Transfer) and Merrill’s Phase 4 (Integration)."
       }
     };
 
