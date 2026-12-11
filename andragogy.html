@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Knowles' Andragogy vs. Illeris' 3 Dimensions of Learning</title>
+  <title>Section 4.1: Learner Profiling, Andragogy &amp; Illeris’ 3 Dimensions</title>
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
   <style>
@@ -62,6 +62,49 @@
     }
     .detail h3 { font-size: 1rem; margin-bottom: 4px; }
     .detail p { font-size: 0.9rem; color: #334155; }
+    .wrap + .wrap { margin-top: 20px; }
+    .sec-title { font-size: 1.2rem; margin-bottom: 6px; color: #0f172a; }
+    .sec-sub { color: #475569; font-size: 0.9rem; margin-bottom: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .info-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+    .info-card.dem { border-top: 4px solid #475569; }
+    .info-card.cog { border-top: 4px solid #0d9488; background: #f0fdfa; }
+    .info-card.aff { border-top: 4px solid #d97706; background: #fffbeb; }
+    .info-card.soc { border-top: 4px solid #7c3aed; background: #f5f3ff; }
+    .info-card h3 { font-size: 0.98rem; color: #0f172a; }
+    .info-card p { font-size: 0.86rem; color: #334155; }
+    .pill-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
+    .method-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .method-panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      display: grid;
+      gap: 8px;
+    }
+    .method-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .method-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; font-size: 0.86rem; }
+    .method-box strong { display: block; margin-bottom: 2px; color: #0f172a; }
   </style>
 </head>
 <body>
@@ -160,6 +203,81 @@
     </div>
   </div>
 
+  <!-- 4.1.1 Learner Characteristics (Smith & Ragan, 2005) -->
+  <section class="wrap" aria-labelledby="char-heading">
+    <h2 class="sec-title" id="char-heading">4.1.1 Learner Characteristics (Smith &amp; Ragan, 2005)</h2>
+    <p class="sec-sub">Before designing or delivering a session, analyse these four learner profile categories—notice how Cognitive, Affective, and Social mirror Illeris’ 3 dimensions above.</p>
+    <div class="grid-4">
+      <article class="info-card dem">
+        <span class="pill-tag">The “Who”</span>
+        <h3>1. Demographics</h3>
+        <p>Life stage, career stage, and job category.</p>
+        <p><strong>Why it matters:</strong> Sets the right tone and context (e.g., senior manager vs. fresh graduate).</p>
+      </article>
+      <article class="info-card cog">
+        <span class="pill-tag">The “How” ↔ Illeris Content</span>
+        <h3>2. Cognitive Characteristics</h3>
+        <p>Prior knowledge, literacy levels, and learning preferences.</p>
+        <p><strong>Why it matters:</strong> Prevents cognitive overload—skip basics and focus on stretch goals.</p>
+      </article>
+      <article class="info-card aff">
+        <span class="pill-tag">The “Why” ↔ Illeris Incentive</span>
+        <h3>3. Affective Characteristics</h3>
+        <p>Motivational levels, interests, and “WIIFM” (What’s In It For Me).</p>
+        <p><strong>Why it matters:</strong> Addresses barriers like tech resistance and aligns to learners’ reasons for attending.</p>
+      </article>
+      <article class="info-card soc">
+        <span class="pill-tag">The “With Whom” ↔ Illeris Interaction</span>
+        <h3>4. Social Characteristics</h3>
+        <p>Social background, computer literacy, and tendency to cooperate.</p>
+        <p><strong>Why it matters:</strong> Guides interaction design (e.g., peer-feedback loops vs. avoiding frustrating tech).</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4.1.2 Data Collection Methods & Tools -->
+  <section class="wrap" aria-labelledby="dc-heading">
+    <h2 class="sec-title" id="dc-heading">4.1.2 Data Collection Methods &amp; Tools</h2>
+    <p class="sec-sub">Select a method to compare its tools, advantages, disadvantages, and feasibility.</p>
+    <div class="method-tabs" id="method-tabs" role="group" aria-label="Data collection methods">
+      <button type="button" class="active" data-m="survey" aria-pressed="true">Survey</button>
+      <button type="button" data-m="interview" aria-pressed="false">Interview</button>
+      <button type="button" data-m="extant" aria-pressed="false">Extant Data</button>
+      <button type="button" data-m="observation" aria-pressed="false">Observation</button>
+      <button type="button" data-m="focus" aria-pressed="false">Focus Group</button>
+    </div>
+    <div class="method-panel" aria-live="polite" id="method-panel">
+      <h3 id="m-title">Survey</h3>
+      <p id="m-desc" style="font-size:0.9rem;color:#334155;">Gathering standardised information from a large group to identify trends, expectations, or prior knowledge.</p>
+      <div class="method-meta">
+        <div class="method-box"><strong>Primary Tools</strong><span id="m-tools">Google Forms, Microsoft Forms, SurveyMonkey</span></div>
+        <div class="method-box"><strong>Advantages</strong><span id="m-adv">Quick to distribute to large groups; easy to turn into charts/statistics.</span></div>
+        <div class="method-box"><strong>Disadvantages</strong><span id="m-dis">Responses can be shallow; participants might not give detailed answers.</span></div>
+        <div class="method-box"><strong>Feasibility</strong><span id="m-fea">Low cost and very little time required for the adult educator.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4.1.3 Ethics in Data Use -->
+  <section class="wrap" aria-labelledby="ethics-heading">
+    <h2 class="sec-title" id="ethics-heading">4.1.3 Ethics in Data Use</h2>
+    <p class="sec-sub">Managing learner data ethically protects digital identity and builds trust.</p>
+    <div class="grid-3">
+      <article class="info-card">
+        <h3>1. Transparent &amp; Minimalist Collection</h3>
+        <p>State the purpose clearly, ask for explicit permission, collect only the minimum data needed, and provide clear consent and withdrawal options.</p>
+      </article>
+      <article class="info-card">
+        <h3>2. Rigorous Protection &amp; Compliance</h3>
+        <p>Comply with government regulations and policies, anonymise data to shield individual identities, and restrict access strictly on a “need-to-know” basis.</p>
+      </article>
+      <article class="info-card">
+        <h3>3. Integrity in AI-Driven Analysis</h3>
+        <p><strong>Sanitise Data</strong> (strip personal identifiers before using AI), <strong>Prioritise Fairness</strong> (check for bias), and keep <strong>Human Oversight</strong> to validate findings.</p>
+      </article>
+    </div>
+  </section>
+
   <script>
     const btns = document.querySelectorAll("#filters button");
     const nodes = document.querySelectorAll(".node");
@@ -249,6 +367,69 @@
         if (e.key === " ") {
           selectNode(node, true);
         }
+      });
+    });
+
+    // 4.1.2 Data Collection Methods switcher
+    const methodsData = {
+      survey: {
+        title: "Survey",
+        desc: "Gathering standardised information from a large group to identify trends, expectations, or prior knowledge.",
+        tools: "Google Forms, Microsoft Forms, SurveyMonkey",
+        adv: "Quick to distribute to large groups; easy to turn into charts/statistics.",
+        dis: "Responses can be shallow; participants might not provide honest or detailed answers.",
+        fea: "Low cost and very little time required for the adult educator."
+      },
+      interview: {
+        title: "Interview",
+        desc: "Engaging in one-on-one dialogue to uncover deep personal motivations and specific learning barriers.",
+        tools: "Video Conferencing (Zoom/Teams) or structured interview guides",
+        adv: "Offers deep, personal insights; allows you to ask “why” and clarify points.",
+        dis: "Very time-consuming to conduct and transcribe for every individual.",
+        fea: "Best for small, high-impact groups (e.g., senior stakeholders)."
+      },
+      extant: {
+        title: "Extant Data",
+        desc: "Reviewing pre-existing information such as past assessment scores, job descriptions, or HR records.",
+        tools: "Reports, Performance Databases, Portfolio reviews",
+        adv: "Uses facts that already exist; does not bother the learner.",
+        dis: "Information may be out of date or not quite fit current needs.",
+        fea: "Very practical if you have access to existing records or reports."
+      },
+      observation: {
+        title: "Observation",
+        desc: "Watching learners perform a task in real-time to identify practical pain points or skill gaps.",
+        tools: "Observation Checklists, Rubrics, Field notes",
+        adv: "Shows what learners actually do, rather than what they say they do.",
+        dis: "Can be biased; people often change behaviour when they know they are watched.",
+        fea: "Great for practical sessions but requires the adult educator’s full presence."
+      },
+      focus: {
+        title: "Focus Group",
+        desc: "Facilitating small group discussions to capture a range of perspectives through social interaction.",
+        tools: "Digital Whiteboards (Miro/Padlet) for capturing collective ideas",
+        adv: "Encourages brainstorming; uncovers a variety of views in one short session.",
+        dis: "One or two loud voices can dominate the discussion and skew results.",
+        fea: "Efficient for group feedback but requires strong facilitation skills."
+      }
+    };
+
+    const methodBtns = document.querySelectorAll("#method-tabs button");
+    methodBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = methodsData[btn.dataset.m];
+        if (!m) return;
+        methodBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        document.getElementById("m-title").textContent = m.title;
+        document.getElementById("m-desc").textContent = m.desc;
+        document.getElementById("m-tools").textContent = m.tools;
+        document.getElementById("m-adv").textContent = m.adv;
+        document.getElementById("m-dis").textContent = m.dis;
+        document.getElementById("m-fea").textContent = m.fea;
       });
     });
   </script>
