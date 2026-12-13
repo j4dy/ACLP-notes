@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Additional ACLP 3.0 Theories: Knirk &amp; Gustafson, Tuckman &amp; Jensen, McCain &amp; Tobey</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #162a45;
+      --muted: #4b5d75;
+      --border: #d7e0ea;
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(22, 42, 69, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      padding-block: 2rem;
+      padding-inline: clamp(1rem, 3vw, 2.5rem);
+    }
+
+    .page-shell {
+      max-inline-size: 1140px;
+      margin-inline: auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0 0 0.45rem;
+      font-size: 1.3rem;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    p { margin: 0; color: var(--muted); }
+
+    .cite-line {
+      margin-block-start: 0.4rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-block-start: 1rem;
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .jump-pill:hover {
+      background: #eef2f7;
+      border-color: var(--blue);
+    }
+
+    .jump-pill:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Mindmap / Overview Figure */
+    figure {
+      margin: 1.15rem 0 0;
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+    }
+
+    figcaption {
+      margin-block-start: 0.6rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Grids & Cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-block-start: 1.15rem;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin-block-start: 1.15rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+      margin-block-start: 1.15rem;
+    }
+
+    .mini-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem;
+      background: var(--surface-alt);
+      display: grid;
+      gap: 0.45rem;
+      align-content: start;
+    }
+
+    .mini-card.teal { border-top: 4px solid var(--teal); }
+    .mini-card.blue { border-top: 4px solid var(--blue); }
+    .mini-card.amber { border-top: 4px solid var(--amber); }
+    .mini-card.emerald { border-top: 4px solid var(--emerald); }
+    .mini-card.purple { border-top: 4px solid var(--purple); }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: var(--ink);
+    }
+
+    .mini-card.teal .badge { background: var(--teal); }
+    .mini-card.blue .badge { background: var(--blue); }
+    .mini-card.amber .badge { background: var(--amber); }
+    .mini-card.emerald .badge { background: var(--emerald); }
+    .mini-card.purple .badge { background: var(--purple); }
+
+    .mini-card p, .mini-card li {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .mini-card ul {
+      margin: 0;
+      padding-inline-start: 1.1rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .callout {
+      margin-block-start: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .callout strong { color: var(--ink); }
+
+    .norms-list {
+      margin: 0.5rem 0 0;
+      padding-inline-start: 1.2rem;
+      display: grid;
+      gap: 0.3rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .norms-list strong { color: var(--ink); }
+
+    /* Table for McCain & Tobey */
+    .table-wrap {
+      margin-block-start: 1.15rem;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { font-weight: 700; color: var(--ink); min-inline-size: 190px; }
+    td:last-child { color: var(--muted); }
+    td strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="card">
+      <p class="eyebrow">ACLP 3.0 · Module 1 · Remaining Cited Theories</p>
+      <h1>Additional Facilitation &amp; Design Theories</h1>
+      <p>Visual mindmaps and concise study notes for the three remaining cited frameworks in the ACLP 3.0 Learning Guide (Sections 4.2.2, 4.3.11, and 4.3.12) not covered on the other pages.</p>
+
+      <nav class="jump-links" aria-label="Jump to theory">
+        <a class="jump-pill" href="#abcd">1. Knirk &amp; Gustafson (1986) — ABCD Model</a>
+        <a class="jump-pill" href="#tuckman">2. Tuckman &amp; Jensen (1977) — Group Dynamics</a>
+        <a class="jump-pill" href="#mccain">3. McCain &amp; Tobey (2004) — Disruptive Behaviours</a>
+      </nav>
+    </section>
+
+    <!-- 1. Knirk & Gustafson (1986) -->
+    <section class="card" id="abcd">
+      <p class="eyebrow">Section 4.2.2 · Learning Outcomes</p>
+      <h2>1. Knirk &amp; Gustafson (1986) — ABCD Learning Outcomes Model</h2>
+      <p>A four-part structure for writing clear, observable, and measurable learning outcomes.</p>
+      <p class="cite-line"><strong>Reference:</strong> Knirk, F. G., &amp; Gustafson, K. L. (1986). <em>Instructional technology: A systematic approach to education</em>. New York, NY: Holt, Rinehart, and Winston. (ACLP 3.0 LG, p. 32)</p>
+
+      <figure>
+        <img
+          src="assets/knirk-gustafson-abcd.jpg"
+          alt="Mindmap of Knirk and Gustafson (1986) ABCD Model showing Audience, Behaviour, Condition, and Degree"
+          width="1344"
+          height="756"
+        >
+        <figcaption><strong>Knirk &amp; Gustafson (1986)</strong> — ABCD Mindmap for crafting measurable learning outcomes.</figcaption>
+      </figure>
+
+      <div class="grid-4">
+        <article class="mini-card teal">
+          <span class="badge">A · Audience</span>
+          <h3>Who are the learners?</h3>
+          <p>Identify the specific target group of adult learners (e.g., <em>new security officers</em>, <em>managers from XYZ Company</em>).</p>
+        </article>
+
+        <article class="mini-card blue">
+          <span class="badge">B · Behaviour</span>
+          <h3>What will they do?</h3>
+          <p>State the expected action using a specific, measurable verb (typically from Bloom’s Taxonomy, e.g., <em>operate</em>, <em>conduct</em>, <em>design</em>).</p>
+        </article>
+
+        <article class="mini-card amber">
+          <span class="badge">C · Condition</span>
+          <h3>Under what context?</h3>
+          <p>Specify tools, resources, or constraints provided during performance (e.g., <em>given coaching guidelines</em>, <em>during a supervised drill</em>).</p>
+        </article>
+
+        <article class="mini-card emerald">
+          <span class="badge">D · Degree</span>
+          <h3>To what standard?</h3>
+          <p>Define the criterion for success (e.g., <em>completing all 4 G.R.O.W. stages</em>, <em>within 5 minutes</em>, <em>at least 80% accuracy</em>).</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <strong>ACLP Example:</strong> “By the end of the session, <strong>[A]</strong> adult learning facilitators will be able to <strong>[B]</strong> design a 30-minute lesson plan, <strong>[C]</strong> given a topic brief and the organisation’s template, <strong>[D]</strong> meeting at least 80% of the lesson-plan rubric criteria.”
+      </div>
+    </section>
+
+    <!-- 2. Tuckman & Jensen (1977) -->
+    <section class="card" id="tuckman">
+      <p class="eyebrow">Section 4.3.11 · Managing Group Dynamics</p>
+      <h2>2. Tuckman &amp; Jensen (1977) — 5 Stages of Small-Group Development</h2>
+      <p>Helps adult educators anticipate how learner groups evolve across a session and adapt their facilitation style from directive to delegative.</p>
+      <p class="cite-line"><strong>Reference:</strong> Tuckman, B. W., &amp; Jensen, M. A. C. (1977). Stages of small-group development revisited. <em>Group &amp; Organisation Studies</em>, 2(4), 419–427. (ACLP 3.0 LG, pp. 68–69)</p>
+
+      <figure>
+        <img
+          src="assets/tuckman-jensen-stages.jpg"
+          alt="Overview diagram of Tuckman and Jensen (1977) five stages: Forming, Storming, Norming, Performing, and Adjourning with learner state and educator role"
+          width="1344"
+          height="756"
+          loading="lazy"
+        >
+        <figcaption><strong>Tuckman &amp; Jensen (1977)</strong> — Progression of group dynamics and corresponding educator strategy.</figcaption>
+      </figure>
+
+      <div class="grid-5">
+        <article class="mini-card teal">
+          <span class="badge">1. Forming</span>
+          <h3>Orientation</h3>
+          <p><strong>Learners:</strong> Polite, hesitant, figuring out roles and boundaries; rely on the educator.</p>
+          <p><strong>Educator:</strong> Be <em>Directive</em> — set clear rules and provide a course roadmap.</p>
+        </article>
+
+        <article class="mini-card amber">
+          <span class="badge">2. Storming</span>
+          <h3>Conflict</h3>
+          <p><strong>Learners:</strong> Pushback, tension, or peer disagreements (a sign of active engagement).</p>
+          <p><strong>Educator:</strong> Act as <em>Coach</em> — welcome constructive debate and refocus on shared goals.</p>
+        </article>
+
+        <article class="mini-card blue">
+          <span class="badge">3. Norming</span>
+          <h3>Cohesion</h3>
+          <p><strong>Learners:</strong> Establish trust and mutual respect; value diverse experiences.</p>
+          <p><strong>Educator:</strong> Act as <em>Facilitator</em> — step back and encourage peer-led problem-solving.</p>
+        </article>
+
+        <article class="mini-card emerald">
+          <span class="badge">4. Performing</span>
+          <h3>Synergy</h3>
+          <p><strong>Learners:</strong> Self-directed, motivated, and solve problems with minimal intervention.</p>
+          <p><strong>Educator:</strong> <em>Delegate</em> — provide advanced resources or complex challenges.</p>
+        </article>
+
+        <article class="mini-card purple">
+          <span class="badge">5. Adjourning</span>
+          <h3>Dissolution</h3>
+          <p><strong>Learners:</strong> Session ends with mixed feelings of achievement and losing the group network.</p>
+          <p><strong>Educator:</strong> <em>Formalise Ending</em> — celebrate success and plan workplace skill transfer.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <strong>Core Group Norms (set early via a Learning Contract):</strong>
+        <ul class="norms-list">
+          <li><strong>Listen Actively:</strong> Focus on the speaker and wait for pauses before responding.</li>
+          <li><strong>Be Punctual:</strong> Start on time and return promptly from breaks.</li>
+          <li><strong>Maintain a Safe Space:</strong> Respect all ideas; keep discussions confidential.</li>
+          <li><strong>Share the Floor:</strong> Ensure everyone contributes; step back if you have spoken a lot.</li>
+          <li><strong>Challenge Ideas, Not People:</strong> Critique processes or concepts, never individuals.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. McCain & Tobey (2004) -->
+    <section class="card" id="mccain">
+      <p class="eyebrow">Section 4.3.12 · Managing Disruptive Behaviours</p>
+      <h2>3. McCain &amp; Tobey (2004) — Managing Disruptive Behaviours</h2>
+      <p>A structured approach built on <strong>mutual respect</strong> and <strong>protecting the learning and the learners</strong> through proactive prevention, immediate response, and restorative follow-up.</p>
+      <p class="cite-line"><strong>Reference:</strong> McCain, D. V., &amp; Tobey, D. D. (2004). <em>Facilitation basics</em>. Alexandria, VA: ASTD. (ACLP 3.0 LG, pp. 70–72)</p>
+
+      <figure>
+        <img
+          src="assets/mccain-tobey-behaviours.jpg"
+          alt="Mindmap of McCain and Tobey (2004) framework: Mutual Respect and Safe Space branching into Proactive Prevention, Immediate Response, and Restorative Follow-Up"
+          width="1344"
+          height="756"
+          loading="lazy"
+        >
+        <figcaption><strong>McCain &amp; Tobey (2004)</strong> — Three-pillar framework for managing disruptive behaviours.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Disruptive Behaviour</th>
+              <th>Practical Facilitator Strategies (ACLP 3.0 LG, Table 3.9)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Side conversations</td>
+              <td><strong>Acknowledge &amp; Engage</strong> (“Is it relevant? Share it!”); <strong>Move</strong> (proximity without staring); <strong>Shake-up</strong> (regroup or add movement).</td>
+            </tr>
+            <tr>
+              <td>Talking excessively / dominating</td>
+              <td><strong>Subtle Cues</strong> (avoid eye contact); <strong>Focus &amp; Defer</strong> (“Let’s park that offline”); <strong>Summarise &amp; Redirect</strong> (“What do others think?”); <strong>Track</strong> on an issues wall; switch to individual work.</td>
+            </tr>
+            <tr>
+              <td>Being negative &amp; complaining</td>
+              <td><strong>Group Check</strong> (if isolated, discuss offline; if shared, <strong>Acknowledge &amp; Solve</strong> briefly); <strong>Future Focus</strong> (add to issues wall or action plan).</td>
+            </tr>
+            <tr>
+              <td>Daydreaming / inattentive</td>
+              <td><strong>Increase the Heat</strong> (require production/presentation); <strong>Private Check-in</strong> at break; <strong>Connect to the Job</strong> (ask learners to find relevance).</td>
+            </tr>
+            <tr>
+              <td>Challenging the facilitator</td>
+              <td><strong>Listen &amp; Validate</strong> (give a few minutes to speak; respect expertise); <strong>Use &amp; Redirect</strong> (invite other perspectives).</td>
+            </tr>
+            <tr>
+              <td>Inappropriate joking / clowning</td>
+              <td><strong>Ignore the Clown, Engage the Learner</strong> (focus on content); <strong>Tension Check</strong> (acknowledge jokes may be easing discomfort).</td>
+            </tr>
+            <tr>
+              <td>Inappropriate remarks (bias)</td>
+              <td><strong>Address Immediately &amp; Publicly:</strong> Give a <strong>First Chance</strong> to retract (“I’m sure you didn’t mean that...”); enforce <strong>Zero Tolerance</strong> if no retraction + offline/escalated follow-up.</td>
+            </tr>
+            <tr>
+              <td>Doing other work / phone calls</td>
+              <td><strong>Private Check-in</strong> at break; <strong>Negotiate Engagement</strong> (“Please avoid distracting others”); <strong>Suggest Alternative</strong> session if overloaded.</td>
+            </tr>
+            <tr>
+              <td>Remaining silent / refusing</td>
+              <td><strong>Low-Stakes Start</strong> (pairs/small groups); <strong>Process Time</strong> (individual reflection first); <strong>Monitor Body Language</strong> (if engaged, leave them be).</td>
+            </tr>
+            <tr>
+              <td>Withdrawing from participation</td>
+              <td><strong>Private Offer</strong> (“Can I offer any assistance?”); <strong>Role Force</strong> (rotate group reporting roles); <strong>Ground Rules Reminder</strong>.</td>
+            </tr>
+            <tr>
+              <td>Missing the point / off-track</td>
+              <td><strong>Find Common Ground</strong> (agree with one small point); <strong>Compliment Effort</strong>; <strong>Return to Base</strong> (address the original question).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

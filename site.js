@@ -7,6 +7,7 @@
     { href: "instructional-design-model.html", label: "ID Models & L.E.A.D." },
     { href: "active-learning.html", label: "Silberman Active Learning" },
     { href: "diiie.html", label: "D.I.I.I.E. Approaches" },
+    { href: "additional-theories.html", label: "Other Cited Theories" },
     { href: "classroom-design-exercise.html", label: "Classroom Exercise" }
   ];
 
