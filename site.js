@@ -34,12 +34,12 @@
 
     const nav = document.createElement("nav");
     nav.className = "aclp-nav";
-    nav.setAttribute("aria-label", "ACLP Study Notes");
+    nav.setAttribute("aria-label", "Study Notes");
 
     const brand = document.createElement("a");
     brand.className = "aclp-nav__brand";
     brand.href = "index.html";
-    brand.textContent = "ACLP 3.0 Notes";
+    brand.textContent = "Study Notes";
     nav.appendChild(brand);
 
     const list = document.createElement("ul");
