@@ -172,53 +172,47 @@
       color: var(--ink);
     }
 
-    /* Wordwall Embed */
-    .embed-frame-wrap {
+    /* Wordwall Exercise Link */
+    .exercise-box {
       margin-block-start: 1rem;
-      border: 1px solid var(--border);
+      padding: 1.25rem;
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
       background: var(--surface-alt);
-      aspect-ratio: 16 / 10;
-      min-block-size: 420px;
-      inline-size: 100%;
-    }
-
-    .embed-frame-wrap iframe {
-      display: block;
-      inline-size: 100%;
-      block-size: 100%;
-      border: 0;
-    }
-
-    .embed-footer {
-      margin-block-start: 0.75rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.86rem;
-      color: var(--muted);
+      gap: 1rem;
     }
 
-    .ext-link {
+    .exercise-box p {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .exercise-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      font-weight: 600;
-      color: var(--indirect);
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      background: var(--indirect);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
       text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .ext-link:hover {
-      text-decoration: underline;
+    .exercise-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
     }
 
-    .ext-link:focus-visible {
+    .exercise-btn:focus-visible {
       outline: 3px solid var(--indirect);
       outline-offset: 2px;
-      border-radius: 4px;
     }
   </style>
 </head>
@@ -306,19 +300,10 @@
       <h2>Practice Exercise: Instructional Approaches &amp; Methods</h2>
       <p>Test your recall by matching instructional methods and examples to the five D.I.I.I.E. approaches.</p>
 
-      <div class="embed-frame-wrap">
-        <iframe
-          src="https://wordwall.net/embed/108744995"
-          title="Wordwall Exercise: Instructional Approaches and Methods"
-          loading="lazy"
-          allowfullscreen
-        ></iframe>
-      </div>
-
-      <div class="embed-footer">
-        <span>If the embedded activity does not load in your browser, open it in a new tab:</span>
-        <a class="ext-link" href="https://wordwall.net/resource/108744995/instructional-approaches-and-methods" target="_blank" rel="noopener noreferrer">
-          Open on Wordwall ↗
+      <div class="exercise-box">
+        <p><strong>Wordwall Activity:</strong> Instructional Approaches and Methods</p>
+        <a class="exercise-btn" href="https://wordwall.net/resource/108744995/instructional-approaches-and-methods" target="_blank" rel="noopener noreferrer">
+          Open Wordwall Exercise ↗
         </a>
       </div>
     </section>
