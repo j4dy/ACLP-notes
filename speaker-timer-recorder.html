@@ -521,7 +521,7 @@
       <section class="recording-ready" id="recording-ready" aria-label="Completed recording">
         <video id="playback-video" controls playsinline></video>
         <div class="recording-actions">
-          <a id="download-link" class="btn-primary" style="text-decoration:none;" download="speech-recording.mp4">Save Video</a>
+          <button type="button" id="save-video-btn" class="btn-primary">Save Video</button>
           <button type="button" class="btn-secondary" id="discard-btn">Done / New Session</button>
         </div>
       </section>
@@ -659,6 +659,9 @@
       let mediaStream = null;
       let mediaRecorder = null;
       let recordedChunks = [];
+      let recordedBlob = null;
+      let recordedFilename = 'speech-recording.mp4';
+      let recordedMimeType = 'video/mp4';
       let recordedBlobUrl = null;
       let wakeLock = null;
       let showPreviewPip = false;
@@ -686,7 +689,7 @@
       const previewVideo = document.getElementById('preview-video');
       const recordingReady = document.getElementById('recording-ready');
       const playbackVideo = document.getElementById('playback-video');
-      const downloadLink = document.getElementById('download-link');
+      const saveVideoBtn = document.getElementById('save-video-btn');
       const discardBtn = document.getElementById('discard-btn');
 
       const settingsDialog = document.getElementById('settings-dialog');
@@ -912,16 +915,22 @@
         };
 
         mediaRecorder.onstop = () => {
-          const actualType = mediaRecorder.mimeType || mimeType || 'video/mp4';
+          const actualType = (mediaRecorder.mimeType || mimeType || 'video/mp4').split(';')[0];
           const ext = actualType.includes('webm') ? 'webm' : 'mp4';
           const blob = new Blob(recordedChunks, { type: actualType });
 
+          if (blob.size === 0) {
+            showAlert('Recording finished, but no video data was captured.');
+            return;
+          }
+
           if (recordedBlobUrl) URL.revokeObjectURL(recordedBlobUrl);
+          recordedBlob = blob;
+          recordedMimeType = actualType;
+          const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+          recordedFilename = `speech-${stamp}.${ext}`;
           recordedBlobUrl = URL.createObjectURL(blob);
 
-          const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-          downloadLink.href = recordedBlobUrl;
-          downloadLink.download = `speech-${stamp}.${ext}`;
           playbackVideo.src = recordedBlobUrl;
           recordingReady.classList.add('visible');
         };
@@ -1135,9 +1144,38 @@
         }
       });
 
+      saveVideoBtn.addEventListener('click', async () => {
+        if (!recordedBlob) return;
+        showAlert('');
+
+        // On iPadOS / iOS Safari, <a download="blob:..."> can navigate to a blank white page.
+        // Prefer the Web Share API with a File so iPad opens the native Share Sheet ("Save Video" to Photos / "Save to Files").
+        try {
+          if (navigator.share && navigator.canShare) {
+            const file = new File([recordedBlob], recordedFilename, { type: recordedMimeType });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: recordedFilename });
+              return;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return; // User dismissed Share Sheet
+        }
+
+        // Desktop / non-Share fallback: trigger programmatic download without navigating
+        const tempLink = document.createElement('a');
+        tempLink.href = recordedBlobUrl;
+        tempLink.download = recordedFilename;
+        tempLink.style.display = 'none';
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        tempLink.remove();
+      });
+
       discardBtn.addEventListener('click', () => {
         recordingReady.classList.remove('visible');
         playbackVideo.removeAttribute('src');
+        recordedBlob = null;
         if (recordedBlobUrl) {
           URL.revokeObjectURL(recordedBlobUrl);
           recordedBlobUrl = null;
