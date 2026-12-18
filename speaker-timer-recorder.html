@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Speaker Timer &amp; Video Recorder</title>
+  <style>
+    :root {
+      --bg-idle: #0f172a;
+      --fg-idle: #f8fafc;
+
+      --bg-neutral: #1e293b;
+      --fg-neutral: #f8fafc;
+
+      --bg-green: #15803d;
+      --fg-green: #ffffff;
+
+      --bg-yellow: #facc15;
+      --fg-yellow: #111827;
+
+      --bg-orange: #ea580c;
+      --fg-orange: #ffffff;
+
+      --bg-red: #b91c1c;
+      --fg-red: #ffffff;
+
+      --bg-current: var(--bg-idle);
+      --fg-current: var(--fg-idle);
+
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-border: rgba(255, 255, 255, 0.18);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-current);
+      color: var(--fg-current);
+      transition: background-color 0.45s ease, color 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body[data-card="idle"] {
+      --bg-current: var(--bg-idle);
+      --fg-current: var(--fg-idle);
+    }
+    body[data-card="neutral"] {
+      --bg-current: var(--bg-neutral);
+      --fg-current: var(--fg-neutral);
+    }
+    body[data-card="green"] {
+      --bg-current: var(--bg-green);
+      --fg-current: var(--fg-green);
+    }
+    body[data-card="yellow"] {
+      --bg-current: var(--bg-yellow);
+      --fg-current: var(--fg-yellow);
+    }
+    body[data-card="orange"] {
+      --bg-current: var(--bg-orange);
+      --fg-current: var(--fg-orange);
+    }
+    body[data-card="red"] {
+      --bg-current: var(--bg-red);
+      --fg-current: var(--fg-red);
+    }
+
+    .app {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+      gap: 16px;
+      position: relative;
+    }
+
+    /* Top Status Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+    .dot.rec {
+      background: #ef4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      animation: pulse 1.4s infinite;
+    }
+    .dot.paused {
+      background: #facc15;
+    }
+    .dot.awake {
+      background: #22c55e;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* Main Stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .phase-badge {
+      font-size: clamp(1rem, 2.4vw, 1.45rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      color: inherit;
+      border: 2px solid currentColor;
+      opacity: 0.92;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(5.5rem, 22vw, 15rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .sub-info {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 600;
+      opacity: 0.88;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Camera Preview Pip */
+    .camera-pip {
+      position: fixed;
+      right: max(20px, env(safe-area-inset-right));
+      bottom: calc(max(20px, env(safe-area-inset-bottom)) + 84px);
+      width: clamp(130px, 22vw, 240px);
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #020617;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      z-index: 5;
+      display: none;
+    }
+
+    .camera-pip.visible {
+      display: block;
+    }
+
+    .camera-pip video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .camera-pip video.mirrored {
+      transform: scaleX(-1);
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      min-height: 52px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.2s ease, background-color 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      min-width: 160px;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      min-width: 150px;
+    }
+
+    .btn-secondary {
+      background: rgba(0, 0, 0, 0.34);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .btn-icon {
+      min-height: 44px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Post-recording Banner */
+    .recording-ready {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .recording-ready.visible {
+      display: flex;
+    }
+
+    .recording-ready video {
+      width: 100%;
+      max-height: 220px;
+      border-radius: var(--radius-md);
+      background: #000;
+    }
+
+    .recording-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(0, 0, 0, 0.55);
+      color: #fef08a;
+      font-size: 0.95rem;
+      font-weight: 600;
+      max-width: 600px;
+    }
+    .alert-banner.visible {
+      display: block;
+    }
+
+    /* Native Modal Dialog (Adjusting Panel) */
+    dialog:modal {
+      overscroll-behavior: contain;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0;
+      width: min(94vw, 560px);
+      max-height: 88dvh;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .dialog-header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .dialog-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow-y: auto;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      font-size: 0.88rem;
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 500px) {
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .field input[type="number"],
+    .field select {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 10px 12px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      min-height: 48px;
+    }
+
+    .toggle-row label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: #22c55e;
+      cursor: pointer;
+    }
+
+    .timeline-preview {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #0f172a;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 16px 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body data-card="idle">
+  <div class="app">
+    <header class="topbar">
+      <div class="status-group">
+        <div class="pill" id="rec-pill">
+          <span class="dot" id="rec-dot"></span>
+          <span id="rec-status">Ready</span>
+        </div>
+        <div class="pill" id="wakelock-pill">
+          <span class="dot" id="wakelock-dot"></span>
+          <span id="wakelock-status">Screen Awake: Off</span>
+        </div>
+      </div>
+      <div class="status-group">
+        <button type="button" class="btn-secondary btn-icon" id="toggle-preview-btn">Show Camera</button>
+        <button type="button" class="btn-secondary btn-icon" id="open-settings-btn">Adjust Settings</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="phase-badge" id="phase-badge">READY</div>
+      <div class="timer-display" id="timer-display" aria-live="off">30:00</div>
+      <div class="sub-info" id="sub-info">Green at 0:00 &bull; Yellow 10:00 left &bull; Orange 0:00 &bull; Red +5:00</div>
+
+      <div class="alert-banner" id="alert-banner" role="status"></div>
+
+      <section class="recording-ready" id="recording-ready" aria-label="Completed recording">
+        <video id="playback-video" controls playsinline></video>
+        <div class="recording-actions">
+          <a id="download-link" class="btn-primary" style="text-decoration:none;" download="speech-recording.mp4">Save Video</a>
+          <button type="button" class="btn-secondary" id="discard-btn">Done / New Session</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls">
+      <button type="button" class="btn-primary" id="start-btn">Start</button>
+      <button type="button" class="btn-secondary hidden" id="pause-btn">Pause</button>
+      <button type="button" class="btn-danger hidden" id="stop-btn">Stop &amp; Save</button>
+      <button type="button" class="btn-secondary hidden" id="reset-btn">Reset</button>
+    </footer>
+  </div>
+
+  <div class="camera-pip" id="camera-pip">
+    <video id="preview-video" autoplay muted playsinline class="mirrored"></video>
+  </div>
+
+  <!-- Adjusting Panel Modal -->
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <form method="dialog" id="settings-form">
+      <div class="dialog-header">
+        <h1 id="settings-title">Timer &amp; Camera Settings</h1>
+        <button type="submit" value="cancel" class="btn-secondary btn-icon" aria-label="Close settings">Close</button>
+      </div>
+
+      <div class="dialog-body">
+        <div>
+          <div style="font-size:0.85rem;font-weight:600;color:#94a3b8;margin-bottom:8px;">Quick Presets</div>
+          <div class="presets">
+            <button type="button" class="preset-btn" data-preset="30min">30 min (Default)</button>
+            <button type="button" class="preset-btn" data-preset="15min">15 min Talk</button>
+            <button type="button" class="preset-btn" data-preset="toastmasters">Toastmasters (5–7 min)</button>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="inp-duration">
+              <span class="swatch" style="background:#ea580c;"></span>
+              Total Time (min)
+            </label>
+            <input type="number" id="inp-duration" min="0.5" max="180" step="0.5" required autofocus>
+            <span class="field-hint">Orange card starts at 0:00 remaining</span>
+          </div>
+
+          <div class="field">
+            <label for="inp-green">
+              <span class="swatch" style="background:#15803d;"></span>
+              Green Start (min elapsed)
+            </label>
+            <input type="number" id="inp-green" min="0" max="179" step="0.5" required>
+            <span class="field-hint">0 = Green right from Start</span>
+          </div>
+
+          <div class="field">
+            <label for="inp-yellow">
+              <span class="swatch" style="background:#facc15;"></span>
+              Yellow (min before end)
+            </label>
+            <input type="number" id="inp-yellow" min="0" max="179" step="0.5" required>
+            <span class="field-hint">Default: 10 min before ending time</span>
+          </div>
+
+          <div class="field">
+            <label for="inp-red">
+              <span class="swatch" style="background:#b91c1c;"></span>
+              Red (overtime min)
+            </label>
+            <input type="number" id="inp-red" min="0" max="60" step="0.5" required>
+            <span class="field-hint">Default: 5 min past ending time</span>
+          </div>
+        </div>
+
+        <div class="timeline-preview" id="timeline-preview"></div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="inp-facing">Camera</label>
+            <select id="inp-facing">
+              <option value="user">Front Camera (Self-view)</option>
+              <option value="environment">Rear Camera</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inp-quality">Video Quality</label>
+            <select id="inp-quality">
+              <option value="720">720p HD (Recommended)</option>
+              <option value="1080">1080p Full HD</option>
+              <option value="480">480p (Smaller file)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label for="inp-record">Record Video Automatically on Start</label>
+          <input type="checkbox" id="inp-record">
+        </div>
+
+        <div class="toggle-row">
+          <label for="inp-mirror">Mirror Front Camera Preview</label>
+          <input type="checkbox" id="inp-mirror">
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button type="submit" value="cancel" class="btn-secondary">Cancel</button>
+        <button type="submit" value="save" class="btn-primary">Save Settings</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'speaker_timer_recorder_v1';
+
+      const DEFAULT_CONFIG = {
+        durationMin: 30,
+        greenStartMin: 0,
+        yellowBeforeEndMin: 10,
+        redOvertimeMin: 5,
+        recordVideo: true,
+        facingMode: 'user',
+        quality: '720',
+        mirrorPreview: true
+      };
+
+      let config = loadConfig();
+
+      // Runtime state
+      let status = 'idle'; // 'idle' | 'running' | 'paused' | 'stopped'
+      let elapsedMs = 0;
+      let lastTickTime = 0;
+      let timerRaf = null;
+
+      let mediaStream = null;
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let recordedBlobUrl = null;
+      let wakeLock = null;
+      let showPreviewPip = false;
+
+      // DOM elements
+      const body = document.body;
+      const timerDisplay = document.getElementById('timer-display');
+      const phaseBadge = document.getElementById('phase-badge');
+      const subInfo = document.getElementById('sub-info');
+      const alertBanner = document.getElementById('alert-banner');
+
+      const recDot = document.getElementById('rec-dot');
+      const recStatus = document.getElementById('rec-status');
+      const wakeDot = document.getElementById('wakelock-dot');
+      const wakeStatus = document.getElementById('wakelock-status');
+
+      const startBtn = document.getElementById('start-btn');
+      const pauseBtn = document.getElementById('pause-btn');
+      const stopBtn = document.getElementById('stop-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const togglePreviewBtn = document.getElementById('toggle-preview-btn');
+      const openSettingsBtn = document.getElementById('open-settings-btn');
+
+      const cameraPip = document.getElementById('camera-pip');
+      const previewVideo = document.getElementById('preview-video');
+      const recordingReady = document.getElementById('recording-ready');
+      const playbackVideo = document.getElementById('playback-video');
+      const downloadLink = document.getElementById('download-link');
+      const discardBtn = document.getElementById('discard-btn');
+
+      const settingsDialog = document.getElementById('settings-dialog');
+      const settingsForm = document.getElementById('settings-form');
+      const inpDuration = document.getElementById('inp-duration');
+      const inpGreen = document.getElementById('inp-green');
+      const inpYellow = document.getElementById('inp-yellow');
+      const inpRed = document.getElementById('inp-red');
+      const inpFacing = document.getElementById('inp-facing');
+      const inpQuality = document.getElementById('inp-quality');
+      const inpRecord = document.getElementById('inp-record');
+      const inpMirror = document.getElementById('inp-mirror');
+      const timelinePreview = document.getElementById('timeline-preview');
+
+      // Fallback light-dismiss for Safari (which lacks <dialog closedby="any">)
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const outside = (e) => {
+          const r = settingsDialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        settingsDialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+        settingsDialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e)) settingsDialog.close('cancel');
+        });
+      }
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_CONFIG };
+          return { ...DEFAULT_CONFIG, ...JSON.parse(raw) };
+        } catch {
+          return { ...DEFAULT_CONFIG };
+        }
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+
+      function formatTime(totalSeconds, showPlus = false) {
+        const abs = Math.abs(Math.floor(totalSeconds));
+        const hrs = Math.floor(abs / 3600);
+        const mins = Math.floor((abs % 3600) / 60);
+        const secs = abs % 60;
+        const sign = showPlus ? '+' : '';
+        const mm = String(mins).padStart(2, '0');
+        const ss = String(secs).padStart(2, '0');
+        return hrs > 0 ? `${sign}${hrs}:${mm}:${ss}` : `${sign}${mm}:${ss}`;
+      }
+
+      function getThresholdsMs() {
+        const totalMs = Math.max(1000, config.durationMin * 60 * 1000);
+        const greenMs = Math.max(0, Math.min(totalMs, config.greenStartMin * 60 * 1000));
+        const yellowLeadMs = Math.max(0, Math.min(totalMs, config.yellowBeforeEndMin * 60 * 1000));
+        const yellowAtElapsedMs = Math.max(greenMs, totalMs - yellowLeadMs);
+        const redAfterMs = Math.max(0, config.redOvertimeMin * 60 * 1000);
+        const redAtElapsedMs = totalMs + redAfterMs;
+        return { totalMs, greenMs, yellowAtElapsedMs, redAtElapsedMs };
+      }
+
+      function updateDisplay() {
+        const { totalMs, greenMs, yellowAtElapsedMs, redAtElapsedMs } = getThresholdsMs();
+        const remainingMs = totalMs - elapsedMs;
+
+        if (status === 'idle') {
+          body.dataset.card = 'idle';
+          phaseBadge.textContent = 'READY';
+          timerDisplay.textContent = formatTime(Math.ceil(totalMs / 1000));
+          subInfo.textContent =
+            `Green ${formatTime(greenMs / 1000)} • Yellow ${formatTime(config.yellowBeforeEndMin * 60)} left • Orange 00:00 • Red +${formatTime(config.redOvertimeMin * 60)}`;
+          return;
+        }
+
+        // Determine card color
+        let card = 'neutral';
+        let label = 'SPEAKING';
+
+        if (elapsedMs >= redAtElapsedMs) {
+          card = 'red';
+          label = 'RED — OVERTIME';
+        } else if (elapsedMs >= totalMs) {
+          card = 'orange';
+          label = 'ORANGE — TIME UP';
+        } else if (elapsedMs >= yellowAtElapsedMs) {
+          card = 'yellow';
+          label = 'YELLOW — WRAP UP';
+        } else if (elapsedMs >= greenMs) {
+          card = 'green';
+          label = 'GREEN — ON TIME';
+        }
+
+        body.dataset.card = card;
+        phaseBadge.textContent = status === 'paused' ? `${label} (PAUSED)` : label;
+
+        if (remainingMs >= 0) {
+          timerDisplay.textContent = formatTime(Math.ceil(remainingMs / 1000));
+          subInfo.textContent = `Elapsed ${formatTime(elapsedMs / 1000)} / ${formatTime(totalMs / 1000)}`;
+        } else {
+          const overtimeSec = Math.floor(Math.abs(remainingMs) / 1000);
+          timerDisplay.textContent = formatTime(overtimeSec, true);
+          subInfo.textContent = `Overtime by ${formatTime(overtimeSec)} (Target ${formatTime(totalMs / 1000)})`;
+        }
+      }
+
+      function tick() {
+        if (status !== 'running') return;
+        const now = performance.now();
+        elapsedMs += now - lastTickTime;
+        lastTickTime = now;
+        updateDisplay();
+        timerRaf = requestAnimationFrame(tick);
+      }
+
+      // Wake Lock API
+      async function requestWakeLock() {
+        if (!('wakeLock' in navigator)) {
+          wakeDot.className = 'dot';
+          wakeStatus.textContent = 'Wake Lock unsupported — disable Auto-Lock in iPad Settings';
+          return;
+        }
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeDot.className = 'dot awake';
+          wakeStatus.textContent = 'Screen Awake: Active';
+          wakeLock.addEventListener('release', () => {
+            if (status !== 'running') {
+              wakeDot.className = 'dot';
+              wakeStatus.textContent = 'Screen Awake: Off';
+            }
+          });
+        } catch {
+          wakeDot.className = 'dot';
+          wakeStatus.textContent = 'Screen Awake: Denied';
+        }
+      }
+
+      async function releaseWakeLock() {
+        if (wakeLock) {
+          try { await wakeLock.release(); } catch {}
+          wakeLock = null;
+        }
+        wakeDot.className = 'dot';
+        wakeStatus.textContent = 'Screen Awake: Off';
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && status === 'running') {
+          requestWakeLock();
+        }
+      });
+
+      // Camera & MediaRecorder
+      function showAlert(msg) {
+        if (!msg) {
+          alertBanner.classList.remove('visible');
+          alertBanner.textContent = '';
+        } else {
+          alertBanner.textContent = msg;
+          alertBanner.classList.add('visible');
+        }
+      }
+
+      function getResolutionConstraints() {
+        if (config.quality === '1080') return { width: { ideal: 1920 }, height: { ideal: 1080 } };
+        if (config.quality === '480') return { width: { ideal: 854 }, height: { ideal: 480 } };
+        return { width: { ideal: 1280 }, height: { ideal: 720 } };
+      }
+
+      async function ensureCameraStream() {
+        if (mediaStream && mediaStream.active) return mediaStream;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          throw new Error('Camera API requires HTTPS or localhost.');
+        }
+        const res = getResolutionConstraints();
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: config.facingMode, ...res },
+          audio: true
+        });
+        previewVideo.srcObject = mediaStream;
+        updateMirrorClass();
+        return mediaStream;
+      }
+
+      function stopCameraStream() {
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream = null;
+        }
+        previewVideo.srcObject = null;
+      }
+
+      function updateMirrorClass() {
+        const shouldMirror = config.mirrorPreview && config.facingMode === 'user';
+        previewVideo.classList.toggle('mirrored', shouldMirror);
+      }
+
+      function pickMimeType() {
+        const candidates = [
+          'video/mp4;codecs=avc1,mp4a',
+          'video/mp4',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm'
+        ];
+        if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
+        return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || '';
+      }
+
+      function startRecording(stream) {
+        recordedChunks = [];
+        const mimeType = pickMimeType();
+        const options = mimeType ? { mimeType } : undefined;
+        mediaRecorder = new MediaRecorder(stream, options);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const actualType = mediaRecorder.mimeType || mimeType || 'video/mp4';
+          const ext = actualType.includes('webm') ? 'webm' : 'mp4';
+          const blob = new Blob(recordedChunks, { type: actualType });
+
+          if (recordedBlobUrl) URL.revokeObjectURL(recordedBlobUrl);
+          recordedBlobUrl = URL.createObjectURL(blob);
+
+          const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+          downloadLink.href = recordedBlobUrl;
+          downloadLink.download = `speech-${stamp}.${ext}`;
+          playbackVideo.src = recordedBlobUrl;
+          recordingReady.classList.add('visible');
+        };
+
+        mediaRecorder.start(1000);
+        recDot.className = 'dot rec';
+        recStatus.textContent = 'Recording';
+      }
+
+      function updateButtons() {
+        const running = status === 'running';
+        const paused = status === 'paused';
+        const active = running || paused;
+
+        startBtn.classList.toggle('hidden', active);
+        pauseBtn.classList.toggle('hidden', !active);
+        stopBtn.classList.toggle('hidden', !active);
+        resetBtn.classList.toggle('hidden', !paused);
+        openSettingsBtn.disabled = active;
+
+        pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+      }
+
+      async function handleStart() {
+        showAlert('');
+        recordingReady.classList.remove('visible');
+        elapsedMs = 0;
+
+        if (config.recordVideo) {
+          try {
+            const stream = await ensureCameraStream();
+            startRecording(stream);
+            if (showPreviewPip) cameraPip.classList.add('visible');
+          } catch (err) {
+            showAlert(`Camera unavailable (${err.message}). Running timer only.`);
+            recDot.className = 'dot';
+            recStatus.textContent = 'Timer Only';
+          }
+        } else {
+          recDot.className = 'dot';
+          recStatus.textContent = 'Timer Only';
+        }
+
+        await requestWakeLock();
+        status = 'running';
+        lastTickTime = performance.now();
+        updateButtons();
+        updateDisplay();
+        timerRaf = requestAnimationFrame(tick);
+      }
+
+      function handlePause() {
+        if (status === 'running') {
+          status = 'paused';
+          cancelAnimationFrame(timerRaf);
+          if (mediaRecorder && mediaRecorder.state === 'recording' && mediaRecorder.pause) {
+            mediaRecorder.pause();
+            recDot.className = 'dot paused';
+            recStatus.textContent = 'Paused';
+          }
+        } else if (status === 'paused') {
+          status = 'running';
+          lastTickTime = performance.now();
+          if (mediaRecorder && mediaRecorder.state === 'paused' && mediaRecorder.resume) {
+            mediaRecorder.resume();
+            recDot.className = 'dot rec';
+            recStatus.textContent = 'Recording';
+          }
+          timerRaf = requestAnimationFrame(tick);
+        }
+        updateButtons();
+        updateDisplay();
+      }
+
+      async function handleStop() {
+        cancelAnimationFrame(timerRaf);
+        status = 'idle';
+        elapsedMs = 0;
+
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+        if (!showPreviewPip) {
+          stopCameraStream();
+        }
+        recDot.className = 'dot';
+        recStatus.textContent = 'Ready';
+        await releaseWakeLock();
+        updateButtons();
+        updateDisplay();
+      }
+
+      async function handleReset() {
+        cancelAnimationFrame(timerRaf);
+        status = 'idle';
+        elapsedMs = 0;
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.onstop = null;
+          mediaRecorder.stop();
+        }
+        recordedChunks = [];
+        if (!showPreviewPip) stopCameraStream();
+        recDot.className = 'dot';
+        recStatus.textContent = 'Ready';
+        await releaseWakeLock();
+        updateButtons();
+        updateDisplay();
+      }
+
+      // Camera preview toggle
+      togglePreviewBtn.addEventListener('click', async () => {
+        showPreviewPip = !showPreviewPip;
+        if (showPreviewPip) {
+          try {
+            await ensureCameraStream();
+            cameraPip.classList.add('visible');
+            togglePreviewBtn.textContent = 'Hide Camera';
+          } catch (err) {
+            showPreviewPip = false;
+            showAlert(`Cannot open camera: ${err.message}`);
+          }
+        } else {
+          cameraPip.classList.remove('visible');
+          togglePreviewBtn.textContent = 'Show Camera';
+          if (status === 'idle') stopCameraStream();
+        }
+      });
+
+      // Settings dialog
+      function populateSettingsForm() {
+        inpDuration.value = config.durationMin;
+        inpGreen.value = config.greenStartMin;
+        inpYellow.value = config.yellowBeforeEndMin;
+        inpRed.value = config.redOvertimeMin;
+        inpFacing.value = config.facingMode;
+        inpQuality.value = config.quality;
+        inpRecord.checked = config.recordVideo;
+        inpMirror.checked = config.mirrorPreview;
+        updateTimelinePreview();
+      }
+
+      function updateTimelinePreview() {
+        const d = Math.max(0.5, Number(inpDuration.value) || 30);
+        const g = Math.max(0, Math.min(d, Number(inpGreen.value) || 0));
+        const yLead = Math.max(0, Math.min(d, Number(inpYellow.value) || 0));
+        const yAt = Math.max(g, d - yLead);
+        const rAt = d + Math.max(0, Number(inpRed.value) || 0);
+
+        timelinePreview.innerHTML =
+          `<strong>Card Timeline (Elapsed):</strong><br>` +
+          `Green: ${formatTime(g * 60)} &rarr; ${formatTime(yAt * 60)} &nbsp;|&nbsp; ` +
+          `Yellow: ${formatTime(yAt * 60)} &rarr; ${formatTime(d * 60)}<br>` +
+          `Orange: ${formatTime(d * 60)} &rarr; ${formatTime(rAt * 60)} &nbsp;|&nbsp; ` +
+          `Red: ${formatTime(rAt * 60)}+`;
+      }
+
+      [inpDuration, inpGreen, inpYellow, inpRed].forEach((el) => {
+        el.addEventListener('input', updateTimelinePreview);
+      });
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.preset;
+          if (p === '30min') {
+            inpDuration.value = 30;
+            inpGreen.value = 0;
+            inpYellow.value = 10;
+            inpRed.value = 5;
+          } else if (p === '15min') {
+            inpDuration.value = 15;
+            inpGreen.value = 0;
+            inpYellow.value = 3;
+            inpRed.value = 2;
+          } else if (p === 'toastmasters') {
+            inpDuration.value = 7;
+            inpGreen.value = 5;
+            inpYellow.value = 1;
+            inpRed.value = 0.5;
+          }
+          updateTimelinePreview();
+        });
+      });
+
+      openSettingsBtn.addEventListener('click', () => {
+        populateSettingsForm();
+        settingsDialog.showModal();
+      });
+
+      settingsDialog.addEventListener('close', () => {
+        const val = settingsDialog.returnValue;
+        settingsDialog.returnValue = '';
+        if (val !== 'save') return;
+
+        const facingChanged = config.facingMode !== inpFacing.value || config.quality !== inpQuality.value;
+        config.durationMin = Math.max(0.5, Number(inpDuration.value) || 30);
+        config.greenStartMin = Math.max(0, Math.min(config.durationMin, Number(inpGreen.value) || 0));
+        config.yellowBeforeEndMin = Math.max(0, Math.min(config.durationMin, Number(inpYellow.value) || 0));
+        config.redOvertimeMin = Math.max(0, Number(inpRed.value) || 0);
+        config.facingMode = inpFacing.value;
+        config.quality = inpQuality.value;
+        config.recordVideo = inpRecord.checked;
+        config.mirrorPreview = inpMirror.checked;
+
+        saveConfig();
+        updateMirrorClass();
+        updateDisplay();
+
+        if (facingChanged && showPreviewPip && status === 'idle') {
+          stopCameraStream();
+          ensureCameraStream().catch(() => {});
+        }
+      });
+
+      discardBtn.addEventListener('click', () => {
+        recordingReady.classList.remove('visible');
+        playbackVideo.removeAttribute('src');
+        if (recordedBlobUrl) {
+          URL.revokeObjectURL(recordedBlobUrl);
+          recordedBlobUrl = null;
+        }
+      });
+
+      startBtn.addEventListener('click', handleStart);
+      pauseBtn.addEventListener('click', handlePause);
+      stopBtn.addEventListener('click', handleStop);
+      resetBtn.addEventListener('click', handleReset);
+
+      updateButtons();
+      updateDisplay();
+    })();
+  </script>
+</body>
+</html>
