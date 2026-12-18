@@ -518,11 +518,19 @@
 
       <div class="alert-banner" id="alert-banner" role="status"></div>
 
+      <section class="recording-ready" id="recovery-banner" aria-label="Recover unsaved recording">
+        <div style="font-weight:700;font-size:1rem;" id="recovery-title">Unsaved recording found from previous session</div>
+        <div class="recording-actions">
+          <button type="button" id="recover-btn" class="btn-primary">Recover Video</button>
+          <button type="button" id="discard-recovery-btn" class="btn-secondary">Discard</button>
+        </div>
+      </section>
+
       <section class="recording-ready" id="recording-ready" aria-label="Completed recording">
-        <video id="playback-video" controls playsinline></video>
+        <video id="playback-video" controls playsinline preload="metadata"></video>
         <div class="recording-actions">
           <button type="button" id="save-video-btn" class="btn-primary">Save Video</button>
-          <button type="button" class="btn-secondary" id="discard-btn">Done / New Session</button>
+          <button type="button" id="discard-btn" class="btn-secondary">Done / New Session</button>
         </div>
       </section>
     </main>
@@ -658,7 +666,11 @@
 
       let mediaStream = null;
       let mediaRecorder = null;
-      let recordedChunks = [];
+      let fallbackChunks = [];
+      let recordedBytes = 0;
+      let currentSessionId = null;
+      let writeQueue = Promise.resolve();
+      let idbAvailable = true;
       let recordedBlob = null;
       let recordedFilename = 'speech-recording.mp4';
       let recordedMimeType = 'video/mp4';
@@ -687,6 +699,10 @@
 
       const cameraPip = document.getElementById('camera-pip');
       const previewVideo = document.getElementById('preview-video');
+      const recoveryBanner = document.getElementById('recovery-banner');
+      const recoveryTitle = document.getElementById('recovery-title');
+      const recoverBtn = document.getElementById('recover-btn');
+      const discardRecoveryBtn = document.getElementById('discard-recovery-btn');
       const recordingReady = document.getElementById('recording-ready');
       const playbackVideo = document.getElementById('playback-video');
       const saveVideoBtn = document.getElementById('save-video-btn');
@@ -904,40 +920,171 @@
         return candidates.find((type) => MediaRecorder.isTypeSupported(type)) || '';
       }
 
-      function startRecording(stream) {
-        recordedChunks = [];
+      function formatBytes(bytes) {
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      }
+
+      // IndexedDB persistence for recording chunks (prevents JS heap bloat & survives tab reloads)
+      const RecDB = (() => {
+        const DB_NAME = 'speaker_recorder_db';
+        const STORE = 'chunks';
+
+        function open() {
+          return new Promise((resolve, reject) => {
+            if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(STORE)) {
+                db.createObjectStore(STORE, { autoIncrement: true });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async function append(sessionId, mimeType, buffer) {
+          const db = await open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).add({ sessionId, mimeType, data: buffer });
+            tx.oncomplete = () => { db.close(); resolve(); };
+            tx.onerror = () => { db.close(); reject(tx.error); };
+          });
+        }
+
+        async function getAll() {
+          const db = await open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readonly');
+            const req = tx.objectStore(STORE).getAll();
+            req.onsuccess = () => {
+              db.close();
+              const rows = req.result || [];
+              let totalBytes = 0;
+              let mimeType = 'video/mp4';
+              const buffers = rows.map((r) => {
+                if (r.mimeType) mimeType = r.mimeType;
+                totalBytes += r.data ? r.data.byteLength : 0;
+                return r.data;
+              });
+              resolve({ count: rows.length, mimeType, buffers, totalBytes });
+            };
+            req.onerror = () => { db.close(); reject(req.error); };
+          });
+        }
+
+        async function clear() {
+          const db = await open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).clear();
+            tx.oncomplete = () => { db.close(); resolve(); };
+            tx.onerror = () => { db.close(); reject(tx.error); };
+          });
+        }
+
+        return { append, getAll, clear };
+      })();
+
+      function getTargetVideoBitrate() {
+        if (config.quality === '1080') return 2_500_000;
+        if (config.quality === '480') return 600_000;
+        return 1_200_000; // 720p ~9 MB/min (~270 MB for 30 min)
+      }
+
+      function presentRecordedBlob(blob, mimeType) {
+        if (!blob || blob.size === 0) {
+          showAlert('Recording finished, but no video data was captured.');
+          return;
+        }
+        if (recordedBlobUrl) URL.revokeObjectURL(recordedBlobUrl);
+        recordedBlob = blob;
+        recordedMimeType = mimeType;
+        const ext = mimeType.includes('webm') ? 'webm' : 'mp4';
+        const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+        recordedFilename = `speech-${stamp}.${ext}`;
+        recordedBlobUrl = URL.createObjectURL(blob);
+
+        playbackVideo.src = recordedBlobUrl;
+        saveVideoBtn.textContent = `Save Video (${formatBytes(blob.size)})`;
+        recordingReady.classList.add('visible');
+      }
+
+      async function startRecording(stream) {
+        fallbackChunks = [];
+        recordedBytes = 0;
+        currentSessionId = Date.now();
+        writeQueue = Promise.resolve();
+        idbAvailable = true;
+        try {
+          await RecDB.clear();
+        } catch {
+          idbAvailable = false;
+        }
+
         const mimeType = pickMimeType();
-        const options = mimeType ? { mimeType } : undefined;
-        mediaRecorder = new MediaRecorder(stream, options);
+        const options = {
+          videoBitsPerSecond: getTargetVideoBitrate(),
+          audioBitsPerSecond: 64_000
+        };
+        if (mimeType) options.mimeType = mimeType;
+
+        try {
+          mediaRecorder = new MediaRecorder(stream, options);
+        } catch {
+          mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+        }
+
+        const actualType = (mediaRecorder.mimeType || mimeType || 'video/mp4').split(';')[0];
 
         mediaRecorder.ondataavailable = (e) => {
-          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-        };
-
-        mediaRecorder.onstop = () => {
-          const actualType = (mediaRecorder.mimeType || mimeType || 'video/mp4').split(';')[0];
-          const ext = actualType.includes('webm') ? 'webm' : 'mp4';
-          const blob = new Blob(recordedChunks, { type: actualType });
-
-          if (blob.size === 0) {
-            showAlert('Recording finished, but no video data was captured.');
-            return;
+          if (!e.data || e.data.size === 0) return;
+          const chunk = e.data;
+          recordedBytes += chunk.size;
+          if (status === 'running') {
+            recStatus.textContent = `Rec • ${formatBytes(recordedBytes)}`;
           }
-
-          if (recordedBlobUrl) URL.revokeObjectURL(recordedBlobUrl);
-          recordedBlob = blob;
-          recordedMimeType = actualType;
-          const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-          recordedFilename = `speech-${stamp}.${ext}`;
-          recordedBlobUrl = URL.createObjectURL(blob);
-
-          playbackVideo.src = recordedBlobUrl;
-          recordingReady.classList.add('visible');
+          if (idbAvailable) {
+            writeQueue = writeQueue.then(async () => {
+              const buf = await chunk.arrayBuffer();
+              await RecDB.append(currentSessionId, actualType, buf);
+            }).catch(() => {
+              idbAvailable = false;
+              fallbackChunks.push(chunk);
+            });
+          } else {
+            fallbackChunks.push(chunk);
+          }
         };
 
-        mediaRecorder.start(1000);
+        mediaRecorder.onstop = async () => {
+          recStatus.textContent = 'Finalizing...';
+          await writeQueue;
+          let blob = null;
+          if (idbAvailable) {
+            try {
+              const saved = await RecDB.getAll();
+              if (saved.buffers.length > 0) {
+                blob = new Blob(saved.buffers, { type: saved.mimeType || actualType });
+              }
+            } catch {
+              // Fall back to in-memory chunks if IDB read fails
+            }
+          }
+          if (!blob && fallbackChunks.length > 0) {
+            blob = new Blob(fallbackChunks, { type: actualType });
+          }
+          fallbackChunks = [];
+          recStatus.textContent = 'Ready';
+          presentRecordedBlob(blob, actualType);
+        };
+
+        mediaRecorder.start(5000);
         recDot.className = 'dot rec';
-        recStatus.textContent = 'Recording';
+        recStatus.textContent = 'Rec • 0 KB';
       }
 
       function updateButtons() {
@@ -956,13 +1103,14 @@
 
       async function handleStart() {
         showAlert('');
+        recoveryBanner.classList.remove('visible');
         recordingReady.classList.remove('visible');
         elapsedMs = 0;
 
         if (config.recordVideo) {
           try {
             const stream = await ensureCameraStream();
-            startRecording(stream);
+            await startRecording(stream);
             if (showPreviewPip) cameraPip.classList.add('visible');
           } catch (err) {
             showAlert(`Camera unavailable (${err.message}). Running timer only.`);
@@ -1031,7 +1179,8 @@
           mediaRecorder.onstop = null;
           mediaRecorder.stop();
         }
-        recordedChunks = [];
+        fallbackChunks = [];
+        RecDB.clear().catch(() => {});
         if (!showPreviewPip) stopCameraStream();
         recDot.className = 'dot';
         recStatus.textContent = 'Ready';
@@ -1176,11 +1325,29 @@
         recordingReady.classList.remove('visible');
         playbackVideo.removeAttribute('src');
         recordedBlob = null;
+        RecDB.clear().catch(() => {});
         if (recordedBlobUrl) {
           URL.revokeObjectURL(recordedBlobUrl);
           recordedBlobUrl = null;
         }
       });
+
+      // Check for any unsaved recording in IndexedDB from a crashed/reloaded tab
+      RecDB.getAll().then((saved) => {
+        if (saved.totalBytes > 0) {
+          recoveryTitle.textContent = `Unsaved recording found (${formatBytes(saved.totalBytes)})`;
+          recoveryBanner.classList.add('visible');
+          recoverBtn.onclick = () => {
+            recoveryBanner.classList.remove('visible');
+            const blob = new Blob(saved.buffers, { type: saved.mimeType });
+            presentRecordedBlob(blob, saved.mimeType);
+          };
+          discardRecoveryBtn.onclick = () => {
+            recoveryBanner.classList.remove('visible');
+            RecDB.clear().catch(() => {});
+          };
+        }
+      }).catch(() => {});
 
       startBtn.addEventListener('click', handleStart);
       pauseBtn.addEventListener('click', handlePause);
